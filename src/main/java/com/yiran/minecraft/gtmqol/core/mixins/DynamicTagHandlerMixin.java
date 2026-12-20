@@ -1,6 +1,6 @@
 package com.yiran.minecraft.gtmqol.core.mixins;
 
-import com.gregtechceu.gtceu.core.MixinHelpers;
+import com.gregtechceu.gtceu.data.dynamic.DynamicTagHandler;
 import com.yiran.minecraft.gtmqol.data.tag.WireTags;
 
 import net.minecraft.core.Registry;
@@ -18,10 +18,10 @@ import java.util.List;
 import java.util.Map;
 
 /** Our runtime item tags, added where GT adds its material tags while tags load. */
-@Mixin(value = MixinHelpers.class, remap = false)
-public class MixinHelpersMixin {
+@Mixin(value = DynamicTagHandler.class, remap = false)
+public class DynamicTagHandlerMixin {
 
-    @Inject(method = "generateGTDynamicTags", at = @At("TAIL"))
+    @Inject(method = "generateDynamicTags", at = @At("TAIL"))
     private static void gtmqol$addTags(Map<ResourceLocation, List<TagLoader.EntryWithSource>> tagMap,
                                        Registry<?> registry, CallbackInfo ci) {
         if (registry == BuiltInRegistries.ITEM) {

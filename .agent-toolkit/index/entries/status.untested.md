@@ -23,12 +23,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/MEPatternB
 snippet = "// Untested: upstream #5568 replaced our count fix"
 
 [[items]]
-name = "autobuild-abilities"
-value = "Abilities now recognized by machine block, not predicate name: auto-build leaves hatch/bus/muffler spots empty and places casings elsewhere (autobuild.planner)."
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/autobuild/BuildOptions.java"
-snippet = "// Untested: abilities by machine block"
-
-[[items]]
 name = "research-oc"
 value = "Research OC (oc.research): a research station one tier above the recipe shows (EMI) and takes half the total CWU at 4x EU/t."
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/ResearchOverclockMixin.java"
@@ -375,5 +369,28 @@ name = "parallel-input-amounts"
 value = "A multiblock fed from an ME network with over 2.1 billion of an input it uses 2+ per craft, at parallels needing more than 2.1 billion of it per run: the full amount is taken (before: at most 2.1 billion)"
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/ParallelLogicMixin.java"
 snippet = "// Untested: a multiblock fed from an ME network with over 2.1 billion of an input it uses 2 or more of per craft, with"
+
+[[items]]
+name = "gtceu-165-autobuild"
+value = "1.21 on GTCEu build 165: auto-build now runs 1.20's implementation (GTCEu's preview as settings window, predicates filtered per char): build a fixed and an expandable multiblock and one with a block choice; the settings survive closing the window."
+path = "src/main/java/com/yiran/minecraft/gtmqol/common/autobuild/BuildSettings.java"
+snippet = "public record BuildSettings"
+
+[[items]]
+name = "gtceu-165-machine-names"
+value = "1.21 on GTCEu build 165: modular machines and gregified machines still get their English names (the name now comes from a copy MachineBuilderMixin keeps of langValue)."
+path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/MachineBuilderMixin.java"
+snippet = "gtmqol$langValue"
+
+[[items]]
+name = "gtceu-165-potions"
+value = "1.21 on GTCEu build 165, our three potion fixes deleted (upstream #5688): brewery recipes output the right potion fluid, R on a potion fluid in EMI finds its recipe, potion fluids have translated names."
+path = "src/main/resources/gtmqol.mixins.json"
+
+[[items]]
+name = "server-upload-toast"
+value = "A dedicated server starts again (AssemblingMatrixUploadToast lost @OnlyIn; a headless dev server ran on 1.21, 1.20 not run): on a server, Shift-clicking encode still uploads the pattern to the Assembling Matrix and shows the toast."
+path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/AssemblingMatrixUploadToast.java"
+snippet = "// No @OnlyIn:"
 +++
 Remind the user of these at the start of a session. Once one is checked: delete its Untested: comment; the item goes stale, then remove it (index_update remove_items).

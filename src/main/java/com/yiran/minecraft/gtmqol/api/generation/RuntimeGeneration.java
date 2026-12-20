@@ -91,9 +91,9 @@ public final class RuntimeGeneration {
         provider.itemModels().withExistingParent(definition.getId().toString(),
                 definition.getId().withPrefix("block/machine/"));
 
-        if (definition.getLangValue() != null) {
-            addLanguageEntry(definition.getId().getNamespace(), "en_us", definition.getDescriptionId(),
-                    definition.getLangValue());
+        String langValue = ((IDynamicGenerationHandler) builder).gtmqol$langValue();
+        if (langValue != null) {
+            addLanguageEntry(definition.getId().getNamespace(), "en_us", definition.getDescriptionId(), langValue);
         }
     }
 }

@@ -26,7 +26,7 @@ import java.util.List;
 public abstract class RecipeCapabilitySharedHatchesMixin {
 
     // the first getCapability is the distinct handler lists' own inventory
-    @WrapOperation(method = "getInputContents",
+    @WrapOperation(method = "getInputContentsByGroup",
                    at = @At(value = "INVOKE",
                             target = "Lcom/gregtechceu/gtceu/api/machine/trait/recipe/RecipeHandlerList;getCapability(Lcom/gregtechceu/gtceu/api/capability/recipe/RecipeCapability;)Ljava/util/List;",
                             ordinal = 0))

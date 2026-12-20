@@ -1,5 +1,7 @@
 package com.yiran.minecraft.gtmqol.api.generation;
 
+import org.jetbrains.annotations.Nullable;
+
 /**
  * Mixed into every GTCEu {@code MachineBuilder} (see {@code MachineBuilderMixin}). When set,
  * {@code register()} hands the builder to {@link RuntimeGeneration}.
@@ -10,4 +12,8 @@ package com.yiran.minecraft.gtmqol.api.generation;
 public interface IDynamicGenerationHandler {
 
     void gtmqol$setDynamicallyGenerated(boolean dynamicGenerated);
+
+    /** The English name the builder was given ({@code langValue}); gtceu hands it to its registrate and keeps no copy. */
+    @Nullable
+    String gtmqol$langValue();
 }

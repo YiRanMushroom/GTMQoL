@@ -11,8 +11,6 @@ import net.minecraft.client.gui.components.toasts.ToastComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 /**
  * The toast for {@link AssemblingMatrixUploadMessage}: the product's icon, whether it uploaded, and the product's name
@@ -21,7 +19,8 @@ import net.neoforged.api.distmarker.OnlyIn;
  */
 // Untested: Shift-clicking encode uploads and shows the toast over the terminal; a copy or no room says so and the
 // pattern stays in the terminal; a plain click doesn't upload
-@OnlyIn(Dist.CLIENT)
+// No @OnlyIn: PatternEncodingTermMenuUploadMixin calls requestUpload, and Mixin looks this class up when it applies,
+// which a dedicated server refuses for a client-only class (it crashed on start).
 public final class AssemblingMatrixUploadToast implements Toast {
 
     private static final ResourceLocation BACKGROUND = ResourceLocation.withDefaultNamespace("toast/advancement");

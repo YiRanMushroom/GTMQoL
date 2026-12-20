@@ -1,6 +1,9 @@
 package com.yiran.minecraft.gtmqol.common.autobuild;
 
+import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.ExpandablePattern;
@@ -20,16 +23,19 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
+import it.unimi.dsi.fastutil.chars.Char2ObjectMap;
+import it.unimi.dsi.fastutil.chars.Char2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2IntArrayMap;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
 import it.unimi.dsi.fastutil.ints.IntList;
+import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -37,6 +43,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 
 /**
  * Turns a controller's default structure into the list of blocks to place, with GTCEu's own structure helpers (the
@@ -46,9 +53,9 @@ import java.util.Set;
  * block, a position that only takes abilities is left empty. An ability is a predicate whose candidates are all
  * machine blocks.
  * <p>
- * A block choice from the settings becomes GTCEu's block preference for its predicate, and the other non-ability
- * predicates of the same char get counts of 0. If one of those had a minimum count, the structure will not form; that
- * is the player's choice.
+ * A block choice for a char becomes GTCEu's block preference for it, and the char's other non-ability predicates are
+ * dropped. If one of those had a minimum count, the structure will not form; that is the player's choice. Block
+ * choices for single positions go to GTCEu as they are, once checked against what the position takes.
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
@@ -72,11 +79,16 @@ public final class StructurePlanner {
         Direction up = controller.getUpwardsFacing();
         boolean flipped = controller.isFlipped();
 
-        Map<MultiPredicate, MultiPredicate> roots = roots(pattern);
-        AbilityFilter abilities = new AbilityFilter(roots);
-        AbstractStructureHelper helper = createHelper(pattern, settings, abilities, roots);
+        MultiblockSchemaInfo info = new MultiblockSchemaInfo(controller.getDefinition());
+        // the predicates' minimum counts, not the preview's
+        info.setIgnorePreviewCount(true);
+        Set<Block> abilityBlocks = Collections.newSetFromMap(new IdentityHashMap<>());
+        Map<MultiPredicate, MultiPredicate> filtered = new IdentityHashMap<>();
+        AbstractStructureHelper helper = createHelper(pattern, settings, info, abilityBlocks, filtered);
+        Object2ObjectMap<BlockPos, BlockInfo> positions = positions(helper, pattern, settings, filtered, front, up,
+                flipped);
         Map<BlockPos, BlockInfo> structure = new HashMap<>();
-        helper.populate(structure, pattern, null, front, up, flipped);
+        helper.populate(info, structure, pattern, positions, front, up, flipped);
 
         BlockPos controllerLocal = findController(controller, helper, pattern, structure, front, up, flipped);
         BlockPos origin = controller.getBlockPos().subtract(controllerLocal);
@@ -84,7 +96,7 @@ public final class StructurePlanner {
         for (var entry : structure.entrySet()) {
             BlockState state = entry.getValue().getBlockState();
             if (state.isAir() || entry.getKey().equals(controllerLocal)) continue;
-            if (abilities.isAbilityBlock(state.getBlock())) continue;
+            if (abilityBlocks.contains(state.getBlock())) continue;
             entries.add(new Entry(origin.offset(entry.getKey()), state));
         }
         BlockPos center = controller.getBlockPos();
@@ -96,11 +108,12 @@ public final class StructurePlanner {
         return entries;
     }
 
+    /** {@code filtered}: each char's predicate -> the filtered copy GTCEu gets. */
     private static AbstractStructureHelper createHelper(IBlockPattern pattern, BuildSettings settings,
-                                                        AbilityFilter abilities,
-                                                        Map<MultiPredicate, MultiPredicate> roots) {
-        // Both helpers are made for subclassing (protected constructors, overridable min/max counts). Ability counts
-        // go through the overrides because an expandable pattern only hands out its predicates while populating.
+                                                        MultiblockSchemaInfo info, Set<Block> abilityBlocks,
+                                                        Map<MultiPredicate, MultiPredicate> filtered) {
+        // Both helpers are made for subclassing (protected constructors) and take each char's predicate from
+        // getPredicatesFromPattern, so they get filtered copies there.
         if (pattern instanceof BlockPattern blockPattern) {
             PatternSlice[] slices = blockPattern.getSlices();
             Int2IntMap repeats = new Int2IntArrayMap();
@@ -109,26 +122,15 @@ public final class StructurePlanner {
                 int max = Math.max(min, slices[i].getMaxRepeats());
                 repeats.put(i, Mth.clamp(settings.sliceRepeats().getOrDefault(i, min), min, max));
             }
-            // root -> the chosen predicate; the root's other non-ability predicates get no blocks
-            Map<MultiPredicate, BasePredicate> chosen = new IdentityHashMap<>();
-            BlockPatternHelper helper = new BlockPatternHelper(repeats) {
+            Char2ObjectMap<MultiPredicate> predicates = filter(blockPattern.getPredicates(),
+                    applyChoices(blockPattern.getPredicates(), settings, info), abilityBlocks, filtered);
+            return new BlockPatternHelper(repeats) {
 
                 @Override
-                protected int getMinCount(MultiPredicate predicate, BasePredicate basePredicate) {
-                    return abilities.suppress(predicate, basePredicate) ||
-                            excluded(chosen, roots, predicate, basePredicate) ?
-                            0 : super.getMinCount(predicate, basePredicate);
-                }
-
-                @Override
-                protected int getMaxCount(MultiPredicate predicate, BasePredicate basePredicate) {
-                    return abilities.suppress(predicate, basePredicate) ||
-                            excluded(chosen, roots, predicate, basePredicate) ?
-                            0 : super.getMaxCount(predicate, basePredicate);
+                protected Char2ObjectMap<MultiPredicate> getPredicatesFromPattern(IBlockPattern pattern) {
+                    return predicates;
                 }
             };
-            applyChoices(blockPattern, settings, helper, chosen);
-            return helper;
         }
         if (pattern instanceof ExpandablePattern expandable) {
             List<IntIntPair> bounds = expandable.getBoundsConstraints() == null ? List.of() :
@@ -140,80 +142,121 @@ public final class StructurePlanner {
                 int wanted = useSettings ? settings.dimensions().getInt(i) : minMax.leftInt();
                 dimensions.add(Mth.clamp(wanted, minMax.leftInt(), Math.max(minMax.leftInt(), minMax.rightInt())));
             }
-            Map<MultiPredicate, BasePredicate> chosen = new IdentityHashMap<>();
-            ExpandablePatternHelper helper = new ExpandablePatternHelper(dimensions) {
+            Char2ObjectMap<MultiPredicate> predicates = filter(expandable.getSymbolMap(),
+                    applyChoices(expandable.getSymbolMap(), settings, info), abilityBlocks, filtered);
+            return new ExpandablePatternHelper(dimensions) {
 
                 @Override
-                protected int getMinCount(MultiPredicate predicate, BasePredicate basePredicate) {
-                    return abilities.suppress(predicate, basePredicate) ||
-                            excluded(chosen, roots, predicate, basePredicate) ?
-                            0 : super.getMinCount(predicate, basePredicate);
-                }
-
-                @Override
-                protected int getMaxCount(MultiPredicate predicate, BasePredicate basePredicate) {
-                    return abilities.suppress(predicate, basePredicate) ||
-                            excluded(chosen, roots, predicate, basePredicate) ?
-                            0 : super.getMaxCount(predicate, basePredicate);
+                protected Char2ObjectMap<MultiPredicate> getPredicatesFromPattern(IBlockPattern pattern) {
+                    return predicates;
                 }
             };
-            applyChoices(expandable, settings, helper, chosen);
-            return helper;
         }
         throw new IllegalStateException("unsupported pattern type " + pattern.getClass().getSimpleName());
     }
 
-    /** Choices that are not offered by {@link BuildOptions} (stale client, other pattern) are ignored. */
-    private static void applyChoices(IBlockPattern pattern, BuildSettings settings, AbstractStructureHelper helper,
-                                     Map<MultiPredicate, BasePredicate> chosen) {
-        if (settings.blocks().isEmpty()) return;
-        BuildOptions options = BuildOptions.of(pattern);
+    /**
+     * The chosen predicate per char: the first non-ability one that takes the block. Also set as GTCEu's block
+     * preference. Blocks the char doesn't take (stale client, other pattern) are ignored.
+     */
+    private static Char2ObjectMap<BasePredicate> applyChoices(Char2ObjectMap<MultiPredicate> predicates,
+                                                              BuildSettings settings, MultiblockSchemaInfo info) {
+        Char2ObjectMap<BasePredicate> chosen = new Char2ObjectOpenHashMap<>();
         for (var entry : settings.blocks().char2ObjectEntrySet()) {
-            BuildOptions.ChoicePoint point = options.choice(entry.getCharKey());
-            BuildOptions.Option option = point == null ? null : point.find(entry.getValue());
-            if (option == null) continue;
-            MultiPredicate node = findNode(point.root(), option.predicate());
-            if (node == null) continue;
-            chosen.put(point.root(), option.predicate());
-            // GTCEu looks preferences up by the node it is walking, which is the one holding the predicate
-            helper.getBlockPreferences().put(node, option.predicate(), option.info());
+            MultiPredicate root = predicates.get(entry.getCharKey());
+            if (root == null) continue;
+            BlockInfo block = BlockInfo.fromBlockState(entry.getValue());
+            for (BasePredicate predicate : root.expand()) {
+                if (isAbility(predicate) || !predicate.getCandidates().contains(block)) continue;
+                chosen.put(entry.getCharKey(), predicate);
+                info.getBlockPreferences().put(entry.getCharKey(), block);
+                break;
+            }
         }
-    }
-
-    private static boolean excluded(Map<MultiPredicate, BasePredicate> chosen,
-                                    Map<MultiPredicate, MultiPredicate> roots, MultiPredicate predicate,
-                                    BasePredicate basePredicate) {
-        if (chosen.isEmpty()) return false;
-        BasePredicate choice = chosen.get(roots.getOrDefault(predicate, predicate));
-        return choice != null && choice != basePredicate && !BuildOptions.isAbility(basePredicate);
-    }
-
-    private static @Nullable MultiPredicate findNode(MultiPredicate node, BasePredicate predicate) {
-        for (BasePredicate p : node.predicates()) {
-            if (p == predicate) return node;
-        }
-        for (MultiPredicate child : node.children()) {
-            MultiPredicate found = findNode(child, predicate);
-            if (found != null) return found;
-        }
-        return null;
+        return chosen;
     }
 
     /**
-     * Every predicate node of the pattern, mapped to the char's predicate it belongs to. The helpers hand child nodes
-     * to the count overrides, and GTCEu's predicates no longer know their parent.
+     * The position choices the filtered predicate at the position takes. GTCEu's block pattern helper fails on any
+     * other (and on positions outside the pattern).
      */
-    private static Map<MultiPredicate, MultiPredicate> roots(IBlockPattern pattern) {
-        Collection<MultiPredicate> symbols = pattern instanceof BlockPattern block ? block.getPredicates().values() :
-                pattern instanceof ExpandablePattern expandable ? expandable.getSymbolMap().values() : List.of();
-        Map<MultiPredicate, MultiPredicate> roots = new IdentityHashMap<>();
-        for (MultiPredicate symbol : symbols) addRoot(roots, symbol, symbol);
-        return roots;
+    private static Object2ObjectMap<BlockPos, BlockInfo> positions(AbstractStructureHelper helper,
+                                                                   IBlockPattern pattern, BuildSettings settings,
+                                                                   Map<MultiPredicate, MultiPredicate> filtered,
+                                                                   Direction front, Direction up, boolean flipped) {
+        Object2ObjectMap<BlockPos, BlockInfo> positions = new Object2ObjectOpenHashMap<>();
+        for (var entry : settings.positions().object2ObjectEntrySet()) {
+            MultiPredicate predicate = filtered.get(helper.getPredicateFromPos(pattern, entry.getKey(), front, up,
+                    flipped));
+            if (predicate == null) continue;
+            BlockInfo block = BlockInfo.fromBlockState(entry.getValue());
+            if (predicate.expand().stream().anyMatch(p -> !isAbility(p) && p.getCandidates().contains(block))) {
+                positions.put(entry.getKey(), block);
+            }
+        }
+        return positions;
     }
 
-    private static void addRoot(Map<MultiPredicate, MultiPredicate> roots, MultiPredicate node, MultiPredicate root) {
-        roots.putIfAbsent(node, root);
-        for (MultiPredicate child : node.children()) addRoot(roots, child, root);
+    /**
+     * Per char, drops the ability predicates and, with a block chosen, the other non-ability predicates. A char that
+     * only takes abilities keeps them, so GTCEu can still fill it (it fails otherwise); what it puts there is dropped
+     * afterwards by block, collected into {@code abilityBlocks}. Each char's predicate and its copy go into
+     * {@code filtered}.
+     */
+    // Untested: filtering for GTCEu #5337; auto-build a fixed and an expandable multiblock, and a block choice
+    private static Char2ObjectMap<MultiPredicate> filter(Char2ObjectMap<MultiPredicate> predicates,
+                                                         Char2ObjectMap<BasePredicate> chosen,
+                                                         Set<Block> abilityBlocks,
+                                                         Map<MultiPredicate, MultiPredicate> filtered) {
+        Char2ObjectMap<MultiPredicate> result = new Char2ObjectOpenHashMap<>(predicates.size());
+        for (var entry : predicates.char2ObjectEntrySet()) {
+            MultiPredicate root = entry.getValue();
+            boolean abilityOnly = true;
+            for (BasePredicate predicate : root.expand()) {
+                if (!isAbility(predicate)) {
+                    abilityOnly = false;
+                    continue;
+                }
+                for (BlockInfo candidate : predicate.getCandidates()) {
+                    abilityBlocks.add(candidate.getBlockState().getBlock());
+                }
+            }
+            BasePredicate choice = chosen.get(entry.getCharKey());
+            MultiPredicate kept = abilityOnly ? null :
+                    keep(root, p -> !isAbility(p) && (choice == null || p == choice));
+            result.put(entry.getCharKey(), kept == null ? root : kept);
+            filtered.put(root, kept == null ? root : kept);
+        }
+        return result;
+    }
+
+    /** The node with only the predicates {@code keep} accepts, or null if none are left. */
+    private static @Nullable MultiPredicate keep(MultiPredicate node, Predicate<BasePredicate> keep) {
+        List<BasePredicate> predicates = node.predicates().stream().filter(keep).toList();
+        List<MultiPredicate> children = new ArrayList<>();
+        for (MultiPredicate child : node.children()) {
+            MultiPredicate kept = keep(child, keep);
+            if (kept != null) children.add(kept);
+        }
+        if (predicates.isEmpty() && children.isEmpty()) return null;
+        // keeps the node's counts, controller and air flags
+        return node.withContents(children, predicates);
+    }
+
+    /**
+     * Hatches, buses and other parts: every candidate is a machine block. The controller counts too, but its position
+     * is never placed anyway.
+     */
+    // Untested: abilities by machine block; auto-build leaves hatch/bus/muffler spots empty, casings elsewhere
+    private static boolean isAbility(BasePredicate predicate) {
+        List<BlockInfo> candidates = predicate.getCandidates();
+        return !candidates.isEmpty() && candidates.stream().allMatch(c -> isPart(c.getBlockState().getBlock()));
+    }
+
+    /** Machines that are simply part of a structure, like the assembling matrix's pattern cores, get placed. */
+    private static boolean isPart(Block block) {
+        return block instanceof MetaMachineBlock &&
+                PartAbility.VALUES.values().stream().anyMatch(ability -> ability.isApplicable(block));
     }
 
     private static BlockPos findController(MultiblockControllerMachine controller, AbstractStructureHelper helper,
@@ -230,36 +273,5 @@ public final class StructurePlanner {
             if (helper.getPredicateFromPos(pattern, pos, front, up, flipped).isController()) return pos;
         }
         throw new IllegalStateException("controller not found in the structure");
-    }
-
-    /**
-     * Sets ability counts to 0 unless the whole predicate is abilities. Such positions keep their counts so GTCEu can
-     * still fill them (it throws otherwise); what it puts there is dropped afterwards by block.
-     */
-    private static final class AbilityFilter {
-
-        private final Map<MultiPredicate, MultiPredicate> roots;
-        private final Map<MultiPredicate, Boolean> abilityOnly = new IdentityHashMap<>();
-        private final Set<BasePredicate> seen = Collections.newSetFromMap(new IdentityHashMap<>());
-        private final Set<Block> abilityBlocks = Collections.newSetFromMap(new IdentityHashMap<>());
-
-        AbilityFilter(Map<MultiPredicate, MultiPredicate> roots) {
-            this.roots = roots;
-        }
-
-        boolean suppress(MultiPredicate predicate, BasePredicate basePredicate) {
-            if (!BuildOptions.isAbility(basePredicate)) return false;
-            if (seen.add(basePredicate)) {
-                for (BlockInfo candidate : basePredicate.getCandidates()) {
-                    abilityBlocks.add(candidate.getBlockState().getBlock());
-                }
-            }
-            return !abilityOnly.computeIfAbsent(roots.getOrDefault(predicate, predicate),
-                    r -> r.expand().stream().allMatch(BuildOptions::isAbility));
-        }
-
-        boolean isAbilityBlock(Block block) {
-            return abilityBlocks.contains(block);
-        }
     }
 }

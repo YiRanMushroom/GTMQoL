@@ -54,7 +54,7 @@ final class PatternCrafterUI {
                             .child(recipeArea)
                             .child(patternRow(machine)));
                 })
-                .build(syncManager, settings)
+                .build(data, syncManager, settings)
                 .excludeAreaInRecipeViewer();
     };
 

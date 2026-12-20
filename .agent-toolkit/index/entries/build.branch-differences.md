@@ -29,12 +29,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/GTMQoLAddon.java"
 snippet = "REGISTRATE.defaultCreativeTab((ResourceKey<CreativeModeTab>) null);"
 
 [[items]]
-name = "autobuild-roots"
-value = "1.21 auto-build predicate roots from children()"
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/autobuild/StructurePlanner.java"
-snippet = "private static Map<MultiPredicate, MultiPredicate> roots(IBlockPattern pattern) {"
-
-[[items]]
 name = "mixinextras"
 value = "1.21 mixinextras minVersion 0.5.3 (same in every gtmqol.*.mixins.json)"
 path = "src/main/resources/gtmqol.mixins.json"
@@ -54,8 +48,10 @@ Data / APIs
 - FE input: 1.21 `FEInputProvider` registers `Capabilities.EnergyStorage.BLOCK` in `RegisterCapabilitiesEvent`; GTCEu registers first so its own FE storages win.
 - Mixin configs: `mixinextras.minVersion` 0.5.3 on 1.21 (bundled with NeoForge 21.1.248), 0.5.5 on 1.20.1. 1.21 `compatibilityLevel` JAVA_21, pack_format 34.
 - `KubeJSDataGenFix` exists only on 1.20.1 (NeoForge's `DatagenModLoader` sets the datagen flag correctly).
-- Auto-build (`common/autobuild/`): 1.20.1 uses `FriendlyByteBuf` (blocks via `writeId`/`readById` on `BuiltInRegistries.BLOCK`) and Forge 47 events (`TickEvent.ServerTickEvent` END phase, `ServerStoppedEvent`, `ForgeEventFactory.onBlockPlace`). Predicate roots: neither branch's pinned GTCEu has `MultiPredicate.getParent()` any more (the unpacked source folders may be older, skill.gtceu-upgrade); 1.21 `StructurePlanner.roots` walks `children()` from `getPredicates()` / `ExpandablePattern.getSymbolMap()`; 1.20.1 builds an `IdentityHashMap` node -> root from `getPredicates()` for block patterns, and for expandable patterns does one extra plain `populate` pass and asks `getPredicateFromPos` for every position.
+- Auto-build (`common/autobuild/`): one implementation since 2026-12-20 (GTCEu 1.21 build 165 has #5337: multiblock preview as settings window, predicates filtered per char). 1.20.1 differs only in `FriendlyByteBuf` (1.21: `RegistryFriendlyByteBuf`, `BuildSettings` writes its maps with loops and blocks as `Block.getId(state)`) and Forge 47 events (`TickEvent.ServerTickEvent` END phase, `ServerStoppedEvent`, `ForgeEventFactory.onBlockPlace`).
 - AE2 power units: 1.21 `PowerUnit`, 1.20.1 `PowerUnits`. `DynamicRenderType` takes a `MapCodec` on 1.21, a `Codec` on 1.20.1. Level.invalidateCapabilities is 1.21 only. FaceLayer is 1.21 only: 1.20.1 overlays stack by box size (OUTPUT_OVERLAY, AUTO_OUTPUT_OVERLAY).
 - Bug workarounds differ per branch: see gtceufix.overview.
 
 Written on 1.21 first, then ported: gregification, stack-like capabilities, universal ME parts, Jade, potion features. Current sync state is tracked in context.md.
+- Dev runtime recipe viewer: EMI on both since 2026-12-20. 1.20.1 had JEI, but ModularUI build 31 refuses JEI below 15.74.0.234 and GTCEu build 374's own `FluidHelperMixin` fails on that JEI; JEI stays compile-only at 15.20.0.115 (`build.gradle`, `gradle.properties`), so nothing that goes through JEI runs in dev.
+- Lang keys: GTCEu 1.20.1 build 374 (#3246) names machines `machine.<ns>.<id>` and recipe types `recipe_type.<ns>.<id>` (set with `GTRecipeType.setLangValue`) and renamed most of its own keys (`gui.gtceu.*`, `machine.gtceu.*`, `multiblock.gtceu.*`, `common.gtceu.*`); 1.21 build 165 still has `block.<ns>.<id>`, `<ns>.<id>` and the old keys.

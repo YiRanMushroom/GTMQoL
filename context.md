@@ -29,6 +29,14 @@ Two long-lived branches, kept in sync with cherry-picks. Features go on both unl
 - 3.7.0 (2026-11-14) released the ME Data Center (`ae2.me-data-center`), the Assembling Matrix's Patterns with
   problems line (`ae2.assembling-matrix`) and short numbers (`NumberText`, `skill.modular-ui`). The user tried all of
   it in game on 1.21; on 1.20 it is untried (`status.untested` there). Not triable: me-data-center-compat.
+- GTCEu bump (2026-12-20, uncommitted until the user asks): 1.21 build 165 / MUI 3.3.1-20261125 build 9, 1.20 build
+  374 / MUI build 31 (`skill.gtceu-upgrade` has what cost time). 1.21 lost three gtceufix mixins upstream fixed
+  (`gtceufix.overview`) and runs 1.20's auto-build now. 1.20 took GTCEu's lang refactor (machine names are
+  `machine.gtmqol.*`, GTCEu's own keys renamed) and has EMI, not JEI, in dev: players need JEI 15.74.0.234 or newer
+  with the new ModularUI, say so in the release notes. A dedicated server crashed on start before (client-only toast
+  class in a mixin): fixed on both. Checked: runData on both, a headless server and a client joining a world on 1.21,
+  the client's main menu on 1.20. Nothing was clicked in game (`status.untested` gtceu-165-*, gtceu-374-*,
+  server-upload-toast).
 - 3.9.2 (2026-11-16): gtceufix `ParallelLogicMixin` puts `Overclocking.room` into every ParallelLogic call, now
   also bounding each multiplied item and fluid amount at int (inputs above 2.1G per run were partly free); the 3.9.1
   room caps at our call sites are gone (`gtceufix.total-runs-overflow`). Untried in game (`status.untested`
@@ -67,8 +75,7 @@ Two long-lived branches, kept in sync with cherry-picks. Features go on both unl
 
 - Untested changes to remind the user of (in-game checks): `status.untested`, each item linked to its `Untested:`
   comment in the code.
-- Auto-build: substructures (`autobuild.*`). 1.21: once upstream ports GTCEu #5337, switch the settings window to
-  GTCEu's multiblock preview and the planner to filtered predicates, as on 1.20 (`build.branch-differences`).
+- Auto-build: substructures (`autobuild.*`).
 - Stack-like: external chemical hatches.
 - Code review of 2026-11-08: done, see `plan.code-review-2026-11` for what is left;
   in-game checks in `status.untested`.

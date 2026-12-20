@@ -24,7 +24,7 @@ import java.util.Map;
  * ULV pairs with infused alloy the same way, through {@code c:alloys/advanced} (Mekanism's
  * {@code mekanism:alloys/infused} includes that tag).
  * <p>
- * Added while tags load ({@code MixinHelpersMixin}), only with Mekanism installed and the option on: what concerns
+ * Added while tags load ({@code DynamicTagHandlerMixin}), only with Mekanism installed and the option on: what concerns
  * another mod than GTCEu or AE2 is never generated into the jar.
  */
 // Untested: with Mekanism, GT recipes take Mekanism's control circuits of the tier and Mekanism recipes take GT
