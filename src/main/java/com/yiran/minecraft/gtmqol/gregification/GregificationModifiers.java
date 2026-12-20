@@ -52,7 +52,7 @@ public final class GregificationModifiers {
         int temperature = coilMachine.getCoilType().getCoilTemperature() +
                 100 * Math.max(0, coilMachine.getTier() - GTValues.MV);
         if (recipe.data.getInt("ebf_temp") > temperature) {
-            return ModifierFunction.cancel(Component.translatable("gtceu.recipe_modifier.coil_temperature_too_low"));
+            return ModifierFunction.cancel(Component.translatable("gui.gtceu.recipe_modifier.coil_temperature_too_low"));
         }
         return ModifierFunction.IDENTITY;
     }

@@ -18,7 +18,7 @@ import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
 import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.yiran.minecraft.gtmqol.GTMQoL;
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import com.yiran.minecraft.gtmqol.common.assembler.MagicalAssembler;
@@ -83,7 +83,7 @@ public final class AdvancedSteamMachines {
                 .langValue("Steam Parallel Control Hatch")
                 .tooltips(Component.translatable(HATCH_TOOLTIP_KEY,
                         SteamParallelHatchPartMachine.MIN_PARALLEL, SteamParallelHatchPartMachine.MAX_PARALLEL),
-                        Component.translatable("gtceu.part_sharing.disabled"))
+                        Component.translatable("multiblock.gtceu.part_sharing.disabled"))
                 .register();
 
         STEAM_MAGICAL_ASSEMBLER = GTMachineUtils.registerSteamMachines(GTMQoLAddon.registrate(),

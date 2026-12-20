@@ -42,7 +42,7 @@ public final class MagicalAssembler {
                 .prepareBuilder(builder -> builder.EUt(VA[LV]))
                 .UI(MagicalAssemblerUI::apply)
                 .setSound(GTSoundEntries.SCIENCE);
-        GTMQoLAddon.registrate().addRawLang(RECIPE_TYPE.registryName.toLanguageKey(), "Magical Assembler");
+        RECIPE_TYPE.setLangValue("Magical Assembler");
     }
 
     /** From GTCEu's machine {@code RegisterEvent}. */

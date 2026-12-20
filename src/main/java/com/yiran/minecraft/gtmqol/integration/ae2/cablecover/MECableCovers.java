@@ -70,10 +70,8 @@ public final class MECableCovers {
                 .item("me_cable_cover", ComponentItem::create)
                 .lang("ME Cable Cover")
                 .model((ctx, prov) -> prov.generated(ctx, OVERLAY))
-                .onRegister(attach(new TooltipBehavior(lines -> {
-                    lines.add(Component.translatable(TOOLTIP_KEY + "0"));
-                    lines.add(Component.translatable(TOOLTIP_KEY + "1"));
-                }), new CoverPlaceBehavior(COVER)))
+                .onRegister(attach(new TooltipBehavior(Component.translatable(TOOLTIP_KEY + "0"),
+                        Component.translatable(TOOLTIP_KEY + "1")), new CoverPlaceBehavior(COVER)))
                 .register();
         GTMQoLAddon.registrate().addRawLang(TOOLTIP_KEY + "0",
                 "The machine carries ME channels on all sides, like an ME Dense Cable");

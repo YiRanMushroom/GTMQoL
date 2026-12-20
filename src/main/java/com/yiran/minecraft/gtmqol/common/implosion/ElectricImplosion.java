@@ -64,7 +64,7 @@ public final class ElectricImplosion {
                         .setItemSlotOverlay(IO.OUT, 0, GTGuiTextures.IMPLOSION_OVERLAY_2)
                         .setItemSlotOverlay(IO.OUT, 1, GTGuiTextures.DUST_OVERLAY))
                 .setSound(new ExistingSoundEntry(SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS));
-        GTMQoLAddon.registrate().addRawLang(RECIPE_TYPE.registryName.toLanguageKey(), "Electric Implosion Compressor");
+        RECIPE_TYPE.setLangValue("Electric Implosion Compressor");
 
         // There is no getter for the prototype; recipeBuilder(id) copies it, onSave included.
         BiConsumer<GTRecipeBuilder, Consumer<FinishedRecipe>> previous =
@@ -81,7 +81,7 @@ public final class ElectricImplosion {
                 .rotationState(RotationState.ALL)
                 .recipeType(RECIPE_TYPE)
                 .recipeModifiers(PARALLEL_HATCH, OC_PERFECT_SUBTICK, BATCH_MODE)
-                .tooltips(Component.translatable("gtceu.multiblock.parallelizable.tooltip"),
+                .tooltips(Component.translatable("gui.gtceu.supports_parallel"),
                         Component.translatable(TOOLTIP_KEY))
                 .appearanceBlock(CASING_TUNGSTENSTEEL_ROBUST)
                 .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)

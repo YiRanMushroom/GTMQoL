@@ -17,6 +17,7 @@ import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
 import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
@@ -93,7 +94,7 @@ public final class GTMQoLMultiblocks {
                 .rotationState(RotationState.ALL)
                 .recipeType(GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
                 .recipeModifiers(PARALLEL_HATCH, OC_PERFECT_SUBTICK, BATCH_MODE)
-                .tooltips(Component.translatable("gtceu.multiblock.parallelizable.tooltip"),
+                .tooltips(Component.translatable("gui.gtceu.supports_parallel"),
                         Component.translatable(SAF_TOOLTIP_KEY, SAF_MAX_DATA_HATCHES))
                 .appearanceBlock(CASING_STEEL_SOLID)
                 // startOffset is the controller -> first block of the first slice: 5 slices to its left (1 + 4
@@ -148,7 +149,7 @@ public final class GTMQoLMultiblocks {
                 .rotationState(RotationState.ALL)
                 .recipeType(GTRecipeTypes.FUSION_RECIPES)
                 .recipeModifiers(PARALLEL_HATCH, OC_PERFECT_SUBTICK, BATCH_MODE)
-                .tooltips(Component.translatable("gtceu.multiblock.parallelizable.tooltip"),
+                .tooltips(Component.translatable("gui.gtceu.supports_parallel"),
                         Component.translatable(DTFR_TOOLTIP_KEY))
                 .appearanceBlock(() -> FusionReactorMachine.getCasingState(UV))
                 .pattern(definition -> {
@@ -203,10 +204,9 @@ public final class GTMQoLMultiblocks {
                 .recipeModifiers(PARALLEL_HATCH,
                         (machine, recipe) -> ModifierFunction.builder().durationMultiplier(1.0 / 64).build(),
                         OC_PERFECT_SUBTICK, BATCH_MODE)
-                .tooltips(Component.translatable("gtceu.multiblock.parallelizable.tooltip"),
+                .tooltips(Component.translatable("gui.gtceu.supports_parallel"),
                         Component.translatable(ILCR_TOOLTIP_KEY),
-                        Component.translatable("gtceu.machine.available_recipe_map_1.tooltip",
-                                Component.translatable("gtceu.large_chemical_reactor")))
+                        GTMachineUtils.availableRecipeTypesTooltip(GTRecipeTypes.LARGE_CHEMICAL_RECIPES))
                 .appearanceBlock(CASING_PTFE_INERT)
                 .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                         .slice("XXXXX", "XXXXX", "XXXXX", "XXXXX", "XXXXX")

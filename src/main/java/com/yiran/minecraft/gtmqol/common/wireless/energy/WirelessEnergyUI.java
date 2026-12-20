@@ -1,7 +1,7 @@
 package com.yiran.minecraft.gtmqol.common.wireless.energy;
 
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 import com.yiran.minecraft.gtmqol.common.wireless.WirelessUI;
 

@@ -31,6 +31,6 @@ public class BatchModeTrait extends MachineTrait implements IAttachConfigurators
     @Override
     public void attachRightConfigurators(Flow flow, ModularPanel<?> panel, PanelSyncManager syncManager) {
         flow.child(GTMuiWidgets.createToggleButton(this::isBatchEnabled, this::setBatchEnabled,
-                GTGuiTextures.BUTTON_BATCH[0], GTGuiTextures.BUTTON_BATCH[1], "gtceu.machine.batching"));
+                GTGuiTextures.BUTTON_BATCH[0], GTGuiTextures.BUTTON_BATCH[1], "machine.gtceu.batching"));
     }
 }

@@ -224,8 +224,8 @@ public class AssemblingMatrixInterfaceMachine extends MultiblockPartMachine
                 .child(new TextWidget<>(Text.dynamic(() -> name(shownName.getStringValue()))))
                 .child(new TextWidget<>(Text.dynamic(() -> !connected.getBoolValue() ?
                         Component.translatable(KEY + "no_matrix").withStyle(ChatFormatting.RED) :
-                        online.getBoolValue() ? Component.translatable("gtceu.gui.me_network.online") :
-                                Component.translatable("gtceu.gui.me_network.offline"))))
+                        online.getBoolValue() ? Component.translatable("gui.gtceu.machine.me_part.network.online") :
+                                Component.translatable("gui.gtceu.machine.me_part.network.offline"))))
                 .child(Flow.row()
                         .coverChildren()
                         .childPadding(2)

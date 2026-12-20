@@ -85,7 +85,7 @@ public class SteamParallelHatchPartMachine extends MultiblockPartMachine impleme
                         })
                         .marginLeft(4)
                         .verticalCenter())
-                .child(Text.lang("gtceu.machine.parallel_hatch.parallel_ui")
+                .child(Text.lang("gui.gtceu.machine.parallel_hatch.parallels")
                         .asWidget()
                         .marginLeft(4)
                         .marginRight(4)

@@ -83,7 +83,7 @@ public class StackLikeRecipeOutputProvider extends MachineTraitProvider<RecipeLo
                 var line = readOutput(cap, tag);
                 if (line == null) continue;
                 if (header) {
-                    tooltip.add(Component.translatable("gtceu.top.recipe_output"));
+                    tooltip.add(Component.translatable("integration.gtceu.jade.recipe_output"));
                     header = false;
                 }
                 tooltip.add(line);

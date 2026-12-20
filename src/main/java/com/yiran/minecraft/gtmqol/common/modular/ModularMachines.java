@@ -14,7 +14,7 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.yiran.minecraft.gtmqol.GTMQoL;
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import com.yiran.minecraft.gtmqol.common.assembler.MagicalAssembler;
@@ -89,7 +89,7 @@ public final class ModularMachines {
     }
 
 
-    public static void register(MachineDefinition simple) {
+    public static void register(MachineDefinition simple, @Nullable String langValue) {
         if (simple instanceof MultiblockMachineDefinition) return;
         int tier = simple.getTier();
         GTRecipeType[] recipeTypes = simple.getRecipeTypes();
@@ -145,7 +145,7 @@ public final class ModularMachines {
                 .workableCasingModel(BASE_CASING, overlay(namespace, name, generator))
                 // Untested: modular machines are named after their single block ("Modular ME Assembler") and say
                 // what they are in their tooltip
-                .langValue("Modular " + englishName(simple.getLangValue(), tier, name))
+                .langValue("Modular " + englishName(langValue, tier, name))
                 .tooltips(Component.translatable(TOOLTIP_KEY),
                         Component.translatable(generator ? GENERATOR_TOOLTIP_KEY : MACHINE_TOOLTIP_KEY))
                 .dynamicallyGenerated(true)

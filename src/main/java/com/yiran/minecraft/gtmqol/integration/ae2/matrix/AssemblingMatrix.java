@@ -130,7 +130,7 @@ public final class AssemblingMatrix {
                         Component.translatable(AssemblingMatrixMachine.KEY + "tooltip.4"),
                         Component.translatable(AssemblingMatrixMachine.KEY + "tooltip.5"))
                 // read when shown: the option can change while the game runs
-                .tooltipBuilder((stack, lines) -> lines.add(Component.translatable(
+                .tooltip(tooltip -> tooltip.tooltip(stack -> Component.translatable(
                         AssemblingMatrixMachine.KEY + "tooltip.6", GTMQoLConfig.get().ae2.assemblingMatrixFEPerCraft)))
                 .register();
         AssemblingMatrixMachine.addLang();

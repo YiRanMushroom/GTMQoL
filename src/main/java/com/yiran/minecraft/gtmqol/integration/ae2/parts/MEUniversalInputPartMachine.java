@@ -254,7 +254,7 @@ public class MEUniversalInputPartMachine extends MEInputBusPartMachine implement
         if (!isRemote()) {
             setAutoPull(!autoPull);
             context.getPlayer().sendSystemMessage(Component.translatable(autoPull ?
-                    "gtceu.machine.me.stocking_auto_pull_enabled" : "gtceu.machine.me.stocking_auto_pull_disabled"));
+                    "gui.gtceu.machine.me_stocking.auto_pull.enabled" : "gui.gtceu.machine.me_stocking.auto_pull.disabled"));
         }
         return InteractionResult.sidedSuccess(isRemote());
     }
@@ -360,8 +360,8 @@ public class MEUniversalInputPartMachine extends MEInputBusPartMachine implement
 
         var flow = Flow.col().coverChildren();
         flow.child(Text.dynamic(() -> isOnlineValue.getBoolValue() ?
-                Component.translatable("gtceu.gui.me_network.online") :
-                Component.translatable("gtceu.gui.me_network.offline"))
+                Component.translatable("gui.gtceu.machine.me_part.network.online") :
+                Component.translatable("gui.gtceu.machine.me_part.network.offline"))
                 .asWidget().marginTop(2).marginBottom(4));
         flow.child(new ListWidget<>()
                 .size(UniversalConfigWidget.COLUMNS * 18 + 4, VISIBLE_ROWS * UniversalConfigWidget.PAIR_HEIGHT)

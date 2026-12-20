@@ -55,7 +55,7 @@ public class GTMQoLMachineBuilder<D extends MachineDefinition, M extends MetaMac
     public GTMQoLMachineBuilder<D, M> workableTiered(GTRecipeType recipeType, ResourceLocation model) {
         return recipeType(recipeType)
                 .workableTieredHullModel(model)
-                .tooltips(GTMachineUtils.workableTiered(tier, V[tier], V[tier] * 64, recipeType,
+                .tooltips(GTMachineUtils.workableTiered(tier, V[tier] * 64, recipeType,
                         defaultTankSizeFunction.applyAsInt(tier), true));
     }
 }

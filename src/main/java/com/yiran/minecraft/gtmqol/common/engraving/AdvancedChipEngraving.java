@@ -75,7 +75,7 @@ public final class AdvancedChipEngraving {
     /** The automation line only where the Overclocked ME Pattern Buffer exists. */
     private static Component[] tooltips() {
         List<Component> lines = new ArrayList<>(List.of(
-                Component.translatable("gtceu.multiblock.parallelizable.tooltip"),
+                Component.translatable("gui.gtceu.supports_parallel"),
                 Component.translatable(TOOLTIP_KEY + "0"),
                 Component.translatable(TOOLTIP_KEY + "1")));
         if (GTCEu.Mods.isAE2Loaded() && GTMQoLConfig.get().ae2.overclockedPatternBuffer) {
@@ -92,7 +92,7 @@ public final class AdvancedChipEngraving {
                 .setEUIO(IO.IN)
                 .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
                 .setSound(GTSoundEntries.ELECTROLYZER);
-        GTMQoLAddon.registrate().addRawLang(RECIPE_TYPE.registryName.toLanguageKey(), NAME);
+        RECIPE_TYPE.setLangValue(NAME);
 
         // There is no getter for the prototype; recipeBuilder(id) copies it, onSave included.
         BiConsumer<GTRecipeBuilder, Consumer<FinishedRecipe>> previous =
@@ -113,8 +113,7 @@ public final class AdvancedChipEngraving {
                 .recipeType(RECIPE_TYPE)
                 .recipeModifiers(DEFAULT_ENVIRONMENT_REQUIREMENT, PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK, BATCH_MODE)
                 .tooltips(tooltips())
-                .conditionalTooltip(GTMachineUtils.defaultEnvironmentRequirement(),
-                        ConfigHolder.INSTANCE.gameplay.environmentalHazards)
+                .tooltip(tooltip -> tooltip.tooltip(GTMachineUtils.DEFAULT_ENV_REQUIREMENT))
                 .appearanceBlock(CASING_LASER_SAFE_ENGRAVING)
                 .pattern(definition -> {
                     String[] end = { "XXXXXXX", "XXXXXXX", "XXGGGXX", "XXGGGXX", "XXGGGXX", "XXXXXXX", "XXXXXXX" };

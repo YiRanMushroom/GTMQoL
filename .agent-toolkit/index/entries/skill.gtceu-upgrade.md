@@ -41,3 +41,9 @@ Steps:
 8. Look for new upstream features overlapping ours.
 
 `gtceu_min_version` (mods.toml lower bound, `8.0.0-SNAPSHOT`) stays separate from the pinned coordinate because GTCEu reports `8.0.0-SNAPSHOT+<commit>` at runtime.
+
+2026-12-20 bump (1.21 build 165, 1.20 build 374), what cost time:
+- A compile that passes says nothing about mixins: `runData` (MixinTargetCheck) found three stale targets. Read the failures one at a time, each run stops at the first.
+- GTCEu's own lang keys: collect the `gtceu` keys we use in Java and look each up in upstream's generated `en_us.json`; for a missing one, find the old English text in the old `en_us.json` and the key that has that text now. Nothing fails at compile or load for a renamed key.
+- A headless dedicated server checks loading in a minute and found a client-only class in a mixin: in the run directory set `level-name` to a throwaway world and another port in `server.properties` (put the file back after), start `runServer` with `JAVA_TOOL_OPTIONS=-Djava.awt.headless=true`, wait for `Done (`, read the log, kill the process that listens on the port. 1.20's run directory has no `eula.txt`: the user accepts that, not the agent.
+- A client without clicking: move the server's throwaway world into `run/saves` and start `runClient --args="@<repo>/build/moddev/clientRunProgramArgs.txt --quickPlaySingleplayer <world>"` (`--args` replaces the arguments, so the args file comes first); the log shows the join and EMI's plugins loading. The game window takes no background clicks, so anything clicked needs full-screen control, which the user finds slow.

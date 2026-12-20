@@ -1,12 +1,12 @@
 package com.yiran.minecraft.gtmqol.common.wireless.energy;
 
+import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.yiran.minecraft.gtmqol.GTMQoL;
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import com.yiran.minecraft.gtmqol.common.wireless.IOStats;
@@ -24,6 +24,8 @@ import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelPropertie
  * Wireless energy machines. The binding lang shared by every wireless kind comes from
  * {@link com.yiran.minecraft.gtmqol.common.wireless.WirelessUI#addSharedLang()}.
  */
+// Untested: with gtceu build 374 (lang refactor), our machines show their names and the gtceu texts we reuse (voltage
+// lines here, network status, auto-pull, part sharing, parallel, per tick) are not raw keys
 public final class WirelessEnergyMachines {
 
     public static final String NETWORK_TOOLTIP_KEY = "gtmqol.wireless.tooltip.energy_network";
@@ -63,8 +65,7 @@ public final class WirelessEnergyMachines {
                     .allowCoverOnFront(true)
                     .langValue(VNF[tier] + " Wireless Energy Hatch")
                     .tooltips(Component.translatable(HATCH_INPUT_TOOLTIP_KEY),
-                            Component.translatable("gtceu.universal.tooltip.voltage_in",
-                                    FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
+                            GTCommonComponents.Tooltips.voltage(IO.IN, tier),
                             Component.translatable(AMPERAGE_TOOLTIP_KEY,
                                     WirelessEnergyHatchPartMachine.DEFAULT_AMPERAGE),
                             tier < MAX ? Component.translatable(OVERCLOCK_TOOLTIP_KEY, VNF[tier + 1]) : null,
@@ -83,8 +84,7 @@ public final class WirelessEnergyMachines {
                     .allowCoverOnFront(true)
                     .langValue(VNF[tier] + " Wireless Dynamo Hatch")
                     .tooltips(Component.translatable(HATCH_OUTPUT_TOOLTIP_KEY),
-                            Component.translatable("gtceu.universal.tooltip.voltage_out",
-                                    FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
+                            GTCommonComponents.Tooltips.voltage(IO.OUT, tier),
                             Component.translatable(AMPERAGE_TOOLTIP_KEY,
                                     WirelessEnergyHatchPartMachine.DEFAULT_AMPERAGE),
                             Component.translatable(NETWORK_TOOLTIP_KEY))
@@ -100,8 +100,7 @@ public final class WirelessEnergyMachines {
                     .langValue(VNF[tier] + " Wireless Energy Accessor")
                     .tooltips(Component.translatable(ACCESSOR_TOOLTIP_KEY),
                             Component.translatable(ACCESSOR_ANY_VOLTAGE_TOOLTIP_KEY),
-                            Component.translatable("gtceu.universal.tooltip.voltage_out",
-                                    FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
+                            GTCommonComponents.Tooltips.voltage(IO.OUT, tier),
                             Component.translatable(AMPERAGE_TOOLTIP_KEY,
                                     WirelessEnergyHatchPartMachine.DEFAULT_AMPERAGE),
                             Component.translatable(NETWORK_TOOLTIP_KEY))

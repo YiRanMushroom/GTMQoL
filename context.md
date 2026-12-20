@@ -14,6 +14,11 @@ computers, so paths differ (`C:\Users\yiran.wang\IdeaProjects\` or `E:\code\Mine
   GTCEu v8 snapshot pinned in `gradle.properties`. Java only.
 - Not on this branch: MI gregification (no Forge 1.20.1 build of MI); late regeneration for KubeJS machines.
   Code differences: `build.branch-differences`.
+- GTCEu bump (2026-12-20, uncommitted until the user asks): build 374 / MUI build 31, with GTCEu's lang refactor
+  (machine names are `machine.gtmqol.*`, GTCEu's own keys renamed) and EMI, not JEI, in dev: players need JEI
+  15.74.0.234 or newer with the new ModularUI, say so in the release notes. Only runData and the client's main menu
+  were run; nothing was clicked in game (`status.untested` gtceu-374-*, server-upload-toast). Details: 1.21's
+  context.md and `skill.gtceu-upgrade`.
 
 ## To do
 

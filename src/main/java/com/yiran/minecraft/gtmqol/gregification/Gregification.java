@@ -125,7 +125,7 @@ public final class Gregification {
                 .setSound(type.sound());
         type.recipeType().apply(recipeType);
         RECIPE_TYPES.add(recipeType);
-        RuntimeGeneration.addLanguageEntry(GTMQoL.MOD_ID, "en_us", recipeType.registryName.toLanguageKey(),
+        RuntimeGeneration.addLanguageEntry(GTMQoL.MOD_ID, "en_us", recipeType.getLanguageKey(),
                 type.englishName());
         return recipeType;
     }

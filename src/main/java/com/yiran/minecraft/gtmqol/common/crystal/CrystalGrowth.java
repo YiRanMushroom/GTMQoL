@@ -54,7 +54,7 @@ public final class CrystalGrowth {
                 .setMaxSize(IO.IN, BlockProviderRecipeCapability.CAP, 1)
                 .setEUIO(IO.IN)
                 .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW));
-        GTMQoLAddon.registrate().addRawLang(RECIPE_TYPE.registryName.toLanguageKey(), "Crystal Growth");
+        RECIPE_TYPE.setLangValue("Crystal Growth");
     }
 
     /** From GTCEu's machine {@code RegisterEvent}. */

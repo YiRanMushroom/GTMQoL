@@ -122,7 +122,7 @@ public final class PersonalBeacon {
                 .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
                 .addCustomRecipeLogic(PotionCoreInfuserRecipes.INSTANCE)
                 .setSound(GTSoundEntries.CHEMICAL);
-        GTMQoLAddon.registrate().addRawLang(INFUSER_RECIPES.registryName.toLanguageKey(), "Potion Core Infuser");
+        INFUSER_RECIPES.setLangValue("Potion Core Infuser");
     }
 
     public static void initMachines() {

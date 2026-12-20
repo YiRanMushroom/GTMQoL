@@ -49,10 +49,10 @@ public final class AE2Machines {
                 .abilities(PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS)
                 .colorOverlayTieredHullModel(GTCEu.id("block/overlay/appeng/me_buffer_hatch"))
                 .langValue("Overclocked ME Pattern Buffer")
-                .tooltips(Component.translatable("block.gtceu.pattern_buffer.desc.0"),
-                        Component.translatable("block.gtceu.pattern_buffer.desc.1"),
-                        Component.translatable("block.gtceu.pattern_buffer.desc.2"),
-                        Component.translatable("gtceu.part_sharing.enabled"))
+                .tooltips(Component.translatable("machine.gtceu.me_pattern_buffer.tooltip.0"),
+                        Component.translatable("machine.gtceu.me_pattern_buffer.tooltip.1"),
+                        Component.translatable("machine.gtceu.me_pattern_buffer.tooltip.2"),
+                        Component.translatable("multiblock.gtceu.part_sharing.enabled"))
                 .register();
 
         addLang(PatternBatching.TITLE_KEY, "Pattern Batching");

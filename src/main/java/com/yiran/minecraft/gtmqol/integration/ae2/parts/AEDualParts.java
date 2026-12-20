@@ -49,9 +49,9 @@ public final class AEDualParts {
                 .colorOverlayTieredHullModel(GTCEu.id("block/overlay/appeng/me_input_bus"))
                 .langValue("ME Dual Input")
                 .tooltips(Component.translatable(DUAL_INPUT_TOOLTIP),
-                        Component.translatable("gtceu.machine.me.item_import.tooltip"),
-                        Component.translatable("gtceu.machine.me.copy_paste.tooltip"),
-                        Component.translatable("gtceu.part_sharing.enabled"))
+                        Component.translatable("machine.gtceu.me.item_import.tooltip"),
+                        Component.translatable("machine.gtceu.me.copy_paste.tooltip"),
+                        Component.translatable("multiblock.gtceu.part_sharing.enabled"))
                 .register();
 
         ME_DUAL_OUTPUT = GTMQoLAddon.machine("me_dual_output", MEDualOutputPartMachine::new)
@@ -61,8 +61,8 @@ public final class AEDualParts {
                 .colorOverlayTieredHullModel(GTCEu.id("block/overlay/appeng/me_output_bus"))
                 .langValue("ME Dual Output")
                 .tooltips(Component.translatable(DUAL_OUTPUT_TOOLTIP),
-                        Component.translatable("gtceu.machine.me.export.tooltip"),
-                        Component.translatable("gtceu.part_sharing.enabled"))
+                        Component.translatable("machine.gtceu.me.export.tooltip"),
+                        Component.translatable("multiblock.gtceu.part_sharing.enabled"))
                 .register();
 
         ME_UNIVERSAL_INPUT = GTMQoLAddon.machine("me_universal_input", MEUniversalInputPartMachine::new)
@@ -72,9 +72,9 @@ public final class AEDualParts {
                 .colorOverlayTieredHullModel(GTCEu.id("block/overlay/appeng/me_input_bus"))
                 .langValue("ME Universal Input")
                 .tooltips(Component.translatable(UNIVERSAL_INPUT_TOOLTIP),
-                        Component.translatable("gtceu.machine.me.item_import.tooltip"),
-                        Component.translatable("gtceu.machine.me.copy_paste.tooltip"),
-                        Component.translatable("gtceu.part_sharing.enabled"))
+                        Component.translatable("machine.gtceu.me.item_import.tooltip"),
+                        Component.translatable("machine.gtceu.me.copy_paste.tooltip"),
+                        Component.translatable("multiblock.gtceu.part_sharing.enabled"))
                 .register();
 
         ME_UNIVERSAL_OUTPUT = GTMQoLAddon.machine("me_universal_output", MEUniversalOutputPartMachine::new)
@@ -84,8 +84,8 @@ public final class AEDualParts {
                 .colorOverlayTieredHullModel(GTCEu.id("block/overlay/appeng/me_output_bus"))
                 .langValue("ME Universal Output")
                 .tooltips(Component.translatable(UNIVERSAL_OUTPUT_TOOLTIP),
-                        Component.translatable("gtceu.machine.me.export.tooltip"),
-                        Component.translatable("gtceu.part_sharing.enabled"))
+                        Component.translatable("machine.gtceu.me.export.tooltip"),
+                        Component.translatable("multiblock.gtceu.part_sharing.enabled"))
                 .register();
 
         GTMQoLAddon.registrate().addRawLang(DUAL_INPUT_TOOLTIP, "Stocks items and fluids in 36 slots");

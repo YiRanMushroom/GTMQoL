@@ -82,7 +82,7 @@ public final class PatternCrafter {
                 .addCustomRecipeLogic(PatternCrafterLogic.INSTANCE)
                 .UI(PatternCrafterUI::apply)
                 .setSound(GTSoundEntries.ASSEMBLER);
-        GTMQoLAddon.registrate().addRawLang(RECIPE_TYPE.registryName.toLanguageKey(), "Pattern Crafter");
+        RECIPE_TYPE.setLangValue("Pattern Crafter");
     }
 
     /** From GTCEu's machine {@code RegisterEvent}. */

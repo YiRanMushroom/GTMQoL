@@ -44,3 +44,5 @@ Deleted after the 2026-10-14 GTCEu bump (fixed upstream, GTCEu #5540 ghost circu
 Per-fix entries: gtceufix.*.
 
 Upstream check 2026-11-16 (GregTech-Modern 1.20.1 d24b74a, 1.21 d5bafc8; clone in E:/code/Minecraft/GregTech-Modern/<branch>, issues from #2096 and PRs from #3954 searched): every mixin here is still needed, none fixed upstream and no open PR fixes one. Reported upstream without a PR: AEConfigSyncHandler (#5567), EnergyContainerList.hasPrimeFactorGreaterThanTwo (#3697, since 2025-08), maybe the bloom crash (#5449, no stack trace in the text). Not reported: all others. ModularUI's own bugs (AbstractWidget menu, BaseSchemaRenderer, DummyChunkSource, RecipeSlotAccessor) belong to brachy.modularui, whose tracker was not checked.
+
+Upstream check 2026-12-20 (GTCEu 1.20.1 build 374, c076f1c): nothing here is fixed upstream; every mixin stays. On 1.21 build 165 fixed the fluid output components (#5688), so `GTEmiRecipeMixin` is 1.20.1 only now.

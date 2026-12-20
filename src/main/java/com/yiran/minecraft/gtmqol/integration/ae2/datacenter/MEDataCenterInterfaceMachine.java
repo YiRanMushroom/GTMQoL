@@ -83,8 +83,8 @@ public class MEDataCenterInterfaceMachine extends MultiblockPartMachine implemen
                 .child(new TextWidget<>(Text.dynamic(() -> !connected.getBoolValue() ?
                         Component.translatable(MEDataCenterMachine.KEY + "interface.no_data_center")
                                 .withStyle(ChatFormatting.RED) :
-                        online.getBoolValue() ? Component.translatable("gtceu.gui.me_network.online") :
-                                Component.translatable("gtceu.gui.me_network.offline")))));
+                        online.getBoolValue() ? Component.translatable("gui.gtceu.machine.me_part.network.online") :
+                                Component.translatable("gui.gtceu.machine.me_part.network.offline")))));
     }
 
     @Override

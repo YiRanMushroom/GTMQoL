@@ -16,7 +16,7 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.mui.GTMuiWidgets;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import com.yiran.minecraft.gtmqol.common.crafter.ICrafterPattern;
 import com.yiran.minecraft.gtmqol.common.crafter.PatternCrafter;
@@ -155,7 +155,7 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
                 getUpwardsFacing());
         if (!CasingFrameBox.isCentered(bounds)) {
             state.setError(new PatternStringError(
-                    Component.translatable("gtceu.predicate_error.cleanroom.not_centered")));
+                    Component.translatable("multiblock.gtceu.pattern_error.cleanroom.not_centered")));
             invalidateStructure();
             return;
         }

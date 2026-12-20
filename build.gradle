@@ -248,7 +248,9 @@ dependencies {
     modCompileOnly "mezz.jei:jei-${project.minecraft_version}-forge:${project.jei_version}"
 
     // Dev-only mods so the test client has recipe viewing, ME networks and KubeJS (GTCEu's optional deps).
-    modLocalRuntime "mezz.jei:jei-${project.minecraft_version}-forge:${project.jei_version}"
+    // EMI, not JEI: ModularUI build 31 refuses JEI below 15.74.0.234, and on that JEI gtceu build 374's own
+    // FluidHelperMixin fails (getTooltip takes a List there, gtceu still builds against 15.20.0.115).
+    modLocalRuntime "dev.emi:emi-forge:${project.emi_version}"
     modGameRuntime "dev.latvian.mods:kubejs-forge:${project.kubejs_version}"
     // KubeJS requires the rhino mod (>= 2001.2.2-build.1). Loom pulled it in transitively; the remapping configuration
     // of ModDevGradle does not, so it is listed by hand (Latvian maven).

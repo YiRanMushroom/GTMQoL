@@ -11,7 +11,7 @@ import com.gregtechceu.gtceu.api.multiblock.error.PatternStringError;
 import com.gregtechceu.gtceu.api.multiblock.pattern.PatternState;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import com.yiran.minecraft.gtmqol.common.ui.DepositHandler;
 import com.yiran.minecraft.gtmqol.common.ui.ItemGridEntry;
@@ -141,7 +141,7 @@ public class MEDataCenterMachine extends MultiblockControllerMachine implements 
                 getUpwardsFacing());
         if (!CasingFrameBox.isCentered(bounds)) {
             state.setError(new PatternStringError(
-                    Component.translatable("gtceu.predicate_error.cleanroom.not_centered")));
+                    Component.translatable("multiblock.gtceu.pattern_error.cleanroom.not_centered")));
             invalidateStructure();
             return;
         }

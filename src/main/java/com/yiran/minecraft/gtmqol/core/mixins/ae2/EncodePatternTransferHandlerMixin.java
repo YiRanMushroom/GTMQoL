@@ -2,7 +2,6 @@ package com.yiran.minecraft.gtmqol.core.mixins.ae2;
 
 import appeng.api.stacks.GenericStack;
 import appeng.integration.modules.jei.transfer.EncodePatternTransferHandler;
-import brachy.modularui.integration.jei.JeiIngredientHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
@@ -23,9 +22,12 @@ import java.util.List;
 /**
  * Processing patterns encoded from JEI leave out the inputs that aren't consumed (chance 0). JEI's slots don't know
  * about chances, so they are matched back to the recipe's contents: {@code GTRecipeJEICategory} adds one input slot
- * per stack of each item content, then of each fluid content, then {@code StackLikeJei} one per stack-like content
- * (e.g. chemicals, encoded through AppMek's converter). AE2 skips empty input slots.
+ * per item content, then per fluid content, then two per input capability (the stacks addons list for it, empty for
+ * ours), then {@code StackLikeJei} one per stack-like content (e.g. chemicals, encoded through AppMek's converter).
+ * AE2 skips empty input slots.
  */
+// Untested: with gtceu build 374 (new JEI slot layout), a processing pattern encoded from JEI on 1.20 leaves out the
+// not consumed inputs (circuit, mold)
 @Mixin(EncodePatternTransferHandler.class)
 public class EncodePatternTransferHandlerMixin {
 
@@ -39,16 +41,11 @@ public class EncodePatternTransferHandlerMixin {
         if (!(recipeBase instanceof GTRecipe recipe) || !GTMQoLConfig.get().ae2.skipNotConsumedInputs) return inputs;
 
         List<Boolean> consumed = new ArrayList<>(inputs.size());
-        for (Content content : recipe.getInputContents(ItemRecipeCapability.CAP)) {
-            int slots = JeiIngredientHandler.toJeiIngredient(ItemRecipeCapability
-                    .mapIngredientToEntryList(ItemRecipeCapability.CAP.of(content.content()))).size();
-            for (int i = 0; i < slots; i++) consumed.add(content.chance() != 0);
-        }
-        for (Content content : recipe.getInputContents(FluidRecipeCapability.CAP)) {
-            int slots = JeiIngredientHandler.toJeiIngredient(FluidRecipeCapability
-                    .mapIngredientToEntryList(FluidRecipeCapability.CAP.of(content.content()))).size();
-            for (int i = 0; i < slots; i++) consumed.add(content.chance() != 0);
-        }
+        // one slot per item content, then one per fluid content
+        for (Content content : recipe.getInputContents(ItemRecipeCapability.CAP)) consumed.add(content.chance() != 0);
+        for (Content content : recipe.getInputContents(FluidRecipeCapability.CAP)) consumed.add(content.chance() != 0);
+        // then an item and a fluid slot per input capability, for the stacks addons list (getRecipeViewerStacks)
+        for (int i = 0; i < recipe.inputs.size() * 2; i++) consumed.add(true);
         // StackLikeJei adds them after the items and fluids, one slot per content with stacks
         for (var cap : GenericStackLikeRecipeCapability.ALL) gtmqol$addStackLike(consumed, cap, recipe);
         // a layout we don't know

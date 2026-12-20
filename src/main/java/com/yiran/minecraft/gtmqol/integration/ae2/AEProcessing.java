@@ -88,7 +88,7 @@ public final class AEProcessing {
                 .prepareBuilder(builder -> builder.EUt(VA[LV]))
                 .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
                 .setSound(GTSoundEntries.ASSEMBLER);
-        GTMQoLAddon.registrate().addRawLang(ME_ASSEMBLER_RECIPES.registryName.toLanguageKey(), "ME Assembler");
+        ME_ASSEMBLER_RECIPES.setLangValue("ME Assembler");
 
         ME_CIRCUIT_SLICER_RECIPES = GTRecipeTypes.register(GTMQoL.id("me_circuit_slicer"), GTRecipeTypes.ELECTRIC)
                 .setMaxIOSize(1, 1, 0, 0)
@@ -96,8 +96,7 @@ public final class AEProcessing {
                 .prepareBuilder(builder -> builder.EUt(VA[LV]))
                 .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_CUTTER))
                 .setSound(GTSoundEntries.CUT);
-        GTMQoLAddon.registrate().addRawLang(ME_CIRCUIT_SLICER_RECIPES.registryName.toLanguageKey(),
-                "ME Circuit Slicer");
+        ME_CIRCUIT_SLICER_RECIPES.setLangValue("ME Circuit Slicer");
     }
 
     /** From GTCEu's machine {@code RegisterEvent}. */

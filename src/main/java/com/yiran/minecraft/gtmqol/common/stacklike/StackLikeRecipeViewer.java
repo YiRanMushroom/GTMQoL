@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeTypeUILayout;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
 import com.gregtechceu.gtceu.api.recipe.gui.RecipeViewerCapabilityLayoutBuilder;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
 import brachy.modularui.drawable.GuiTextures;
@@ -78,7 +79,8 @@ public final class StackLikeRecipeViewer {
             slot.chance((float) content.chance() / content.maxChance());
 
             // The chance is in the recipe viewer's own tooltip, as for gtceu's fluids.
-            if (perTick) slot.tooltipBuilder(tooltip -> tooltip.addLine(Component.translatable("gtceu.gui.content.per_tick")));
+            if (perTick) slot.tooltipBuilder(tooltip -> tooltip.addLine(
+                    Component.translatable("gui.gtceu.recipe_content.per_tick").withStyle(ChatFormatting.GREEN)));
 
             if (io == IO.IN && content.chance() == 0) slot.recipeSlotRole(RecipeSlotRole.CATALYST);
             else if (io == IO.IN) slot.recipeSlotRole(RecipeSlotRole.INPUT);

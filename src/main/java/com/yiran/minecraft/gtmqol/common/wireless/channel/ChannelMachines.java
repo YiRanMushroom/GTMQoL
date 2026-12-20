@@ -30,7 +30,7 @@ import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelPropertie
 public final class ChannelMachines {
 
     private static final String CHANNEL_TOOLTIP_KEY = "gtmqol.channel.tooltip";
-    private static final String NO_SHARING_KEY = "gtceu.part_sharing.disabled";
+    private static final String NO_SHARING_KEY = "multiblock.gtceu.part_sharing.disabled";
 
     private static final ResourceLocation WIRELESS_OVERLAY = GTMQoL.id("block/overlay/machine/overlay_wireless");
 

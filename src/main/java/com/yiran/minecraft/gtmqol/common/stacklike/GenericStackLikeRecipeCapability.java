@@ -15,7 +15,7 @@ import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.content.IContentSerializer;
 import com.gregtechceu.gtceu.api.recipe.lookup.ingredient.AbstractMapIngredient;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTMath;
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 
@@ -76,7 +76,7 @@ public class GenericStackLikeRecipeCapability<S, I> extends RecipeCapability<I> 
         List<S> stacks = type.getStacks(ingredient);
         if (stacks.isEmpty()) return Component.empty();
         return Component.literal(FormattingUtil.formatNumbers(amount) + " ")
-                .append(Component.translatable("gtceu.gui.content.times_item", type.displayName(stacks.get(0))));
+                .append(Component.translatable("gui.gtceu.recipe_content.times_item", type.displayName(stacks.get(0))));
     }
 
     @Override

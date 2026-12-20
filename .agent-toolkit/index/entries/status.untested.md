@@ -523,5 +523,23 @@ name = "parallel-input-amounts"
 value = "A multiblock fed from an ME network with over 2.1 billion of an input it uses 2+ per craft, at parallels needing more than 2.1 billion of it per run: the full amount is taken (before: at most 2.1 billion)"
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/ParallelLogicMixin.java"
 snippet = "// Untested: a multiblock fed from an ME network with over 2.1 billion of an input it uses 2 or more of per craft, with"
+
+[[items]]
+name = "gtceu-374-lang"
+value = "1.20 on GTCEu build 374 (lang refactor #3246): every machine of ours shows its name (keys are machine.gtmqol.* now), recipe types show theirs in the recipe viewer, and the GTCEu texts we reuse (network status, auto-pull, part sharing, parallel, voltage lines, per tick) are not raw keys."
+path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/energy/WirelessEnergyMachines.java"
+snippet = "GTCommonComponents.Tooltips.voltage(IO.IN, tier)"
+
+[[items]]
+name = "gtceu-374-jei"
+value = "1.20 on GTCEu build 374: nothing through JEI has run (dev has EMI now; players need JEI 15.74.0.234 or newer with the new ModularUI): recipe lookups, stack-like slots in GT recipes, pattern encoding from JEI leaving out not consumed inputs, the Pattern Crafter's transfer."
+path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/ae2/EncodePatternTransferHandlerMixin.java"
+snippet = "// Untested: with gtceu build 374"
+
+[[items]]
+name = "server-upload-toast"
+value = "A dedicated server should start again (AssemblingMatrixUploadToast lost @OnlyIn; only 1.21's headless dev server was run): on a server, Shift-clicking encode still uploads the pattern to the Assembling Matrix and shows the toast."
+path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/AssemblingMatrixUploadToast.java"
+snippet = "// No @OnlyIn:"
 +++
 Remind the user of these at the start of a session. Once one is checked: delete its Untested: comment; the item goes stale, then remove it (index_update remove_items).

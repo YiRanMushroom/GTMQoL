@@ -8,7 +8,7 @@ import com.gregtechceu.gtceu.common.data.GTCovers;
 import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
 import com.gregtechceu.gtceu.common.item.behavior.CoverPlaceBehavior;
 import com.gregtechceu.gtceu.common.item.behavior.TooltipBehavior;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.yiran.minecraft.gtmqol.GTMQoL;
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyCover;
@@ -109,10 +109,8 @@ public final class WirelessCovers {
                 .item(name, ComponentItem::create)
                 .lang(lang)
                 .model((ctx, prov) -> prov.generated(ctx, WIRELESS_OVERLAY))
-                .onRegister(attach(new TooltipBehavior(lines -> {
-                    lines.addAll(List.of(tooltips));
-                    lines.add(Component.translatable(COVER_BINDING_TOOLTIP_KEY));
-                }), new CoverPlaceBehavior(cover)))
+                .onRegister(attach(new TooltipBehavior(lines -> lines.tooltips(tooltips)
+                        .tooltip(Component.translatable(COVER_BINDING_TOOLTIP_KEY))), new CoverPlaceBehavior(cover)))
                 .register();
     }
 

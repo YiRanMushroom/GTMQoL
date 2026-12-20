@@ -43,6 +43,6 @@ public abstract class MachineBuilderMixin implements IDynamicGenerationHandler {
         if (gtmqol$dynamicGenerated) {
             RuntimeGeneration.addMachine((MachineBuilder<?, ?, ?>) (Object) this, cir.getReturnValue());
         }
-        ModularMachines.register(cir.getReturnValue());
+        ModularMachines.register(cir.getReturnValue(), ((MachineBuilder<?, ?, ?>) (Object) this).langValue());
     }
 }
