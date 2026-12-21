@@ -10,7 +10,7 @@ dir = [ "GTMQoL.java", "GTMQoLAddon.java", "RenamedIds.java", "api/", "client/",
 
 [[links]]
 path = "src/main/java/com/yiran/minecraft/gtmqol/common"
-dir = [ "assembler/", "autobuild/", "beacon/", "blockprovider/", "circuit/", "crafter/", "crystal/", "engraving/", "feinput/", "ghost/", "greenhouse/", "implosion/", "modular/", "multiblock/", "overclock/", "potion/", "probable/", "recipedb/", "singleblock/", "stacklike/", "steam/", "test/", "ui/", "wireless/" ]
+dir = [ "assembler/", "autobuild/", "beacon/", "blockprovider/", "circuit/", "crafter/", "crystal/", "engraving/", "feinput/", "fishingpond/", "ghost/", "greenhouse/", "implosion/", "modular/", "multiblock/", "overclock/", "potion/", "probable/", "recipedb/", "singleblock/", "stacklike/", "steam/", "test/", "ui/", "voidminer/", "wireless/" ]
 
 [[links]]
 path = "src/main/java/com/yiran/minecraft/gtmqol/core"
@@ -18,7 +18,7 @@ dir = [ "AE2MixinPlugin.java", "GTMQoLMixinConfigPlugin.java", "GTMQoLMixinPlugi
 
 [[links]]
 path = "src/main/java/com/yiran/minecraft/gtmqol/data"
-dir = [ "recipe/", "tag/" ]
+dir = [ "lang/", "recipe/", "tag/" ]
 
 [[links]]
 path = "src/main/java/com/yiran/minecraft/gtmqol/integration"
@@ -63,3 +63,5 @@ integration/         ae2/ (AE2Machines, AEProcessing, AECrafterPattern; patternb
 ```
 
 Datagen output is committed in `src/generated/resources` (on the main resources source set); static textures in `src/main/resources/assets/gtmqol/`.
+
+Format: GTCEu's Spotless rules (spotless/, gradle/scripts/spotless.gradle). `gradle.sh <21|20> spotlessApply` formats only the files that differ from the pushed branch.

@@ -3,28 +3,24 @@ package com.yiran.minecraft.gtmqol.common.wireless.energy;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.machine.feature.IDataStickInteractable;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredIOPartMachine;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
-
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 
 import brachy.modularui.factory.PosGuiData;
 import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.ParentWidget;
+import com.yiran.minecraft.gtmqol.common.wireless.IWirelessMachine;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 
 /**
  * Hatch giving its multiblock FE from the bound network ({@link IO#IN}) or taking FE from it into the network
  * ({@link IO#OUT}), as much as it asks in a tick. Found through {@link WirelessFEMachines#FE_INPUT} and
  * {@link WirelessFEMachines#FE_OUTPUT}.
  */
-public class WirelessFEHatchPartMachine extends TieredIOPartMachine implements IMuiMachine, IDataStickInteractable {
+public class WirelessFEHatchPartMachine extends TieredIOPartMachine implements IMuiMachine, IWirelessMachine {
 
     @SaveField
     @SyncToClient
@@ -59,13 +55,8 @@ public class WirelessFEHatchPartMachine extends TieredIOPartMachine implements I
     }
 
     @Override
-    public InteractionResult onDataStickUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickUse(player, dataStick);
-    }
-
-    @Override
-    public InteractionResult onDataStickShiftUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickShiftUse(player, dataStick);
+    public WirelessBindingTrait getBinding() {
+        return binding;
     }
 
     @Override

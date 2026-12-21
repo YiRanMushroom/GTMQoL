@@ -16,11 +16,6 @@ import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
-import com.yiran.minecraft.gtmqol.GTMQoL;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
-import com.yiran.minecraft.gtmqol.integration.ae2.AEProcessing;
-import com.yiran.minecraft.gtmqol.integration.ae2.CasingFrameBox;
-import com.yiran.minecraft.gtmqol.integration.ae2.matrix.AssemblingMatrixPartRender;
 
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.network.chat.Component;
@@ -31,6 +26,11 @@ import appeng.block.crafting.AbstractCraftingUnitBlock;
 import appeng.block.crafting.ICraftingUnitType;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import com.yiran.minecraft.gtmqol.GTMQoL;
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.integration.ae2.AEProcessing;
+import com.yiran.minecraft.gtmqol.integration.ae2.CasingFrameBox;
+import com.yiran.minecraft.gtmqol.integration.ae2.CasingFrameBoxPartRender;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
@@ -95,7 +95,7 @@ public final class MEDataCenter {
                 .modelProperty(CasingFrameBox.CASING_TIER, IV)
                 .modelProperty(RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
                 .model(CasingFrameBox.controllerModel(GTCEu.id("block/multiblock/data_bank"))
-                        .andThen(b -> b.addDynamicRenderer(AssemblingMatrixPartRender::new)
+                        .andThen(b -> b.addDynamicRenderer(CasingFrameBoxPartRender::new)
                                 .addDynamicRenderer(MEDataCenterStarsRender::new)))
                 .langValue("ME Data Center")
                 .tooltips(Component.translatable(MEDataCenterMachine.KEY + "tooltip.0"),

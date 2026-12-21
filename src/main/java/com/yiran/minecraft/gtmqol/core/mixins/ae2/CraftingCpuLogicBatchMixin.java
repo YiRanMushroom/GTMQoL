@@ -1,8 +1,5 @@
 package com.yiran.minecraft.gtmqol.core.mixins.ae2;
 
-import com.yiran.minecraft.gtmqol.integration.ae2.crafting.PartialPush;
-import com.yiran.minecraft.gtmqol.integration.ae2.crafting.PatternBatch;
-
 import net.minecraft.world.level.Level;
 
 import appeng.api.config.Actionable;
@@ -14,6 +11,7 @@ import appeng.api.stacks.AEKey;
 import appeng.api.stacks.KeyCounter;
 import appeng.crafting.execution.CraftingCpuHelper;
 import appeng.crafting.execution.CraftingCpuLogic;
+import appeng.crafting.execution.ExecutingCraftingJob.TaskProgress;
 import appeng.crafting.execution.InputTemplate;
 import appeng.crafting.inv.ICraftingInventory;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -23,6 +21,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import com.yiran.minecraft.gtmqol.integration.ae2.crafting.PartialPush;
+import com.yiran.minecraft.gtmqol.integration.ae2.crafting.PatternBatch;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -47,13 +47,15 @@ import java.util.Set;
  */
 // Untested: a chain's next step starts with part of a batch as the step before delivers; a batch needing more power
 // than the network stores still goes, in parts; the rest of a part shows in the CPU's list and survives a restart
+// Untested: a job cut into several equal batches starts each of them with part of its inputs, and its counts still
+// reach zero
 @Mixin(value = CraftingCpuLogic.class, remap = false)
 public abstract class CraftingCpuLogicBatchMixin {
 
     @WrapOperation(method = "executeCrafting",
                    at = @At(value = "INVOKE", target = "Ljava/util/Map;entrySet()Ljava/util/Set;"))
-    private Set<?> gtmqol$seeTasks(Map<IPatternDetails, Object> tasks, Operation<Set<?>> entrySet,
-                                   @Share("tasks") LocalRef<Map<IPatternDetails, Object>> seen) {
+    private Set<?> gtmqol$seeTasks(Map<IPatternDetails, TaskProgress> tasks, Operation<Set<?>> entrySet,
+                                   @Share("tasks") LocalRef<Map<IPatternDetails, TaskProgress>> seen) {
         seen.set(tasks);
         return entrySet.call(tasks);
     }
@@ -65,14 +67,13 @@ public abstract class CraftingCpuLogicBatchMixin {
                                                        Level level, KeyCounter outputs, KeyCounter containerItems,
                                                        Operation<KeyCounter[]> extract,
                                                        @Local(argsOnly = true) IEnergyService energy,
-                                                       @Share("tasks") LocalRef<Map<IPatternDetails, Object>> tasks,
                                                        @Share("part") LocalRef<IPatternDetails> part,
                                                        @Share("partInputs") LocalRef<KeyCounter[]> partInputs,
                                                        @Share("short") LocalRef<Set<IPatternDetails>> noCraft) {
         if (noCraft.get() != null && noCraft.get().contains(PatternBatch.unwrap(details))) return null;
         KeyCounter[] inputs = extract.call(details, inventory, level, outputs, containerItems);
         if (inputs == null && !(details instanceof PatternBatch)) gtmqol$noCraft(noCraft, details);
-        if (!(details instanceof PatternBatch scaled) || !gtmqol$isLastOfItsSize(tasks.get(), scaled)) return inputs;
+        if (!(details instanceof PatternBatch scaled)) return inputs;
         long crafts;
         if (inputs != null) {
             double power = CraftingCpuHelper.calculatePatternPower(inputs);
@@ -114,16 +115,6 @@ public abstract class CraftingCpuLogicBatchMixin {
         return null;
     }
 
-    /**
-     * Only then can the rest get a counter: the finished piece's. AE2's counter can't be made here, its class is
-     * package private.
-     */
-    @Unique
-    private static boolean gtmqol$isLastOfItsSize(@Nullable Map<IPatternDetails, Object> tasks, PatternBatch scaled) {
-        return tasks != null && tasks.get(scaled) instanceof CraftingTaskProgressAccessor progress &&
-                progress.gtmqol$getValue() == 1;
-    }
-
     @Unique
     private static void gtmqol$noCraft(LocalRef<Set<IPatternDetails>> noCraft, IPatternDetails pattern) {
         if (noCraft.get() == null) noCraft.set(new HashSet<>());
@@ -156,10 +147,9 @@ public abstract class CraftingCpuLogicBatchMixin {
     private boolean gtmqol$pushBatches(ICraftingProvider provider, IPatternDetails details, KeyCounter[] inputs,
                                        Operation<Boolean> push, @Share("free") LocalIntRef free,
                                        @Share("seen") LocalRef<Set<IPatternDetails>> seen,
-                                       @Share("tasks") LocalRef<Map<IPatternDetails, Object>> tasks,
                                        @Share("part") LocalRef<IPatternDetails> part,
                                        @Share("partInputs") LocalRef<KeyCounter[]> partInputs,
-                                       @Share("rests") LocalRef<List<Map.Entry<Object, IPatternDetails>>> rests) {
+                                       @Share("rests") LocalRef<List<IPatternDetails>> rests) {
         boolean isPart = inputs == partInputs.get();
         IPatternDetails pushed = isPart ? part.get() : details;
         if (!push.call(provider, pushed, inputs)) return false;
@@ -170,9 +160,7 @@ public abstract class CraftingCpuLogicBatchMixin {
         if (isPart && details instanceof PatternBatch whole) {
             long rest = whole.multiplier() - (pushed instanceof PatternBatch scaled ? scaled.multiplier() : 1);
             if (rests.get() == null) rests.set(new ArrayList<>());
-            // the finished piece's counter, reused for the rest (no mixin classes of our own in here)
-            rests.get().add(Map.entry(tasks.get().get(details),
-                    PatternBatch.piece(whole.original(), rest)));
+            rests.get().add(PatternBatch.piece(whole.original(), rest));
         }
         return true;
     }
@@ -185,18 +173,11 @@ public abstract class CraftingCpuLogicBatchMixin {
     /** The CPU counted the piece as pushed and dropped it, so the rest goes in now, after its loop over the tasks. */
     @ModifyReturnValue(method = "executeCrafting", at = @At("RETURN"))
     private int gtmqol$pushesThatCost(int pushed, @Share("free") LocalIntRef free,
-                                      @Share("tasks") LocalRef<Map<IPatternDetails, Object>> tasks,
-                                      @Share("rests") LocalRef<List<Map.Entry<Object, IPatternDetails>>> rests) {
+                                      @Share("tasks") LocalRef<Map<IPatternDetails, TaskProgress>> tasks,
+                                      @Share("rests") LocalRef<List<IPatternDetails>> rests) {
         if (rests.get() != null) {
-            for (var rest : rests.get()) {
-                Object counter = tasks.get().get(rest.getValue());
-                if (counter == null) {
-                    counter = rest.getKey();
-                    ((CraftingTaskProgressAccessor) counter).gtmqol$setValue(0);
-                    tasks.get().put(rest.getValue(), counter);
-                }
-                var progress = (CraftingTaskProgressAccessor) counter;
-                progress.gtmqol$setValue(progress.gtmqol$getValue() + 1);
+            for (IPatternDetails rest : rests.get()) {
+                tasks.get().computeIfAbsent(rest, key -> new TaskProgress()).value++;
             }
             rests.get().clear();
         }

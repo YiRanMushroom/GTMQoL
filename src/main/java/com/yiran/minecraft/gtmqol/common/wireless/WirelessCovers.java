@@ -9,6 +9,10 @@ import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
 import com.gregtechceu.gtceu.common.item.behavior.CoverPlaceBehavior;
 import com.gregtechceu.gtceu.common.item.behavior.TooltipBehavior;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
+
+import net.minecraft.network.chat.Component;
+
+import com.tterrag.registrate.util.entry.ItemEntry;
 import com.yiran.minecraft.gtmqol.GTMQoL;
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyCover;
@@ -16,12 +20,6 @@ import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyHatchPart
 import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyMachines;
 import com.yiran.minecraft.gtmqol.common.wireless.steam.WirelessSteamCover;
 
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-
-import com.tterrag.registrate.util.entry.ItemEntry;
-
-import java.util.List;
 import java.util.Locale;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
@@ -40,16 +38,14 @@ public final class WirelessCovers {
     private static final String STEAM_OUTPUT_TOOLTIP_KEY = "gtmqol.wireless.tooltip.steam_output_cover";
     static final String COVER_BINDING_TOOLTIP_KEY = "gtmqol.wireless.tooltip.cover_binding";
 
-    private static final ResourceLocation WIRELESS_OVERLAY = GTMQoL.id("block/overlay/machine/overlay_wireless");
-
     public static CoverDefinition[] ENERGY_INPUT = new CoverDefinition[TIER_COUNT];
     public static CoverDefinition[] ENERGY_OUTPUT = new CoverDefinition[TIER_COUNT];
     public static CoverDefinition STEAM_INPUT;
     public static CoverDefinition STEAM_OUTPUT;
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     public static ItemEntry<ComponentItem>[] ENERGY_INPUT_ITEM = new ItemEntry[TIER_COUNT];
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     public static ItemEntry<ComponentItem>[] ENERGY_OUTPUT_ITEM = new ItemEntry[TIER_COUNT];
     public static ItemEntry<ComponentItem> STEAM_INPUT_ITEM;
     public static ItemEntry<ComponentItem> STEAM_OUTPUT_ITEM;
@@ -92,7 +88,7 @@ public final class WirelessCovers {
     }
 
     private static CoverDefinition register(String id, CoverDefinition.CoverBehaviourProvider behavior) {
-        return GTCovers.register(GTMQoL.id(id), behavior, () -> () -> new SimpleCoverRenderer(WIRELESS_OVERLAY));
+        return GTCovers.register(GTMQoL.id(id), behavior, () -> () -> new SimpleCoverRenderer(WirelessNetworks.WIRELESS_OVERLAY));
     }
 
     private static ItemEntry<ComponentItem> energyItem(String name, String lang, CoverDefinition cover,
@@ -108,7 +104,7 @@ public final class WirelessCovers {
         return GTMQoLAddon.registrate()
                 .item(name, ComponentItem::create)
                 .lang(lang)
-                .model((ctx, prov) -> prov.generated(ctx, WIRELESS_OVERLAY))
+                .model((ctx, prov) -> prov.generated(ctx, WirelessNetworks.WIRELESS_OVERLAY))
                 .onRegister(attach(new TooltipBehavior(lines -> lines.tooltips(tooltips)
                         .tooltip(Component.translatable(COVER_BINDING_TOOLTIP_KEY))), new CoverPlaceBehavior(cover)))
                 .register();

@@ -9,7 +9,6 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
-import com.yiran.minecraft.gtmqol.common.multiblock.PendingOutputTrait.Stored;
 
 import net.minecraft.network.chat.Component;
 
@@ -32,12 +31,15 @@ import brachy.modularui.widgets.ListWidget;
 import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.ToggleButton;
 import brachy.modularui.widgets.layout.Flow;
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.common.multiblock.PendingOutputTrait.Stored;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Supplier;
 
+import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.openButton;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
 
 /**
@@ -47,20 +49,29 @@ import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
  * output buses is retried every {@link #RETRY_TICKS}, and the next cycle only starts once everything is out.
  * A failed start is retried every {@link #RETRY_TICKS} too. Stopping lets the current cycle finish.
  *
- * <p>Lang keys are under {@link #langKey()}: {@code status.<status>} (see {@link Status}), {@code running},
- * {@code stopped}, {@code stored}, {@code stored.title}, {@code stored.empty}.</p>
+ * <p>
+ * Lang keys are under {@link #langKey()}: {@code status.<status>} (see {@link Status}), {@code running},
+ * {@code stopped}, {@code stored}, {@code stored.title}, {@code stored.empty}.
+ * </p>
  */
 public abstract class CyclicMultiblockMachine extends MultiblockControllerMachine implements IMuiMachine {
 
     public static final int RETRY_TICKS = 5;
 
     public enum State {
-        IDLE, WORKING, OUTPUTTING
+        IDLE,
+        WORKING,
+        OUTPUTTING
     }
 
     /** What the UI shows. {@link #PROBLEM} shows the lang key returned by {@link #startCycle()} instead. */
     public enum Status {
-        STOPPED, STARTING, WORKING, OUTPUT_FULL, PROBLEM, NOT_FORMED
+        STOPPED,
+        STARTING,
+        WORKING,
+        OUTPUT_FULL,
+        PROBLEM,
+        NOT_FORMED
     }
 
     @SaveField
@@ -226,13 +237,7 @@ public abstract class CyclicMultiblockMachine extends MultiblockControllerMachin
         syncManager.syncValue("stored", stored);
         var panel = syncManager.syncedPanel(langKey() + "stored", false,
                 (manager, handler) -> storedPanel(stored, rows));
-        return new ButtonWidget<>()
-                .size(44, 18)
-                .overlay(Text.lang(langKey() + "stored"))
-                .onMousePressed((context, button) -> {
-                    panel.togglePanel();
-                    return true;
-                });
+        return openButton(panel, 44, langKey() + "stored");
     }
 
     protected ToggleButton powerButton(PanelSyncManager syncManager) {
@@ -289,5 +294,20 @@ public abstract class CyclicMultiblockMachine extends MultiblockControllerMachin
 
     protected static String seconds(int ticks) {
         return String.format(Locale.ROOT, "%.2f", ticks / 20.0);
+    }
+
+    /** Adds the lang keys every machine of this kind has under {@code key}. */
+    public static void addLang(String key, String working, String outputFull) {
+        var lang = GTMQoLAddon.registrate();
+        lang.addRawLang(key + "status.stopped", "Stopped");
+        lang.addRawLang(key + "status.starting", "Starting...");
+        lang.addRawLang(key + "status.working", working);
+        lang.addRawLang(key + "status.output_full", outputFull);
+        lang.addRawLang(key + "status.not_formed", "Structure not formed");
+        lang.addRawLang(key + "stored", "Stored");
+        lang.addRawLang(key + "stored.title", "Waiting for output");
+        lang.addRawLang(key + "stored.empty", "Nothing stored");
+        lang.addRawLang(key + "running", "Running");
+        lang.addRawLang(key + "stopped", "Stopped");
     }
 }

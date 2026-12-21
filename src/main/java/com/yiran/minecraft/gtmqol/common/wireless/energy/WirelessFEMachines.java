@@ -6,10 +6,12 @@ import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessNetworks;
 
 import java.util.Locale;
 
@@ -46,7 +48,7 @@ public final class WirelessFEMachines {
                 .rotationState(RotationState.ALL)
                 .abilities(FE_INPUT)
                 .modelProperty(IS_FORMED, false)
-                .colorOverlayTieredHullModel(WirelessEnergyMachines.WIRELESS_OVERLAY)
+                .colorOverlayTieredHullModel(WirelessNetworks.WIRELESS_OVERLAY)
                 .langValue("Wireless FE Input Hatch")
                 .tooltips(Component.translatable(INPUT_TOOLTIP_KEY), Component.translatable(NETWORK_TOOLTIP_KEY),
                         Component.translatable(WirelessEnergyMachines.NETWORK_TOOLTIP_KEY))
@@ -58,7 +60,7 @@ public final class WirelessFEMachines {
                 .rotationState(RotationState.ALL)
                 .abilities(FE_OUTPUT)
                 .modelProperty(IS_FORMED, false)
-                .colorOverlayTieredHullModel(WirelessEnergyMachines.WIRELESS_OVERLAY)
+                .colorOverlayTieredHullModel(WirelessNetworks.WIRELESS_OVERLAY)
                 .langValue("Wireless FE Output Hatch")
                 .tooltips(Component.translatable(OUTPUT_TOOLTIP_KEY), Component.translatable(NETWORK_TOOLTIP_KEY),
                         Component.translatable(WirelessEnergyMachines.NETWORK_TOOLTIP_KEY))

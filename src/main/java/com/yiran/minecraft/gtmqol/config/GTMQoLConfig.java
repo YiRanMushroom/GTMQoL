@@ -1,9 +1,8 @@
 package com.yiran.minecraft.gtmqol.config;
 
-import com.yiran.minecraft.gtmqol.GTMQoL;
-
 import net.minecraftforge.fml.loading.FMLLoader;
 
+import com.yiran.minecraft.gtmqol.GTMQoL;
 import dev.toma.configuration.Configuration;
 import dev.toma.configuration.config.Config;
 import dev.toma.configuration.config.Configurable;
@@ -37,6 +36,11 @@ public final class GTMQoLConfig {
                     Configuration.registerConfig(GTMQoLConfig.class, ConfigFormats.YAML).getConfigInstance();
         }
         return instance;
+    }
+
+    /** The Void Miner is paid from a wireless EU network, which only wireless energy machines can fill. */
+    public boolean voidMiner() {
+        return machines.voidMiner && wireless.energy;
     }
 
     /** FE from the wireless EU network: both switches. */
@@ -241,7 +245,6 @@ public final class GTMQoLConfig {
         @Configurable.Comment({ "With Mekanism: GT circuits and Mekanism's control circuits count as each other, tier by tier",
                 "(tags, so it applies when data is reloaded)", "Default: true" })
         public boolean mekanismCircuitTags = true;
-
     }
 
     @Configurable
@@ -317,7 +320,8 @@ public final class GTMQoLConfig {
     public static class Overclocking {
 
         @Configurable
-        @Configurable.Comment({ "Fusion reactors use perfect sub-tick overclocking, their full hatch voltage and accept substation and laser hatches",
+        @Configurable.Comment({
+                "Fusion reactors use perfect sub-tick overclocking, their full hatch voltage and accept substation and laser hatches",
                 "Default: true" })
         @Configurable.UpdateRestriction(UpdateRestrictions.GAME_RESTART)
         public boolean buffFusionReactor = true;

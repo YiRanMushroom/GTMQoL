@@ -5,12 +5,15 @@ import com.gregtechceu.gtceu.common.mui.widgets.PopupPanel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
+import brachy.modularui.api.IPanelHandler;
+import brachy.modularui.api.drawable.IDrawable;
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.utils.MouseData;
 import brachy.modularui.value.sync.IntSyncValue;
 import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.layout.Flow;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /** Shared look of our popups (open/close them with {@code IPanelHandler.togglePanel}). */
 public final class PopupWidgets {
@@ -23,6 +26,31 @@ public final class PopupWidgets {
                 .disablePanelsBelow(false)
                 .draggable(true)
                 .closeOnOutOfBoundsClick(true);
+    }
+
+    /** A text button that opens and closes {@code panel}. */
+    public static ButtonWidget<?> openButton(IPanelHandler panel, int width, String langKey) {
+        return toggles(panel, new ButtonWidget<>())
+                .size(width, 18)
+                .overlay(Text.lang(langKey));
+    }
+
+    /** An icon button that opens and closes {@code panel}; the lang keys are its tooltip's lines. */
+    public static ButtonWidget<?> openButton(IPanelHandler panel, IDrawable icon, String... tooltipKeys) {
+        return toggles(panel, new ButtonWidget<>())
+                .size(18)
+                .overlay(icon.asIcon().size(16))
+                .tooltipBuilder(tooltip -> {
+                    for (String key : tooltipKeys) tooltip.addLine(Text.lang(key));
+                });
+    }
+
+    private static ButtonWidget<?> toggles(IPanelHandler panel, ButtonWidget<?> button) {
+        return button.onMousePressed((context, mouseButton) -> {
+            if (mouseButton != InputConstants.MOUSE_BUTTON_LEFT) return false;
+            panel.togglePanel();
+            return true;
+        });
     }
 
     /** {@code [-] label [+]}; Shift steps by {@code shiftStep}, Ctrl doubles or halves. */

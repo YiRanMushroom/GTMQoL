@@ -13,3 +13,4 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/In
 snippet = "enum IncubatorLogic implements GTRecipeType.ICustomRecipeLogic {"
 +++
 Gene extractor: every gene at purity 100 plus the type gene; vanilla bees have no genes on 1.20.1 and read as 0. Incubator treat count from PB's incubatorTreatUse config (default if not loaded yet). Not done (possible later): gene-applying treats in the incubator.
+UI: src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/BeeMachineUI.java; the gene icons follow the order GeneExtractorLogic adds the genes in, which differs between the branches (1.20: BeeAttributes.attributeList, 1.21: GeneAttribute).

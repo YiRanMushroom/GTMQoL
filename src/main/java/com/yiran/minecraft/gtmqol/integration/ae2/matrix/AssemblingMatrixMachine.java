@@ -1,42 +1,24 @@
 package com.yiran.minecraft.gtmqol.integration.ae2.matrix;
 
-import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
-import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
-import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
-import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHandler;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
-import com.gregtechceu.gtceu.api.multiblock.error.PatternStringError;
 import com.gregtechceu.gtceu.api.multiblock.pattern.PatternState;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.mui.GTMuiWidgets;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
-import com.yiran.minecraft.gtmqol.common.crafter.ICrafterPattern;
-import com.yiran.minecraft.gtmqol.common.crafter.PatternCrafter;
-import com.yiran.minecraft.gtmqol.common.crafter.PatternWear;
-import com.yiran.minecraft.gtmqol.common.ui.DepositHandler;
-import com.yiran.minecraft.gtmqol.common.ui.ItemGridEntry;
-import com.yiran.minecraft.gtmqol.common.ui.ItemGridWidget;
-import com.yiran.minecraft.gtmqol.common.ui.NumberText;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessFEHatchPartMachine;
-import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
-import com.yiran.minecraft.gtmqol.integration.ae2.CasingFrameBox;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 
 import appeng.api.crafting.IPatternDetails;
 import appeng.api.inventories.InternalInventory;
@@ -51,57 +33,52 @@ import brachy.modularui.drawable.DrawableStack;
 import brachy.modularui.drawable.DynamicDrawable;
 import brachy.modularui.drawable.ItemDrawable;
 import brachy.modularui.factory.PosGuiData;
-import brachy.modularui.screen.ModularPanel;
 import brachy.modularui.screen.UISettings;
 import brachy.modularui.utils.Alignment;
 import brachy.modularui.utils.MouseData;
-import brachy.modularui.value.StringValue;
 import brachy.modularui.value.sync.BooleanSyncValue;
 import brachy.modularui.value.sync.GenericListSyncHandler;
 import brachy.modularui.value.sync.IntSyncValue;
 import brachy.modularui.value.sync.LongSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.value.sync.StringSyncValue;
 import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widgets.ButtonWidget;
-import brachy.modularui.widgets.ListWidget;
-import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.layout.Flow;
-import brachy.modularui.widgets.slot.ItemSlot;
-import brachy.modularui.widgets.slot.ModularSlot;
-import brachy.modularui.widgets.slot.SlotGroup;
-import brachy.modularui.widgets.textfield.TextFieldWidget;
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.common.crafter.ICrafterPattern;
+import com.yiran.minecraft.gtmqol.common.crafter.PatternCrafter;
+import com.yiran.minecraft.gtmqol.common.crafter.PatternWear;
+import com.yiran.minecraft.gtmqol.common.ui.ItemGridEntry;
+import com.yiran.minecraft.gtmqol.common.ui.ItemGridWindow;
+import com.yiran.minecraft.gtmqol.common.ui.NumberText;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessFEHatchPartMachine;
+import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
+import com.yiran.minecraft.gtmqol.integration.ae2.CasingFrameBoxMachine;
+import it.unimi.dsi.fastutil.ints.IntList;
 import org.jetbrains.annotations.Nullable;
-import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
 
-import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
+import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.openButton;
 
 /**
  * Controller of the {@link AssemblingMatrix}. The frame's tier and the processing cores give its capacity; the work itself
  * is in {@link AssemblingMatrixWork}.
  */
-public class AssemblingMatrixMachine extends MultiblockControllerMachine
-                                     implements IMuiMachine, CasingFrameBox.Controller {
+public class AssemblingMatrixMachine extends CasingFrameBoxMachine implements ItemGridWindow.Source {
 
     public static final String KEY = "gtmqol.assembling_matrix.";
 
     private static final int CRAFTS_PER_CORE = 4;
     private static final String PATTERNS_PANEL = "assembling_matrix_patterns";
-    private static final String INPUT_SLOT_GROUP = "assembling_matrix_input";
-    /** Half a machine panel and a gap: the patterns window stays clear of the player's inventory. */
-    private static final int PATTERNS_PANEL_OFFSET = 92;
-    private static final int VISIBLE_ROWS = 8;
 
     @SaveField
     private final AssemblingMatrixWork work = new AssemblingMatrixWork();
@@ -109,6 +86,7 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
     @SyncToClient
     private boolean autoUpload = true;
 
+    /** Kept when the structure breaks: what the work holds goes back through it if the controller is broken next. */
     private @Nullable AssemblingMatrixInterfaceMachine meInterface;
     private final List<AssemblingMatrixPatternCoreMachine> patternCores = new ArrayList<>();
     private final List<WirelessFEHatchPartMachine> feHatches = new ArrayList<>();
@@ -116,7 +94,6 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
     private InternalInventory terminalInventory = InternalInventory.empty();
     private int processingCores;
     private long capacity;
-    private String size = "";
     private boolean patternsChanged;
     private @Nullable List<ItemGridEntry> entries;
     private List<ItemGridEntry> lastEntries = List.of();
@@ -144,27 +121,21 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
         if (!isRemote()) subscribeServerTick(this::tick);
     }
 
+    @Override
+    public void onUnload() {
+        super.onUnload();
+        setInterface(null);
+    }
+
     // ---------- structure ----------
 
     @Override
-    public void formStructure(String substructureName) {
-        super.formStructure(substructureName);
-        if (!isFormed()) return;
-        PatternState state = patternStates.get(substructureName);
-        var bounds = CasingFrameBox.bounds().apply(getLevel(), getBlockPos().mutable(), getFrontFacing(),
-                getUpwardsFacing());
-        if (!CasingFrameBox.isCentered(bounds)) {
-            state.setError(new PatternStringError(
-                    Component.translatable("multiblock.gtceu.pattern_error.cleanroom.not_centered")));
-            invalidateStructure();
-            return;
-        }
-        int tier = CasingFrameBox.tier(state);
-        if (tier == CasingFrameBox.MIXED) {
-            state.setError(new PatternStringError(Component.translatable(KEY + "error.mixed_casings")));
-            invalidateStructure();
-            return;
-        }
+    protected String langKey() {
+        return KEY;
+    }
+
+    @Override
+    protected void onBoxFormed(PatternState state, IntList bounds, int tier) {
         int processing = 0;
         Block processingCore = AssemblingMatrix.PROCESSING_CORE.get();
         for (var info : state.getCache().values()) {
@@ -172,9 +143,6 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
         }
         processingCores = processing;
         capacity = (long) processing * CRAFTS_PER_CORE << 2 * tier;
-        size = String.format(Locale.ROOT, "%d x %d x %d", bounds.getInt(2) + bounds.getInt(3) + 1,
-                bounds.getInt(0) + 1, bounds.getInt(5) + 1);
-        setRenderState(getRenderState().setValue(CasingFrameBox.CASING_TIER, tier));
         collectParts();
     }
 
@@ -186,7 +154,7 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
             if (part instanceof AssemblingMatrixPatternCoreMachine core) {
                 patternCores.add(core);
             } else if (part instanceof AssemblingMatrixInterfaceMachine machine) {
-                meInterface = machine;
+                setInterface(machine);
             } else if (part instanceof WirelessFEHatchPartMachine hatch) {
                 feHatches.add(hatch);
             } else {
@@ -204,10 +172,20 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
         onPatternsChanged();
     }
 
+    private void setInterface(@Nullable AssemblingMatrixInterfaceMachine machine) {
+        if (machine == meInterface) return;
+        if (meInterface != null) meInterface.setGivesBackFor(null);
+        meInterface = machine;
+        if (machine != null) machine.setGivesBackFor(this);
+    }
+
+    void interfaceGone() {
+        meInterface = null;
+    }
+
     @Override
     public void invalidateStructure(String name) {
         super.invalidateStructure(name);
-        meInterface = null;
         patternCores.clear();
         feHatches.clear();
         catalysts.clear();
@@ -218,11 +196,6 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
         lastEntries = List.of();
         problems.clear();
         problemEntries = null;
-    }
-
-    @Override
-    public BlockState casingState() {
-        return CasingFrameBox.casings().get(getRenderState().getValue(CasingFrameBox.CASING_TIER)).getDefaultState();
     }
 
     InternalInventory terminalInventory() {
@@ -260,10 +233,7 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
         RecipeLogic.Status status = !work.isWorking() ? RecipeLogic.Status.IDLE :
                 work.isWaitingForFE() ? RecipeLogic.Status.WAITING : RecipeLogic.Status.WORKING;
         // no markAsChanged(): the work isn't synced to clients, and GTCEu marks the chunk for saving every tick anyway
-        var renderState = getRenderState();
-        if (renderState.getValue(GTMachineModelProperties.RECIPE_LOGIC_STATUS) != status) {
-            setRenderState(renderState.setValue(GTMachineModelProperties.RECIPE_LOGIC_STATUS, status));
-        }
+        setStatus(status);
     }
 
     private List<IPatternDetails> decodePatterns() {
@@ -352,6 +322,8 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
         markAsChanged();
     }
 
+    // Untested: breaking a casing first and the controller after it still sends the queued inputs and finished products
+    // to the ME network
     @Override
     public void onMachineDestroyed() {
         if (!isRemote()) work.giveBackAll(this);
@@ -394,7 +366,8 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
     // ---------- UI ----------
 
     /** Rebuilt after a change, keeping the entries of slots that still hold the same pattern. */
-    private List<ItemGridEntry> patternEntries() {
+    @Override
+    public List<ItemGridEntry> gridEntries() {
         if (entries == null) {
             Map<Integer, ItemGridEntry> before = new HashMap<>();
             for (ItemGridEntry entry : lastEntries) {
@@ -427,24 +400,20 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
         return stack.copy();
     }
 
-    private void take(int core, int slot, boolean toInventory, Player player) {
-        if (core < 0 || core >= patternCores.size()) return;
-        ItemStack stack = patternCores.get(core).patterns().extractItem(slot, 1, false);
-        if (stack.isEmpty()) return;
-        if (toInventory || !player.containerMenu.getCarried().isEmpty()) {
-            player.getInventory().placeItemBackInInventory(stack);
-        } else {
-            player.containerMenu.setCarried(stack);
-        }
+    @Override
+    public ItemStack extract(int core, int slot) {
+        if (core < 0 || core >= patternCores.size()) return ItemStack.EMPTY;
+        return patternCores.get(core).patterns().extractItem(slot, 1, false);
     }
 
-    private void putCarried(Player player) {
-        ItemStack carried = player.containerMenu.getCarried();
-        if (PatternCrafter.isPattern(carried)) player.containerMenu.setCarried(addPattern(carried));
+    @Override
+    public boolean accepts(ItemStack stack) {
+        return PatternCrafter.isPattern(stack);
     }
 
-    /** Puts it in the first free places of the pattern cores; what didn't fit. */
-    private ItemStack addPattern(ItemStack stack) {
+    /** Puts it in the first free places of the pattern cores. */
+    @Override
+    public ItemStack insert(ItemStack stack) {
         for (AssemblingMatrixPatternCoreMachine core : patternCores) {
             for (int slot = 0; slot < AssemblingMatrixPatternCoreMachine.SLOTS && !stack.isEmpty(); slot++) {
                 stack = core.patterns().insertItem(slot, stack, false);
@@ -453,7 +422,8 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
         return stack;
     }
 
-    private boolean hasRoom() {
+    @Override
+    public boolean hasRoom() {
         for (AssemblingMatrixPatternCoreMachine core : patternCores) {
             for (int slot = 0; slot < AssemblingMatrixPatternCoreMachine.SLOTS; slot++) {
                 if (core.patterns().getStackInSlot(slot).isEmpty()) return true;
@@ -462,27 +432,20 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
         return false;
     }
 
-    private TextWidget<?> line(Supplier<Component> text) {
-        return new TextWidget<>(Text.dynamic(text::get));
-    }
-
     @Override
     public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager,
                             UISettings settings) {
         var formed = new BooleanSyncValue(this::isFormed);
-        var tier = new IntSyncValue(() -> getRenderState().getValue(CasingFrameBox.CASING_TIER));
-        var sizeValue = new StringSyncValue(() -> size);
         var processing = new IntSyncValue(() -> processingCores);
         var cores = new IntSyncValue(patternCores::size);
         var capacityValue = new LongSyncValue(() -> capacity);
-        var patternCount = new IntSyncValue(() -> isRemote() ? 0 : patternEntries().size());
+        var patternCount = new IntSyncValue(() -> isRemote() ? 0 : gridEntries().size());
         var crafts = new LongSyncValue(work::crafts);
         var stored = new LongSyncValue(work::stored);
         var waitingForFE = new BooleanSyncValue(work::isWaitingForFE);
         var canCancel = new BooleanSyncValue(work::canCancel);
         syncManager.syncValue("formed", formed);
-        syncManager.syncValue("tier", tier);
-        syncManager.syncValue("size", sizeValue);
+        var frame = frameText(syncManager);
         syncManager.syncValue("processing", processing);
         syncManager.syncValue("cores", cores);
         syncManager.syncValue("capacity", capacityValue);
@@ -503,12 +466,10 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
             return list == null ? List.of() : list;
         };
         syncManager.registerSyncedAction("cancel", false, true, buf -> cancelWork());
-        Player player = guiData.getPlayer();
-        syncManager.registerSyncedAction("take", false, true,
-                buf -> take(buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), player));
-        syncManager.registerSyncedAction("put", false, true, buf -> putCarried(player));
-        var patterns = syncManager.syncedPanel(PATTERNS_PANEL, false,
-                (manager, handler) -> patternsPanel(syncManager, manager, patternCount));
+        var patterns = ItemGridWindow.create(syncManager, guiData.getPlayer(), this, PATTERNS_PANEL, KEY + "patterns",
+                () -> Component.translatable(KEY + "patterns.title",
+                        FormattingUtil.formatNumbers(patternCount.getIntValue())),
+                GTGuiTextures.PATTERN_OVERLAY);
 
         mainWidget.child(Flow.col()
                 .coverChildren()
@@ -518,8 +479,7 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
                 .center()
                 .child(line(() -> !formed.getBoolValue() ?
                         Component.translatable(KEY + "not_formed").withStyle(ChatFormatting.RED) :
-                        Component.translatable(KEY + "frame", GTValues.VNF[tier.getIntValue()],
-                                sizeValue.getStringValue())))
+                        frame.get()))
                 .child(NumberText.line(format -> Component.translatable(KEY + "capacity",
                         format.apply(capacityValue.getLongValue()))))
                 .child(line(() -> Component.translatable(KEY + "cores", processing.getIntValue(),
@@ -552,14 +512,7 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
                 .child(Flow.row()
                         .coverChildren()
                         .childPadding(2)
-                        .child(new ButtonWidget<>()
-                                .size(18)
-                                .overlay(new ItemDrawable(PatternCrafter.PATTERN.get()).asIcon().size(16))
-                                .tooltipBuilder(tooltip -> tooltip.addLine(Text.lang(KEY + "patterns")))
-                                .onMousePressed((context, button) -> {
-                                    patterns.togglePanel();
-                                    return true;
-                                }))
+                        .child(openButton(patterns, new ItemDrawable(PatternCrafter.PATTERN.get()), KEY + "patterns"))
                         .child(GTMuiWidgets.createToggleButton(this::isAutoUpload, this::setAutoUpload,
                                 IO.OUT.uiTexture, KEY + "auto_upload"))
                         .child(new ButtonWidget<>()
@@ -576,58 +529,6 @@ public class AssemblingMatrixMachine extends MultiblockControllerMachine
                                     syncManager.callSyncedAction("cancel", buf -> {});
                                     return true;
                                 }))));
-    }
-
-    private ModularPanel<?> patternsPanel(PanelSyncManager main, PanelSyncManager manager, IntSyncValue patternCount) {
-        var list = new GenericListSyncHandler.Builder<ItemGridEntry>()
-                .getter(() -> isRemote() ? List.of() : patternEntries())
-                .serializer(ItemGridEntry::write)
-                .deserializer(ItemGridEntry::read)
-                // entries are never changed, so the cache can hold them as they are
-                .immutableCopy()
-                .build();
-        manager.syncValue("entries", list);
-        manager.registerSlotGroup(new SlotGroup(INPUT_SLOT_GROUP, 1).setAllowSorting(false));
-        var search = new StringValue("");
-        int gridWidth = ItemGridWidget.COLUMNS * ItemGridWidget.CELL;
-        var grid = new ItemGridWidget(list::getValue, search::getStringValue,
-                (entry, toInventory) -> main.callSyncedAction("take", buf -> {
-                    buf.writeVarInt(entry.inventory());
-                    buf.writeVarInt(entry.slot());
-                    buf.writeBoolean(toInventory);
-                }),
-                () -> main.callSyncedAction("put", buf -> {}), KEY + "patterns.empty", KEY + "patterns.take");
-        // not deleteCachedPanel: MUI refuses that with an item slot in the panel
-        return popup(PATTERNS_PANEL, gridWidth + 24, VISIBLE_ROWS * ItemGridWidget.CELL + 52)
-                // beside the machine panel and open while the inventory is in use, patterns come from there
-                .closeOnOutOfBoundsClick(false)
-                .leftRel(0.5f, PATTERNS_PANEL_OFFSET, 0f)
-                .child(Flow.column()
-                        .padding(6)
-                        .childPadding(4)
-                        .crossAxisAlignment(Alignment.CrossAxis.CENTER)
-                        .child(line(() -> Component.translatable(KEY + "patterns.title",
-                                FormattingUtil.formatNumbers(patternCount.getIntValue()))))
-                        .child(Flow.row()
-                                .size(gridWidth, 18)
-                                .childPadding(4)
-                                .crossAxisAlignment(Alignment.CrossAxis.CENTER)
-                                .child(new TextFieldWidget()
-                                        .size(gridWidth - 22, 14)
-                                        .autoUpdateOnChange(true)
-                                        .hintText(Component.translatable(KEY + "patterns.search"))
-                                        .value(search))
-                                .child(new ItemSlot()
-                                        .slot(new ModularSlot(new DepositHandler(this::isRemote,
-                                                // the client doesn't know the cores: the server has the last word
-                                                stack -> PatternCrafter.isPattern(stack) && (isRemote() || hasRoom()),
-                                                this::addPattern), 0).slotGroup(INPUT_SLOT_GROUP))
-                                        .backgroundOverlay(GTGuiTextures.PATTERN_OVERLAY)
-                                        .tooltipBuilder(tooltip -> tooltip.addLine(
-                                                Text.lang(KEY + "patterns.put")))))
-                        .child(new ListWidget<>()
-                                .size(gridWidth + 8, VISIBLE_ROWS * ItemGridWidget.CELL)
-                                .child(grid)));
     }
 
     static void addLang() {

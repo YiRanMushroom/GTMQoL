@@ -1,19 +1,19 @@
 package com.yiran.minecraft.gtmqol.common.wireless.energy;
 
-import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
-import com.yiran.minecraft.gtmqol.GTMQoL;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
-import com.yiran.minecraft.gtmqol.common.wireless.IOStats;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessUI;
+import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.common.wireless.IOStats;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessNetworks;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessUI;
 
 import java.util.Locale;
 
@@ -34,11 +34,8 @@ public final class WirelessEnergyMachines {
     private static final String HATCH_INPUT_TOOLTIP_KEY = "gtmqol.wireless.tooltip.energy_input_hatch";
     private static final String HATCH_OUTPUT_TOOLTIP_KEY = "gtmqol.wireless.tooltip.energy_output_hatch";
     private static final String ACCESSOR_TOOLTIP_KEY = "gtmqol.wireless.tooltip.energy_accessor";
-    private static final String ACCESSOR_ANY_VOLTAGE_TOOLTIP_KEY =
-            "gtmqol.wireless.tooltip.energy_accessor.any_voltage";
+    private static final String ACCESSOR_ANY_VOLTAGE_TOOLTIP_KEY = "gtmqol.wireless.tooltip.energy_accessor.any_voltage";
     private static final String MONITOR_TOOLTIP_KEY = "gtmqol.wireless.tooltip.energy_monitor";
-
-    public static final ResourceLocation WIRELESS_OVERLAY = GTMQoL.id("block/overlay/machine/overlay_wireless");
 
     public static MachineDefinition[] ENERGY_INPUT_HATCH = new MachineDefinition[TIER_COUNT];
     public static MachineDefinition[] ENERGY_OUTPUT_HATCH = new MachineDefinition[TIER_COUNT];
@@ -61,7 +58,7 @@ public final class WirelessEnergyMachines {
                     .abilities(PartAbility.INPUT_ENERGY, PartAbility.SUBSTATION_INPUT_ENERGY,
                             PartAbility.INPUT_LASER)
                     .modelProperty(IS_FORMED, false)
-                    .colorOverlayTieredHullModel(WIRELESS_OVERLAY)
+                    .colorOverlayTieredHullModel(WirelessNetworks.WIRELESS_OVERLAY)
                     .allowCoverOnFront(true)
                     .langValue(VNF[tier] + " Wireless Energy Hatch")
                     .tooltips(Component.translatable(HATCH_INPUT_TOOLTIP_KEY),
@@ -80,7 +77,7 @@ public final class WirelessEnergyMachines {
                     .abilities(PartAbility.OUTPUT_ENERGY, PartAbility.SUBSTATION_OUTPUT_ENERGY,
                             PartAbility.OUTPUT_LASER)
                     .modelProperty(IS_FORMED, false)
-                    .colorOverlayTieredHullModel(WIRELESS_OVERLAY)
+                    .colorOverlayTieredHullModel(WirelessNetworks.WIRELESS_OVERLAY)
                     .allowCoverOnFront(true)
                     .langValue(VNF[tier] + " Wireless Dynamo Hatch")
                     .tooltips(Component.translatable(HATCH_OUTPUT_TOOLTIP_KEY),

@@ -2,29 +2,27 @@ package com.yiran.minecraft.gtmqol.common.wireless.energy;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.api.machine.feature.IDataStickInteractable;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.feature.ITieredMachine;
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 
 import brachy.modularui.factory.PosGuiData;
 import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.ParentWidget;
+import com.yiran.minecraft.gtmqol.common.wireless.IWirelessMachine;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 
 /**
  * Standalone block connecting cables to the bound player's wireless energy network: the front emits, every
  * other side accepts, both at its tier and adjustable amperage (see {@link WirelessEnergyAccessorContainer}).
  */
 public class WirelessEnergyAccessorMachine extends MetaMachine
-                                           implements ITieredMachine, IMuiMachine, IDataStickInteractable {
+                                           implements ITieredMachine, IMuiMachine, IWirelessMachine {
 
     private final int tier;
 
@@ -62,13 +60,14 @@ public class WirelessEnergyAccessorMachine extends MetaMachine
     }
 
     @Override
-    public InteractionResult onDataStickUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickUse(player, dataStick);
+    public WirelessBindingTrait getBinding() {
+        return binding;
     }
 
     @Override
-    public InteractionResult onDataStickShiftUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickShiftUse(player, dataStick);
+    public void onPlacedBy(Player player) {
+        IWirelessMachine.super.onPlacedBy(player);
+        setAmperage(WirelessEnergySavedData.get().getDefaultAmperage(player.getUUID()));
     }
 
     @Override

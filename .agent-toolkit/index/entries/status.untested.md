@@ -378,7 +378,7 @@ snippet = "// Untested: EMI (and JEI on 1.20) shows every gregified multiblock r
 
 [[items]]
 name = "ghost-column"
-value = "Recipes with a ghost ingredient (Create saw, Advanced Chip Engraving Factory) show it above the progress bar, faded and slowly pulsing, inside the recipe's bounds, with its tooltip on hover"
+value = "Recipes with a ghost ingredient (Create saw, Advanced Chip Engraving Factory) show it below the progress bar, the bar still level with the slots beside it, faded and slowly pulsing, inside the recipe's bounds, with its tooltip on hover"
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/ghost/GhostIngredientRecipeViewer.java"
 snippet = "// Untested: a recipe with a ghost ingredient (Create saw, MI assembler, Advanced Chip Engraving Factory) shows it"
 
@@ -541,5 +541,59 @@ name = "server-upload-toast"
 value = "A dedicated server should start again (AssemblingMatrixUploadToast lost @OnlyIn; only 1.21's headless dev server was run): on a server, Shift-clicking encode still uploads the pattern to the Assembling Matrix and shows the toast."
 path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/AssemblingMatrixUploadToast.java"
 snippet = "// No @OnlyIn:"
+
+[[items]]
+name = "config-labels"
+value = "Config screen: options show readable names (AE2, ME, FE spelled right)."
+path = "src/main/java/com/yiran/minecraft/gtmqol/data/lang/ConfigurationLang.java"
+snippet = "// Untested: the config screen shows"
+
+[[items]]
+name = "item-grid-window"
+value = "Assembling Matrix patterns window and ME Data Center storage window: search, put in, take out, locked slots."
+path = "src/main/java/com/yiran/minecraft/gtmqol/common/ui/ItemGridWindow.java"
+snippet = "// Untested: the matrix and data center windows"
+
+[[items]]
+name = "wireless-machine-interface"
+value = "Every wireless machine binds to the placer, energy hatches and accessors get the default amperage, a data stick copies and pastes the binding."
+path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/IWirelessMachine.java"
+snippet = "// Untested: every wireless machine binds"
+
+[[items]]
+name = "cable-cover-tick"
+value = "ME Cable Cover still connects when placed and after a world reload."
+path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/cablecover/MECableCover.java"
+snippet = "// Untested: still connects after a reload"
+
+[[items]]
+name = "voidminer-fishingpond-move"
+value = "Void Miner and Industrial Fishing Pond: form, run, open their popups; a pond with an energy hatch in an unloaded chunk stops drawing from it."
+path = "src/main/java/com/yiran/minecraft/gtmqol/common/voidminer/VoidMiner.java"
+snippet = "// Untested: miner and fishing pond"
+
+[[items]]
+name = "matrix-break-order"
+value = "Assembling Matrix with queued work: break a casing, then the controller; items still go to the network."
+path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/AssemblingMatrixMachine.java"
+snippet = "// Untested: breaking a casing first"
+
+[[items]]
+name = "split-batches"
+value = "A big job on AE2's own CPU cut into equal batches finishes with the right counts."
+path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/ae2/CraftingCpuLogicBatchMixin.java"
+snippet = "// Untested: a job cut into several equal batches"
+
+[[items]]
+name = "pb-machine-ui"
+value = "Windows and recipe viewer pages of the five PB machines: slots in place, icons, tooltips on empty slots, progress bars filling, shift-click"
+path = "src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/BeeMachineUI.java"
+snippet = "// Untested: windows and recipe viewer pages of the five PB machines"
+
+[[items]]
+name = "preview-menu-crash"
+value = "Multiblock preview: click a block with several candidates twice, open its menu, click elsewhere: no crash"
+path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/AbstractMenuButtonMixin.java"
+snippet = "// Untested: in the multiblock preview, click a block with several candidates twice"
 +++
 Remind the user of these at the start of a session. Once one is checked: delete its Untested: comment; the item goes stale, then remove it (index_update remove_items).

@@ -11,15 +11,15 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
-import com.yiran.minecraft.gtmqol.api.machine.MachineFeatures;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
+import com.yiran.minecraft.gtmqol.api.machine.MachineFeatures;
 import com.yiran.minecraft.gtmqol.common.overclock.Overclocking;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,7 +70,6 @@ public final class PatternWear extends MachineTrait implements IRecipeLogicModif
         return limited;
     }
 
-
     private record Simulation(int crafts, List<Runnable> writes) {}
 
     private static @Nullable ICrafterPattern pattern(GTRecipe recipe, Level level) {
@@ -116,8 +115,10 @@ public final class PatternWear extends MachineTrait implements IRecipeLogicModif
                     ItemStack current = stack;
                     // what changes may stop matching (exact patterns: one craft per tool)
                     while (done < wanted && !current.isEmpty() && inputs.get(input).ingredient().test(current)) {
-                        current = pattern.afterCraft(input, current.copy());
-                        done++;
+                        ItemStack next = pattern.afterCraft(input, current.copy());
+                        // a tool that can't wear does any number; one that can may just have been lucky
+                        done = !current.isDamageableItem() && ItemStack.matches(next, current) ? wanted : done + 1;
+                        current = next;
                     }
                     int written = slot;
                     ItemStack result = current;

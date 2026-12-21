@@ -4,17 +4,17 @@ import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.yiran.minecraft.gtmqol.GTMQoL;
+
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessNetworks;
 import com.yiran.minecraft.gtmqol.common.wireless.channel.computation.ChannelComputation;
 import com.yiran.minecraft.gtmqol.common.wireless.channel.computation.WirelessComputationHatchPartMachine;
 import com.yiran.minecraft.gtmqol.common.wireless.channel.computation.WirelessComputationRouterMachine;
 import com.yiran.minecraft.gtmqol.common.wireless.channel.optical.WirelessDataHatchPartMachine;
-
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.server.ServerStoppedEvent;
 
 import static com.gregtechceu.gtceu.api.GTValues.LuV;
 import static com.gregtechceu.gtceu.api.GTValues.ZPM;
@@ -31,8 +31,6 @@ public final class ChannelMachines {
 
     private static final String CHANNEL_TOOLTIP_KEY = "gtmqol.channel.tooltip";
     private static final String NO_SHARING_KEY = "multiblock.gtceu.part_sharing.disabled";
-
-    private static final ResourceLocation WIRELESS_OVERLAY = GTMQoL.id("block/overlay/machine/overlay_wireless");
 
     public static MachineDefinition COMPUTATION_TRANSMISSION_HATCH;
     public static MachineDefinition COMPUTATION_RECEPTION_HATCH;
@@ -89,15 +87,15 @@ public final class ChannelMachines {
     }
 
     private static MachineDefinition hatch(
-            String name, String langValue, int tier,
-            com.gregtechceu.gtceu.api.machine.MachineInstanceFactory<?> factory, PartAbility ability,
-            String tooltipKey) {
+                                           String name, String langValue, int tier,
+                                           com.gregtechceu.gtceu.api.machine.MachineInstanceFactory<?> factory, PartAbility ability,
+                                           String tooltipKey) {
         return GTMQoLAddon.machine(name, factory)
                 .tier(tier)
                 .rotationState(RotationState.ALL)
                 .abilities(ability)
                 .modelProperty(IS_FORMED, false)
-                .colorOverlayTieredHullModel(WIRELESS_OVERLAY)
+                .colorOverlayTieredHullModel(WirelessNetworks.WIRELESS_OVERLAY)
                 .langValue(langValue)
                 .tooltips(Component.translatable(tooltipKey), Component.translatable(CHANNEL_TOOLTIP_KEY),
                         Component.translatable(NO_SHARING_KEY))

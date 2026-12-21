@@ -4,7 +4,6 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.api.machine.feature.IDataStickInteractable;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.sync_system.annotations.RerenderOnChanged;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
@@ -12,21 +11,10 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
 import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
 import com.gregtechceu.gtceu.integration.ae2.machine.trait.GridNodeHolder;
-import com.yiran.minecraft.gtmqol.GTMQoL;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
-import com.yiran.minecraft.gtmqol.common.assembler.MagicalAssembler;
-import com.yiran.minecraft.gtmqol.common.wireless.NetworkId;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyUI;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessFEBuffer;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessFEMachines;
 
 import net.minecraft.core.Direction;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 
 import appeng.api.config.AccessRestriction;
 import appeng.api.config.Actionable;
@@ -44,7 +32,16 @@ import brachy.modularui.factory.PosGuiData;
 import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.ParentWidget;
+import com.yiran.minecraft.gtmqol.GTMQoL;
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.common.assembler.MagicalAssembler;
+import com.yiran.minecraft.gtmqol.common.wireless.IWirelessMachine;
+import com.yiran.minecraft.gtmqol.common.wireless.NetworkId;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyMachines;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyUI;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessFEBuffer;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessFEMachines;
 
 import java.util.EnumSet;
 import java.util.Objects;
@@ -59,7 +56,7 @@ import static com.gregtechceu.gtceu.api.GTValues.LV;
  */
 public class WirelessEnergyCellMachine extends MetaMachine
                                        implements IGridConnectedMachine, IAEPowerStorage, IMuiMachine,
-                                       IDataStickInteractable {
+                                       IWirelessMachine {
 
     private static final String TOOLTIP_KEY = "gtmqol.wireless.tooltip.energy_cell";
     private static final String NETWORK_TOOLTIP_KEY = "gtmqol.wireless.tooltip.energy_cell.network";
@@ -238,13 +235,8 @@ public class WirelessEnergyCellMachine extends MetaMachine
     }
 
     @Override
-    public InteractionResult onDataStickUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickUse(player, dataStick);
-    }
-
-    @Override
-    public InteractionResult onDataStickShiftUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickShiftUse(player, dataStick);
+    public WirelessBindingTrait getBinding() {
+        return binding;
     }
 
     @Override

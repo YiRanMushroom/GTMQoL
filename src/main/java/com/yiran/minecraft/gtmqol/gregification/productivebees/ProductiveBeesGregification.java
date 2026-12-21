@@ -13,24 +13,19 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredient;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
-import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
-import com.yiran.minecraft.gtmqol.GTMQoL;
-import com.yiran.minecraft.gtmqol.api.generation.RuntimeGeneration;
-import com.yiran.minecraft.gtmqol.gregification.ForeignMachineType;
-import com.yiran.minecraft.gtmqol.gregification.ForeignRecipeConverter;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.thread.BlockableEventLoop;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.thread.BlockableEventLoop;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.ForgeConfigSpec;
@@ -40,6 +35,11 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 import com.google.gson.JsonElement;
 import com.mojang.datafixers.util.Pair;
+import com.yiran.minecraft.gtmqol.GTMQoL;
+import com.yiran.minecraft.gtmqol.api.generation.RuntimeGeneration;
+import com.yiran.minecraft.gtmqol.client.GTMQoLClient;
+import com.yiran.minecraft.gtmqol.gregification.ForeignMachineType;
+import com.yiran.minecraft.gtmqol.gregification.ForeignRecipeConverter;
 import cy.jdkdigital.productivebees.ProductiveBeesConfig;
 import cy.jdkdigital.productivebees.common.entity.bee.ProductiveBee;
 import cy.jdkdigital.productivebees.common.item.BeeCage;
@@ -50,7 +50,6 @@ import cy.jdkdigital.productivebees.init.ModItems;
 import cy.jdkdigital.productivebees.init.ModRecipeTypes;
 import cy.jdkdigital.productivebees.util.BeeHelper;
 import org.jetbrains.annotations.Nullable;
-import com.yiran.minecraft.gtmqol.client.GTMQoLClient;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,8 +64,10 @@ import static com.gregtechceu.gtceu.api.GTValues.*;
  * multiblocks): the comb centrifuge runs PB's centrifuge recipes, the incubator, gene extractor, beehive and
  * breeder are custom recipe logic, since what they make depends on the bee in the cage.
  *
- * <p>Centrifuge recipes are converted while the recipe manager loads, before tags are bound: everything here keeps
- * PB's ingredients as they are instead of resolving them to items.</p>
+ * <p>
+ * Centrifuge recipes are converted while the recipe manager loads, before tags are bound: everything here keeps
+ * PB's ingredients as they are instead of resolving them to items.
+ * </p>
  */
 public final class ProductiveBeesGregification {
 
@@ -81,8 +82,8 @@ public final class ProductiveBeesGregification {
 
     /** Lets gtceu's canner move bees between cages and spawn eggs. */
     public static void init(IEventBus modBus) {
-        RuntimeGeneration.addLanguageEntry(GTMQoL.MOD_ID, "en_us", BeehiveUI.INFO, "Works like Productive Bees' Advanced " +
-                "Beehive");
+        BeeMachineUI.addLanguage(
+                (key, text) -> RuntimeGeneration.addLanguageEntry(GTMQoL.MOD_ID, "en_us", key, text));
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(
                 () -> GTRecipeTypes.CANNER_RECIPES.getCustomRecipeLogicRunners().add(CannerBeeLogic.INSTANCE)));
     }
@@ -91,27 +92,27 @@ public final class ProductiveBeesGregification {
         return List.of(
                 ForeignMachineType.singleBlock(CENTRIFUGE, "PB Comb Centrifuge", ModRecipeTypes.CENTRIFUGE_TYPE,
                         ProductiveBeesGregification::convertCentrifuge, 1, 4, 0, 1, GTSoundEntries.CENTRIFUGE,
-                        builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT), pb("powered_centrifuge"),
+                        BeeMachineUI::centrifuge, pb("powered_centrifuge"),
                         tier -> gt(tier, "centrifuge"), GTCEu.id("block/machines/centrifuge")),
                 ForeignMachineType.singleBlock(INCUBATOR, "PB Industrial Incubator", null, null, 2, 1, 0, 0,
-                                GTSoundEntries.CHEMICAL,
-                                builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_CRYSTALLIZATION),
-                                pb("incubator"), tier -> gt(tier, "autoclave"), GTCEu.id("block/machines/autoclave"))
+                        GTSoundEntries.CHEMICAL,
+                        BeeMachineUI::incubator,
+                        pb("incubator"), tier -> gt(tier, "autoclave"), GTCEu.id("block/machines/autoclave"))
                         .withRecipeType(type -> type.addCustomRecipeLogic(IncubatorLogic.INSTANCE)),
                 ForeignMachineType.singleBlock(GENE_EXTRACTOR, "PB Industrial Gene Extractor", null, null, 1, 7, 0, 0,
-                                GTSoundEntries.COMPRESSOR,
-                                builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT),
-                                pb("gene_indexer"), tier -> gt(tier, "extractor"), GTCEu.id("block/machines/extractor"))
+                        GTSoundEntries.COMPRESSOR,
+                        BeeMachineUI::geneExtractor,
+                        pb("gene_indexer"), tier -> gt(tier, "extractor"), GTCEu.id("block/machines/extractor"))
                         .withRecipeType(type -> type.addCustomRecipeLogic(GeneExtractorLogic.INSTANCE)),
                 ForeignMachineType.singleBlock(BEEHIVE, "PB Industrial Beehive", null, null, 6, 6, 1, 0,
-                                GTSoundEntries.MIXER, BeehiveUI::layout, pb("advanced_oak_beehive"),
-                                tier -> gt(tier, "brewery"), GTCEu.id("block/machines/brewery"))
+                        GTSoundEntries.MIXER, BeeMachineUI::beehive, pb("advanced_oak_beehive"),
+                        tier -> gt(tier, "brewery"), GTCEu.id("block/machines/brewery"))
                         .withRecipeType(type -> type.addCustomRecipeLogic(BeehiveLogic.INSTANCE))
-                        .withTooltip(BeehiveUI.INFO),
+                        .withTooltip(BeeMachineUI.BEEHIVE_INFO),
                 ForeignMachineType.singleBlock(BREEDER, "PB Industrial Breeder", null, null,
-                                BreederUI.CAGES + BreederUI.ITEMS, 16, 0, 0, GTSoundEntries.CHEMICAL,
-                                BreederUI::layout, pb("breeding_chamber"), tier -> gt(tier, "chemical_reactor"),
-                                GTCEu.id("block/machines/chemical_reactor"))
+                        5, 16, 0, 0, GTSoundEntries.CHEMICAL,
+                        BeeMachineUI::breeder, pb("breeding_chamber"), tier -> gt(tier, "chemical_reactor"),
+                        GTCEu.id("block/machines/chemical_reactor"))
                         .withRecipeType(type -> type.addCustomRecipeLogic(BreederLogic.INSTANCE)));
     }
 

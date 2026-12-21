@@ -2,10 +2,11 @@ package com.yiran.minecraft.gtmqol.core.mixins;
 
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
-import com.yiran.minecraft.gtmqol.common.ui.RecipeViewerWidgetAccess;
 
+import brachy.modularui.api.drawable.IDrawable;
 import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.widgets.layout.Flow;
+import com.yiran.minecraft.gtmqol.common.ui.RecipeViewerWidgetAccess;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -17,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.List;
 
 /**
- * The recipe for capability layouts, and ghost ingredient slots above the progress bar
+ * The recipe for capability layouts, and ghost ingredient slots below the progress bar
  * ({@link RecipeViewerWidgetAccess}). Apart from {@code GTRecipeViewerWidgetMixin}, which is switched off with the
  * overclocking overhaul.
  */
@@ -50,9 +51,10 @@ public abstract class GTRecipeViewerWidgetLayoutMixin implements RecipeViewerWid
     }
 
     /**
-     * The capability layouts have run by now. Ghost slots go above the progress bar, between the input and output
-     * columns, where they add no width: the recipe viewer is only as wide as gtceu's own layouts need, and a slot
-     * outside it can't be hovered.
+     * The capability layouts have run by now. Ghost slots go below the progress bar, between the input and output
+     * columns, with as much space above it, so the bar stays level with the slots beside it. There they
+     * add no width: the recipe viewer is only as wide as gtceu's own layouts need, and a slot outside it can't be
+     * hovered.
      */
     @Inject(method = "buildDefaultLayout", at = @At("RETURN"))
     private void gtmqol$placeGhostSlots(CallbackInfoReturnable<Flow> cir) {
@@ -63,7 +65,10 @@ public abstract class GTRecipeViewerWidgetLayoutMixin implements RecipeViewerWid
             IWidget progressBar = children.get(i);
             if (progressBar == inputColumn || progressBar == outputColumn) continue;
             row.remove(i);
-            row.addChild(Flow.col().coverChildren().childPadding(2).child(gtmqol$ghostSlots).child(progressBar), i);
+            row.addChild(Flow.col().coverChildren().childPadding(2)
+                    .child(IDrawable.EMPTY.asWidget().size(18))
+                    .child(progressBar)
+                    .child(gtmqol$ghostSlots), i);
             return;
         }
     }

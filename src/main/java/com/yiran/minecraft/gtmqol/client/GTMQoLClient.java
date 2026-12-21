@@ -2,29 +2,30 @@ package com.yiran.minecraft.gtmqol.client;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderManager;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.thread.BlockableEventLoop;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.client.event.RecipesUpdatedEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
+
 import com.yiran.minecraft.gtmqol.GTMQoL;
 import com.yiran.minecraft.gtmqol.common.beacon.PersonalBeaconBeamRender;
 import com.yiran.minecraft.gtmqol.common.beacon.PersonalBeaconClient;
 import com.yiran.minecraft.gtmqol.common.crafter.CraftingPatternModel;
 import com.yiran.minecraft.gtmqol.common.crafter.DecodedPatterns;
+import com.yiran.minecraft.gtmqol.common.fishingpond.IndustrialFishingPondWaterRender;
 import com.yiran.minecraft.gtmqol.common.multiblock.DTFRRingRender;
-import com.yiran.minecraft.gtmqol.common.multiblock.IndustrialFishingPondWaterRender;
 import com.yiran.minecraft.gtmqol.common.stacklike.mekanism.ChemicalEmiConverter;
 import com.yiran.minecraft.gtmqol.common.wireless.energy.EnergyCubeSidesRender;
-import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
 import com.yiran.minecraft.gtmqol.common.wireless.energy.ae2.EnergyCellSidesRender;
+import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
 import com.yiran.minecraft.gtmqol.gregification.CasingPartRender;
 import com.yiran.minecraft.gtmqol.gregification.client.GregificationClient;
+import com.yiran.minecraft.gtmqol.integration.ae2.CasingFrameBoxPartRender;
 import com.yiran.minecraft.gtmqol.integration.ae2.datacenter.MEDataCenterStarsRender;
-import com.yiran.minecraft.gtmqol.integration.ae2.matrix.AssemblingMatrixPartRender;
-
-import net.minecraftforge.client.event.RecipesUpdatedEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModList;
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.thread.BlockableEventLoop;
-import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 /** Called from the mod constructor on the client only, like gtceu's {@code ClientProxy}. */
@@ -52,7 +53,7 @@ public final class GTMQoLClient {
         if (GTMQoLConfig.get().personalBeacon()) PersonalBeaconClient.init(modBus);
         if (GTCEu.Mods.isAE2Loaded()) {
             DynamicRenderManager.register(GTMQoL.id("energy_cell_sides"), EnergyCellSidesRender.TYPE);
-            DynamicRenderManager.register(GTMQoL.id("matrix_part"), AssemblingMatrixPartRender.TYPE);
+            DynamicRenderManager.register(GTMQoL.id("matrix_part"), CasingFrameBoxPartRender.TYPE);
             DynamicRenderManager.register(GTMQoL.id("me_data_center_stars"), MEDataCenterStarsRender.TYPE);
         }
         // Mekanism 10.4's chemicals only exist in EMI through JEMI, see ChemicalEmiConverter.

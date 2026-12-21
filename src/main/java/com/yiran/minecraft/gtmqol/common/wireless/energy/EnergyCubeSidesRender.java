@@ -4,7 +4,6 @@ import com.gregtechceu.gtceu.client.model.quad.StaticFaceBakery;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderType;
 import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyCubeMachine.SideMode;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -26,6 +25,8 @@ import net.minecraftforge.client.model.data.ModelData;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.Codec;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessNetworks;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyCubeMachine.SideMode;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -38,8 +39,7 @@ import java.util.List;
 public class EnergyCubeSidesRender extends DynamicRender<WirelessEnergyCubeMachine, EnergyCubeSidesRender> {
 
     public static final Codec<EnergyCubeSidesRender> CODEC = Codec.unit(EnergyCubeSidesRender::new);
-    public static final DynamicRenderType<WirelessEnergyCubeMachine, EnergyCubeSidesRender> TYPE =
-            new DynamicRenderType<>(CODEC);
+    public static final DynamicRenderType<WirelessEnergyCubeMachine, EnergyCubeSidesRender> TYPE = new DynamicRenderType<>(CODEC);
 
     @Override
     public DynamicRenderType<WirelessEnergyCubeMachine, EnergyCubeSidesRender> getType() {
@@ -69,7 +69,7 @@ public class EnergyCubeSidesRender extends DynamicRender<WirelessEnergyCubeMachi
         if (side == null || !inLayer(machine != null, renderType)) return List.of();
         // items have no machine, they show a new cube's sides
         SideMode mode = machine != null ? machine.getMode(side) : SideMode.NONE;
-        BakedQuad wireless = quad(side, WirelessEnergyMachines.WIRELESS_OVERLAY, StaticFaceBakery.OUTPUT_OVERLAY);
+        BakedQuad wireless = quad(side, WirelessNetworks.WIRELESS_OVERLAY, StaticFaceBakery.OUTPUT_OVERLAY);
         if (mode == SideMode.NONE) return List.of(wireless);
         ResourceLocation texture = mode == SideMode.INPUT ? GTMachineModels.CONVERTER_FE_IN :
                 GTMachineModels.CONVERTER_FE_OUT;

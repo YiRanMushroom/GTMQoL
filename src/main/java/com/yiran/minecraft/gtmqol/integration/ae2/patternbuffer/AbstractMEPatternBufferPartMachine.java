@@ -6,7 +6,6 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
-import com.yiran.minecraft.gtmqol.common.ghost.GhostIngredient;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -27,13 +26,14 @@ import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.layout.Grid;
 import brachy.modularui.widgets.slot.ItemSlot;
 import brachy.modularui.widgets.slot.SlotGroup;
+import com.yiran.minecraft.gtmqol.common.ghost.GhostIngredient;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * GTCEu's pattern buffer with a different number of pattern slots. GTCEu inlines its 27 (MAX_PATTERN_COUNT) in
- * the constructor and the worker count; {@code mixin.MEPatternBufferPartMachineMixin} swaps those for
+ * the constructor and the worker count; {@code mixins.ae2.MEPatternBufferPartMachineMixin} swaps those for
  * {@link #getMaxPatternCount()}. The pattern terminal inventory and the main UI also use 27, they are overridden
  * here.
  */

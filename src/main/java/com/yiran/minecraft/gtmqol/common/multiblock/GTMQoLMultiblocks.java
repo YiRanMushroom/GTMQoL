@@ -3,40 +3,35 @@ package com.yiran.minecraft.gtmqol.common.multiblock;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
-import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
-import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
+import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
 import com.gregtechceu.gtceu.api.multiblock.OriginOffset;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
-import com.gregtechceu.gtceu.common.data.GCYMBlocks;
+import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.common.data.GTItems;
-import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
 import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine;
+import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+
+import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.network.chat.Component;
+
 import com.yiran.minecraft.gtmqol.GTMQoL;
 import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import com.yiran.minecraft.gtmqol.common.assembler.MagicalAssembler;
 import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
-
-import net.minecraft.data.recipes.FinishedRecipe;
-import net.minecraft.network.chat.Component;
-import net.minecraftforge.client.model.generators.BlockModelBuilder;
-import net.minecraftforge.client.model.generators.ConfiguredModel;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
-import org.jetbrains.annotations.Nullable;
-
 import static com.gregtechceu.gtceu.api.GTValues.*;
-import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.gear;
 import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.plateDouble;
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.*;
@@ -47,7 +42,7 @@ import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWor
 
 /**
  * Smart Assembly Factory, Dimensionally Transcendent Fusion Reactor and Industrial Large Chemical Reactor, ported
- * from the 7.x version, the Void Miner and the Industrial Fishing Pond.
+ * from the 7.x version.
  */
 public final class GTMQoLMultiblocks {
 
@@ -58,24 +53,14 @@ public final class GTMQoLMultiblocks {
     public static MultiblockMachineDefinition SMART_ASSEMBLY_FACTORY;
     public static final int SAF_MAX_DATA_HATCHES = 9;
     public static MultiblockMachineDefinition DIMENSIONALLY_TRANSCENDENT_FUSION_REACTOR;
-    public static MultiblockMachineDefinition VOID_MINER;
-    public static MultiblockMachineDefinition FISHING_POND;
     public static MultiblockMachineDefinition INDUSTRIAL_LARGE_CHEMICAL_REACTOR;
 
     private GTMQoLMultiblocks() {}
-
-    /** The void miner is paid from a wireless EU network, which only wireless energy machines can fill. */
-    private static boolean voidMinerEnabled() {
-        GTMQoLConfig config = GTMQoLConfig.get();
-        return config.machines.voidMiner && config.wireless.energy;
-    }
 
     public static void init() {
         GTMQoLConfig.Machines config = GTMQoLConfig.get().machines;
         if (config.smartAssemblyFactory) initSmartAssemblyFactory();
         if (config.dimensionallyTranscendentFusionReactor) initDTFR();
-        if (voidMinerEnabled()) initVoidMiner();
-        if (config.industrialFishingPond) initIndustrialFishingPond();
         if (config.industrialLargeChemicalReactor) initIndustrialLargeChemicalReactor();
     }
 
@@ -83,8 +68,6 @@ public final class GTMQoLMultiblocks {
         GTMQoLConfig.Machines config = GTMQoLConfig.get().machines;
         if (config.smartAssemblyFactory) addSmartAssemblyFactoryRecipe(provider);
         if (config.dimensionallyTranscendentFusionReactor) addDTFRRecipe(provider);
-        if (voidMinerEnabled()) addVoidMinerRecipe(provider);
-        if (config.industrialFishingPond) addIndustrialFishingPondRecipe(provider);
         if (config.industrialLargeChemicalReactor) addIndustrialLargeChemicalReactorRecipe(provider);
     }
 
@@ -233,141 +216,6 @@ public final class GTMQoLMultiblocks {
         GTMQoLAddon.registrate().addRawLang(ILCR_TOOLTIP_KEY, "Runs Large Chemical Reactor recipes 64× faster.");
     }
 
-    private static void initVoidMiner() {
-        // Shaped like GTCEu's EV Large Miner, in steel.
-        VOID_MINER = GTMQoLAddon
-                .multiblock("void_miner", VoidMinerMachine::new)
-                .rotationState(RotationState.NON_Y_AXIS)
-                .recipeType(GTRecipeTypes.DUMMY_RECIPES)
-                .tooltips(Component.translatable(VoidMinerMachine.KEY + "tooltip.0"),
-                        Component.translatable(VoidMinerMachine.KEY + "tooltip.1"),
-                        Component.translatable(VoidMinerMachine.KEY + "tooltip.2"))
-                .appearanceBlock(CASING_STEEL_SOLID)
-                .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
-                        .slice("XXX", "#F#", "#F#", "#F#", "###", "###", "###")
-                        .slice("XXX", "FCF", "FCF", "FCF", "#F#", "#F#", "#F#")
-                        .slice("XSX", "#F#", "#F#", "#F#", "###", "###", "###")
-                        .where('S', controller(definition))
-                        .where('X', blocks(CASING_STEEL_SOLID.get())
-                                .and(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1)))
-                        .where('C', blocks(CASING_STEEL_SOLID.get()))
-                        .where('F', frames(Steel))
-                        .where('#', any())
-                        .build())
-                .allowExtendedFacing(true)
-                .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-                .model(createWorkableCasingMachineModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
-                        GTCEu.id("block/multiblock/large_miner"))
-                        .andThen((ctx, prov, modelBuilder) -> {
-                            // same as GTCEu's large miner: the formed model has the drill
-                            modelBuilder.replaceForAllStates((state, models) -> {
-                                if (!state.getValue(GTMachineModelProperties.IS_FORMED)) {
-                                    return models;
-                                }
-                                var parentModel = prov.models()
-                                        .getExistingFile(GTCEu.id("block/machine/large_miner_active"));
-                                for (ConfiguredModel model : models) {
-                                    ((BlockModelBuilder) model.model).parent(parentModel);
-                                }
-                                return models;
-                            });
-                        }))
-                .langValue("Void Miner")
-                .register();
-
-        var lang = GTMQoLAddon.registrate();
-        String key = VoidMinerMachine.KEY;
-        lang.addRawLang(key + "tooltip.0",
-                "Mines the ores of its dimension's GregTech veins out of thin air, by vein weight.");
-        lang.addRawLang(key + "tooltip.1",
-                "1,000,000 EU per stack from its wireless network, paid up front. 15 s per cycle.");
-        lang.addRawLang(key + "tooltip.2",
-                "Each cycle mines several stacks of one ore. Stopping finishes the current cycle.");
-        addCyclicMachineLang(key, "Mining: %s / %s s", "Output full: %s ores left");
-        lang.addRawLang(key + "status.no_network", "No wireless network bound");
-        lang.addRawLang(key + "status.not_enough_eu", "Not enough EU in the network");
-        lang.addRawLang(key + "status.no_ores", "No ore veins in this dimension");
-        lang.addRawLang(key + "settings", "%s × %s stacks, %s EU per cycle");
-        lang.addRawLang(key + "preview", "Ores");
-        lang.addRawLang(key + "config", "Settings");
-        lang.addRawLang(key + "preview.title", "Ore chances");
-        lang.addRawLang(key + "preview.empty", "No ore veins in this dimension");
-        lang.addRawLang(key + "config.title", "Settings (Shift: ±8 / ±64, Ctrl: ×2 / ÷2)");
-        lang.addRawLang(key + "config.operations", "Operations: %s");
-        lang.addRawLang(key + "config.multiplier", "Stacks per ore: %s");
-    }
-
-    private static void initIndustrialFishingPond() {
-        // GTCEu's Large Chemical Bath, widened: a 5 × 5 × 4 cavity (vanilla's open water check), open on top.
-        FISHING_POND = GTMQoLAddon
-                .multiblock("industrial_fishing_pond", IndustrialFishingPondMachine::new)
-                .rotationState(RotationState.NON_Y_AXIS)
-                .recipeType(GTRecipeTypes.DUMMY_RECIPES)
-                .tooltips(Component.translatable(IndustrialFishingPondMachine.KEY + "tooltip.0"),
-                        Component.translatable(IndustrialFishingPondMachine.KEY + "tooltip.1"),
-                        Component.translatable(IndustrialFishingPondMachine.KEY + "tooltip.2"),
-                        Component.translatable(IndustrialFishingPondMachine.KEY + "tooltip.3"))
-                .appearanceBlock(GCYMBlocks.CASING_WATERTIGHT)
-                // startOffset is the controller -> first block of the first slice: the back wall is 6 slices behind
-                // (1 + 5 repeats), S is in string 1 and char 3. Without it gtceu guesses from the controller's slice
-                // index, which counts the repeatable slice once.
-                .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
-                        .startOffset(OriginOffset.of(BACK, 6).move(DOWN, 1).move(LEFT, 3))
-                        .slice("XXXXXXX", "XXXXXXX", "XXXXXXX", "XXXXXXX", "XXXXXXX")
-                        .sliceRepeatable(5, 5, "XXXXXXX", "X     X", "X     X", "X     X", "X     X")
-                        .slice("XXXXXXX", "XXXSXXX", "XXXXXXX", "XXXXXXX", "XXXXXXX")
-                        .where('S', controller(definition))
-                        .where('X', blocks(GCYMBlocks.CASING_WATERTIGHT.get()).setMinGlobalLimited(100)
-                                .and(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
-                                .and(abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setPreviewCount(1)))
-                        .where(' ', air())
-                        .build())
-                .hasBER(true)
-                .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-                .model(createWorkableCasingMachineModel(GTCEu.id("block/casings/gcym/watertight_casing"),
-                        GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
-                        .andThen(b -> b.addDynamicRenderer(IndustrialFishingPondWaterRender::new)))
-                .langValue("Industrial Fishing Pond")
-                .register();
-
-        var lang = GTMQoLAddon.registrate();
-        String key = IndustrialFishingPondMachine.KEY;
-        lang.addRawLang(key + "tooltip.0",
-                "Fishes with the rod in its controller every 5 s. The rod takes no damage.");
-        lang.addRawLang(key + "tooltip.1",
-                "1,000 EU per roll, 4× in treasure mode. Lure lowers the cost, Luck of the Sea applies.");
-        lang.addRawLang(key + "tooltip.2",
-                "Uses all the energy its Energy Hatches deliver: twice the energy, twice the loot.");
-        lang.addRawLang(key + "tooltip.3", "Never loses progress for lack of power.");
-        addCyclicMachineLang(key, "Fishing: %s / %s s", "Output full: %s items left");
-        lang.addRawLang(key + "status.no_rod", "No fishing rod");
-        lang.addRawLang(key + "buffer", "Buffer: %s / %s EU");
-        lang.addRawLang(key + "settings", "%s rolls per cycle, %s");
-        lang.addRawLang(key + "mode.normal", "no treasure");
-        lang.addRawLang(key + "mode.treasure", "with treasure");
-        lang.addRawLang(key + "rod", "Fishing rod");
-        lang.addRawLang(key + "config", "Settings");
-        lang.addRawLang(key + "treasure.on", "Treasure mode: on. Treasure loot at 4× EU");
-        lang.addRawLang(key + "treasure.off", "Treasure mode: off");
-        lang.addRawLang(key + "config.title", "Settings (Shift: ±8, Ctrl: ×2 / ÷2)");
-        lang.addRawLang(key + "config.rolls", "Rolls per cycle: %s");
-    }
-
-    /** The lang keys {@link CyclicMultiblockMachine} uses. */
-    private static void addCyclicMachineLang(String key, String working, String outputFull) {
-        var lang = GTMQoLAddon.registrate();
-        lang.addRawLang(key + "status.stopped", "Stopped");
-        lang.addRawLang(key + "status.starting", "Starting...");
-        lang.addRawLang(key + "status.working", working);
-        lang.addRawLang(key + "status.output_full", outputFull);
-        lang.addRawLang(key + "status.not_formed", "Structure not formed");
-        lang.addRawLang(key + "stored", "Stored");
-        lang.addRawLang(key + "stored.title", "Waiting for output");
-        lang.addRawLang(key + "stored.empty", "Nothing stored");
-        lang.addRawLang(key + "running", "Running");
-        lang.addRawLang(key + "stopped", "Stopped");
-    }
-
     private static void addSmartAssemblyFactoryRecipe(Consumer<FinishedRecipe> provider) {
         MagicalAssembler.RECIPE_TYPE.recipeBuilder(GTMQoL.id("smart_assembly_factory"))
                 .inputItems(GTMultiMachines.ASSEMBLY_LINE, 16)
@@ -417,37 +265,6 @@ public final class GTMQoLMultiblocks {
                 .outputItems(INDUSTRIAL_LARGE_CHEMICAL_REACTOR)
                 .duration(1200)
                 .EUt(VA[HV])
-                .save(provider);
-    }
-
-    private static void addVoidMinerRecipe(Consumer<FinishedRecipe> provider) {
-        // Makeable at LV without chips (no GaAs in a skyblock).
-        MagicalAssembler.RECIPE_TYPE.recipeBuilder(GTMQoL.id("void_miner"))
-                .inputItems(GTMachines.MINER[LV], 4)
-                .inputItems(CustomTags.LV_CIRCUITS, 16)
-                .inputItems(GTItems.ELECTRIC_MOTOR_LV, 16)
-                .inputItems(GTItems.ELECTRIC_PISTON_LV, 16)
-                .inputItems(GTItems.CONVEYOR_MODULE_LV, 16)
-                .inputItems(CASING_STEEL_SOLID.asItem(), 16)
-                .inputItems(plateDouble, Steel, 64)
-                .inputItems(gear, Steel, 16)
-                .outputItems(VOID_MINER)
-                .duration(1200)
-                .save(provider);
-    }
-
-    private static void addIndustrialFishingPondRecipe(Consumer<FinishedRecipe> provider) {
-        MagicalAssembler.RECIPE_TYPE.recipeBuilder(GTMQoL.id("industrial_fishing_pond"))
-                .inputItems(GTMachines.FISHER[EV], 4)
-                .inputItems(CustomTags.EV_CIRCUITS, 8)
-                .inputItems(GTItems.ELECTRIC_PUMP_EV, 8)
-                .inputItems(GTItems.ROBOT_ARM_EV, 4)
-                .inputItems(GCYMBlocks.CASING_WATERTIGHT.asItem(), 32)
-                .inputItems(plateDouble, Titanium, 32)
-                .inputItems(GTMachines.RESERVOIR_HATCH)
-                .outputItems(FISHING_POND)
-                .duration(1200)
-                .EUt(VA[EV])
                 .save(provider);
     }
 }

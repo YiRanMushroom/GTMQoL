@@ -1,4 +1,4 @@
-package com.yiran.minecraft.gtmqol.common.multiblock;
+package com.yiran.minecraft.gtmqol.common.fishingpond;
 
 import com.gregtechceu.gtceu.client.renderer.block.FluidBlockRenderer;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
@@ -26,8 +26,8 @@ import com.mojang.serialization.Codec;
 public class IndustrialFishingPondWaterRender extends DynamicRender<IndustrialFishingPondMachine, IndustrialFishingPondWaterRender> {
 
     public static final Codec<IndustrialFishingPondWaterRender> CODEC = Codec.unit(IndustrialFishingPondWaterRender::new);
-    public static final DynamicRenderType<IndustrialFishingPondMachine, IndustrialFishingPondWaterRender> TYPE =
-            new DynamicRenderType<>(CODEC);
+    public static final DynamicRenderType<IndustrialFishingPondMachine, IndustrialFishingPondWaterRender> TYPE = new DynamicRenderType<>(
+            CODEC);
 
     private final FluidBlockRenderer fluidRenderer = FluidBlockRenderer.Builder.create()
             .setFaceOffset(-0.125f)

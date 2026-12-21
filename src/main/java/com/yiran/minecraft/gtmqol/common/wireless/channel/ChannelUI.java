@@ -1,7 +1,6 @@
 package com.yiran.minecraft.gtmqol.common.wireless.channel;
 
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
@@ -28,11 +27,13 @@ import brachy.modularui.widgets.ListWidget;
 import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.textfield.TextFieldWidget;
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Consumer;
 
+import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.openButton;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
 
 /**
@@ -174,13 +175,7 @@ public final class ChannelUI {
                     return Component.translatable(key)
                             .withStyle(key.equals(ACTIVE_KEY) ? ChatFormatting.DARK_GREEN : ChatFormatting.RED);
                 })).maxWidth(MachineUIPanel.DEFAULT_CONTENT_WIDTH - 8))
-                .child(new ButtonWidget<>()
-                        .size(80, 18)
-                        .overlay(Text.lang(CHANNELS_KEY))
-                        .onMousePressed((context, button) -> {
-                            list.togglePanel();
-                            return true;
-                        }))
+                .child(openButton(list, 80, CHANNELS_KEY))
                 .child(feedbackLine(feedbackValue, MachineUIPanel.DEFAULT_CONTENT_WIDTH - 8));
     }
 

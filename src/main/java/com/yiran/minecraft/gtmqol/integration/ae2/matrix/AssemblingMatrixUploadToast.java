@@ -1,15 +1,14 @@
 package com.yiran.minecraft.gtmqol.integration.ae2.matrix;
 
-import com.yiran.minecraft.gtmqol.integration.ae2.matrix.AssemblingMatrixUpload.Outcome;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+
+import com.yiran.minecraft.gtmqol.integration.ae2.matrix.AssemblingMatrixUpload.Outcome;
 
 /**
  * The toast for {@link AssemblingMatrixUploadMessage}: the product's icon, whether it uploaded, and the product's name
@@ -18,8 +17,6 @@ import net.minecraft.world.item.ItemStack;
  */
 // Untested: Shift-clicking encode uploads and shows the toast over the terminal; a copy or no room says so and the
 // pattern stays in the terminal; a plain click doesn't upload
-// No @OnlyIn: PatternEncodingTermMenuUploadMixin calls requestUpload, and Mixin looks this class up when it applies,
-// which a dedicated server refuses for a client-only class (it crashed on start).
 public final class AssemblingMatrixUploadToast implements Toast {
 
     private static final long DISPLAY_TIME = 5000;
@@ -33,11 +30,6 @@ public final class AssemblingMatrixUploadToast implements Toast {
     private long lastChanged;
 
     private AssemblingMatrixUploadToast() {}
-
-    /** For the encode click: Shift uploads. */
-    public static void requestUpload() {
-        AssemblingMatrixUploadMessage.sendRequest(Screen.hasShiftDown());
-    }
 
     static void show(ItemStack icon, Outcome outcome) {
         if (outcome == Outcome.NOT_OURS) return;

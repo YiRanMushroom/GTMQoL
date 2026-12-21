@@ -13,3 +13,5 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/GTMQoLAddon.java"
 snippet = "private static final GTRegistrate REGISTRATE = GTRegistrate.create(GTMQoL.MOD_ID, false);"
 +++
 Datagen is the default for our resources (lang via .langValue / addRawLang, output committed in src/generated/resources by the MDG `data` run; re-run runData after model/lang changes); runtime generation is opt-in (RuntimeGeneration, generated in RegisterDynamicResourcesEvent). 1.20.1 gotchas: config.datagen-1.20.1.
+
+Config screen labels come from data/lang/ConfigurationLang, which reads the config class: a new option gets its label with runData.
