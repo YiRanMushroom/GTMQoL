@@ -5,7 +5,6 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.chance.logic.ChanceLogic;
-import com.yiran.minecraft.gtmqol.GTMQoL;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.animal.Bee;
@@ -15,6 +14,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 
+import com.yiran.minecraft.gtmqol.GTMQoL;
 import cy.jdkdigital.productivebees.ProductiveBeesConfig;
 import cy.jdkdigital.productivebees.common.crafting.ingredient.BeeIngredient;
 import cy.jdkdigital.productivebees.common.crafting.ingredient.BeeIngredientFactory;
@@ -86,7 +86,7 @@ enum BreederLogic implements GTRecipeType.ICustomRecipeLogic {
         String type2 = BeeCage.getBeeType(cage2);
         var builder = recipeType(BREEDER)
                 .recipeBuilder(GTMQoL.id(path(type1) + "/" + path(type2)));
-        // always five inputs in this order, which BreederUI lays out as cages and breeding items
+        // always five inputs in this order, which BeeMachineUI lays out as cages and breeding items
         builder.notConsumable(cage1.copyWithCount(1)).notConsumable(cage2.copyWithCount(1));
         // strict, so a filled cage isn't taken for it
         builder.inputItems(DataComponentIngredient.of(true, new ItemStack(emptyCage.getItem())), 1);

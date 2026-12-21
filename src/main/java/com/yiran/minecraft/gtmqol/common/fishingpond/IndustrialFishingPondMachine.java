@@ -1,4 +1,4 @@
-package com.yiran.minecraft.gtmqol.common.multiblock;
+package com.yiran.minecraft.gtmqol.common.fishingpond;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
@@ -9,7 +9,6 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.gregtechceu.gtceu.common.machine.trait.multiblock.MultiblockFluidRendererTrait;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,13 +39,14 @@ import brachy.modularui.value.sync.IntSyncValue;
 import brachy.modularui.value.sync.LongSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.ParentWidget;
-import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.ToggleButton;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.slot.ItemSlot;
 import brachy.modularui.widgets.slot.ModularSlot;
 import com.google.common.math.LongMath;
+import com.yiran.minecraft.gtmqol.common.multiblock.CyclicMultiblockMachine;
+import com.yiran.minecraft.gtmqol.common.ui.NumberText;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
@@ -54,6 +54,7 @@ import java.util.List;
 import java.util.Set;
 
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.counterRow;
+import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.openButton;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
 
 /**
@@ -63,9 +64,11 @@ import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
  * roll of vanilla's fishing loot is multiplied by {@code m}. Can't afford one round: nothing happens and the energy
  * stays for the next cycle. Never loses power, and the rod is never damaged.
  *
- * <p>Like vanilla: Luck of the Sea is loot luck, Lure shortens the wait (here: makes a fish cheaper, by the share of
+ * <p>
+ * Like vanilla: Luck of the Sea is loot luck, Lure shortens the wait (here: makes a fish cheaper, by the share of
  * the average 350 tick wait it cuts). Without treasure mode the hook isn't in open water (fish and junk);
- * treasure mode is open water (fish, junk and treasure) for {@link #TREASURE_COST_MULTIPLIER} times the cost.</p>
+ * treasure mode is open water (fish, junk and treasure) for {@link #TREASURE_COST_MULTIPLIER} times the cost.
+ * </p>
  */
 public class IndustrialFishingPondMachine extends CyclicMultiblockMachine {
 
@@ -92,6 +95,9 @@ public class IndustrialFishingPondMachine extends CyclicMultiblockMachine {
     private int rolls = 1;
     @SaveField
     private long energyBuffer;
+
+    /** Its energy hatches. */
+    private List<NotifiableEnergyContainer> energyInputs = List.of();
 
     public IndustrialFishingPondMachine(BlockEntityCreationInfo info) {
         super(info);
@@ -139,18 +145,37 @@ public class IndustrialFishingPondMachine extends CyclicMultiblockMachine {
 
     // ---------- logic (server) ----------
 
-    private List<NotifiableEnergyContainer> energyInputs() {
-        return getTraitsFromParts(NotifiableEnergyContainer.class).stream()
+    @Override
+    public void formStructure(String substructureName) {
+        super.formStructure(substructureName);
+        findEnergyInputs();
+    }
+
+    /** An energy hatch's chunk can unload while the structure stays formed. */
+    @Override
+    public void onPartUnload() {
+        super.onPartUnload();
+        findEnergyInputs();
+    }
+
+    private void findEnergyInputs() {
+        energyInputs = getTraitsFromParts(NotifiableEnergyContainer.class).stream()
                 .filter(container -> container.getHandlerIO() == IO.IN)
                 .toList();
+    }
+
+    @Override
+    public void invalidateStructure(String substructureName) {
+        super.invalidateStructure(substructureName);
+        energyInputs = List.of();
     }
 
     /**
      * A cycle's worth of the hatches' combined input.
      */
-    private static long bufferCapacity(List<NotifiableEnergyContainer> inputs) {
+    private long bufferCapacity() {
         long perTick = 0;
-        for (NotifiableEnergyContainer container : inputs) {
+        for (NotifiableEnergyContainer container : energyInputs) {
             perTick = LongMath.saturatedAdd(perTick,
                     LongMath.saturatedMultiply(container.getInputVoltage(), container.getInputAmperage()));
         }
@@ -164,9 +189,8 @@ public class IndustrialFishingPondMachine extends CyclicMultiblockMachine {
 
     @Override
     protected void onCycleTick() {
-        List<NotifiableEnergyContainer> inputs = energyInputs();
-        long capacity = bufferCapacity(inputs);
-        for (NotifiableEnergyContainer container : inputs) {
+        long capacity = bufferCapacity();
+        for (NotifiableEnergyContainer container : energyInputs) {
             long room = capacity - energyBuffer;
             if (room <= 0) break;
             long take = Math.min(room, container.getEnergyStored());
@@ -228,7 +252,7 @@ public class IndustrialFishingPondMachine extends CyclicMultiblockMachine {
     public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager,
                             UISettings settings) {
         var bufferValue = new LongSyncValue(() -> energyBuffer);
-        var capacityValue = new LongSyncValue(() -> !isRemote() && isFormed() ? bufferCapacity(energyInputs()) : 0);
+        var capacityValue = new LongSyncValue(() -> !isRemote() && isFormed() ? bufferCapacity() : 0);
         var rollsValue = new IntSyncValue(() -> rolls, this::setRolls).allowC2S();
         var treasureValue = new BooleanSyncValue(() -> treasure, this::setTreasure).allowC2S();
         syncManager.syncValue("buffer", bufferValue);
@@ -240,35 +264,26 @@ public class IndustrialFishingPondMachine extends CyclicMultiblockMachine {
                 (manager, handler) -> configPanel(rollsValue));
 
         mainWidget.child(Flow.col()
-                        .width(MachineUIPanel.DEFAULT_CONTENT_WIDTH)
-                        .height(MachineUIPanel.DEFAULT_CONTENT_HEIGHT + 24)
-                        .mainAxisAlignment(Alignment.MainAxis.CENTER)
-                        .childPadding(4)
-                        .child(statusLine(syncManager).horizontalCenter())
-                        .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(KEY + "buffer",
-                                FormattingUtil.formatNumbers(bufferValue.getLongValue()),
-                                FormattingUtil.formatNumbers(capacityValue.getLongValue()))))
-                                .horizontalCenter())
-                        .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(KEY + "settings",
-                                rollsValue.getIntValue(), Component.translatable(
-                                        treasureValue.getBoolValue() ? KEY + "mode.treasure" : KEY + "mode.normal")))))
-                        .horizontalCenter())
+                .width(MachineUIPanel.DEFAULT_CONTENT_WIDTH)
+                .height(MachineUIPanel.DEFAULT_CONTENT_HEIGHT + 24)
+                .mainAxisAlignment(Alignment.MainAxis.CENTER)
+                .crossAxisAlignment(Alignment.CrossAxis.CENTER)
+                .childPadding(4)
+                .child(statusLine(syncManager))
+                .child(NumberText.line(format -> Component.translatable(KEY + "buffer",
+                        format.apply(bufferValue.getLongValue()), format.apply(capacityValue.getLongValue()))))
+                .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(KEY + "settings",
+                        rollsValue.getIntValue(), Component.translatable(
+                                treasureValue.getBoolValue() ? KEY + "mode.treasure" : KEY + "mode.normal")))))
                 .child(Flow.row()
                         .coverChildren()
                         .childPadding(4)
-                        .horizontalCenter()
                         .child(new ItemSlot()
                                 .slot(new ModularSlot(rod, 0).singletonSlotGroup(0).accessibility(true, true))
                                 .background(GTGuiTextures.SLOT)
                                 .tooltipBuilder(t -> t.addLine(Component.translatable(KEY + "rod"))))
                         .child(storedButton(syncManager, MAX_ROLLS))
-                        .child(new ButtonWidget<>()
-                                .size(44, 18)
-                                .overlay(Text.lang(KEY + "config"))
-                                .onMousePressed((context, button) -> {
-                                    config.togglePanel();
-                                    return true;
-                                }))
+                        .child(openButton(config, 44, KEY + "config"))
                         .child(new ToggleButton()
                                 .value(treasureValue)
                                 .overlay(false, new ItemDrawable(Items.NAUTILUS_SHELL).asIcon().size(16))
@@ -278,7 +293,7 @@ public class IndustrialFishingPondMachine extends CyclicMultiblockMachine {
                                 .tooltipDynamic(t -> t.addLine(Component.translatable(treasureValue.getBoolValue() ?
                                         KEY + "treasure.on" : KEY + "treasure.off")))
                                 .tooltipAutoUpdate(true))
-                        .child(powerButton(syncManager)));
+                        .child(powerButton(syncManager))));
     }
 
     private static ModularPanel<?> configPanel(IntSyncValue rolls) {

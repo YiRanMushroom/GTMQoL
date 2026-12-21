@@ -1,8 +1,5 @@
 package com.yiran.minecraft.gtmqol.common.wireless.energy;
 
-import com.yiran.minecraft.gtmqol.common.wireless.NetworkId;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessPool;
-
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -10,6 +7,8 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
+import com.yiran.minecraft.gtmqol.common.wireless.NetworkId;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessPool;
 
 import java.math.BigInteger;
 import java.util.HashMap;
@@ -20,6 +19,8 @@ import java.util.UUID;
 public final class WirelessEnergySavedData extends WirelessPool {
 
     private static final String NAME = "gtmqol_wireless_energy";
+    private static final SavedData.Factory<WirelessEnergySavedData> FACTORY = new SavedData.Factory<>(WirelessEnergySavedData::new,
+            WirelessEnergySavedData::load);
     private static final BigInteger LONG_MAX = BigInteger.valueOf(Long.MAX_VALUE);
 
     /**
@@ -33,7 +34,7 @@ public final class WirelessEnergySavedData extends WirelessPool {
 
     public static WirelessEnergySavedData get() {
         return ServerLifecycleHooks.getCurrentServer().overworld().getDataStorage()
-                .computeIfAbsent(new SavedData.Factory<>(WirelessEnergySavedData::new, WirelessEnergySavedData::load), NAME);
+                .computeIfAbsent(FACTORY, NAME);
     }
 
     public int getDefaultAmperage(UUID player) {
@@ -49,7 +50,10 @@ public final class WirelessEnergySavedData extends WirelessPool {
      * How many units of {@code unitCost} EU the network can pay for, clamped to a long.
      */
     public long getAffordable(NetworkId network, long unitCost) {
-        return getStored(network).divide(BigInteger.valueOf(unitCost)).min(LONG_MAX).longValue();
+        BigInteger stored = getStored(network);
+        // asked several times a tick by every machine on the network
+        if (stored.bitLength() < Long.SIZE) return stored.longValue() / unitCost;
+        return unitCost == 1 ? Long.MAX_VALUE : stored.divide(BigInteger.valueOf(unitCost)).min(LONG_MAX).longValue();
     }
 
     /**

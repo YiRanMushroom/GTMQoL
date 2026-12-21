@@ -28,6 +28,7 @@ import java.util.Set;
  * {@link MECableCovers}); one with its own connection (ME hatches, pattern buffers) gets that connection on all sides
  * instead of its front only.
  */
+// Untested: still connects after a reload, now that its tick ends once it did
 public class MECableCover extends CoverBehavior implements IInWorldGridNodeHost {
 
     private static final Set<Direction> ALL_SIDES = EnumSet.allOf(Direction.class);
@@ -89,6 +90,8 @@ public class MECableCover extends CoverBehavior implements IInWorldGridNodeHost 
                     .setIdlePowerUsage(0)
                     .setVisualRepresentation(MECableCovers.ITEM.asStack());
             node.create(coverHolder.getLevel(), coverHolder.getBlockPos());
+            subscription.unsubscribe();
+            subscription = null;
             coverHolder.getLevel().invalidateCapabilities(coverHolder.getBlockPos());
         }
     }

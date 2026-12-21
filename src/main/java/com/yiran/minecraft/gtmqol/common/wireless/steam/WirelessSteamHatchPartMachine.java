@@ -2,22 +2,18 @@ package com.yiran.minecraft.gtmqol.common.wireless.steam;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.machine.feature.IDataStickInteractable;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredIOPartMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
-
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 
 import brachy.modularui.factory.PosGuiData;
 import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.ParentWidget;
+import com.yiran.minecraft.gtmqol.common.wireless.IWirelessMachine;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 
 import java.util.List;
 
@@ -27,7 +23,7 @@ import java.util.List;
  * ({@code PartAbility.EXPORT_FLUIDS}).
  */
 public class WirelessSteamHatchPartMachine extends TieredIOPartMachine
-                                           implements IMuiMachine, IDataStickInteractable {
+                                           implements IMuiMachine, IWirelessMachine {
 
     @SaveField
     @SyncToClient
@@ -43,13 +39,8 @@ public class WirelessSteamHatchPartMachine extends TieredIOPartMachine
     }
 
     @Override
-    public InteractionResult onDataStickUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickUse(player, dataStick);
-    }
-
-    @Override
-    public InteractionResult onDataStickShiftUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickShiftUse(player, dataStick);
+    public WirelessBindingTrait getBinding() {
+        return binding;
     }
 
     @Override

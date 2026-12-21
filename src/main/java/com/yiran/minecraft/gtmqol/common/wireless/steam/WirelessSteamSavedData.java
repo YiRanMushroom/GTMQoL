@@ -1,12 +1,12 @@
 package com.yiran.minecraft.gtmqol.common.wireless.steam;
 
-import com.yiran.minecraft.gtmqol.common.wireless.NetworkId;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessPool;
-
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+
+import com.yiran.minecraft.gtmqol.common.wireless.NetworkId;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessPool;
 
 import java.math.BigInteger;
 
@@ -14,6 +14,8 @@ import java.math.BigInteger;
 public final class WirelessSteamSavedData extends WirelessPool {
 
     private static final String NAME = "gtmqol_wireless_steam";
+    private static final SavedData.Factory<WirelessSteamSavedData> FACTORY = new SavedData.Factory<>(WirelessSteamSavedData::new,
+            WirelessSteamSavedData::load);
     private static final BigInteger INT_MAX = BigInteger.valueOf(Integer.MAX_VALUE);
 
     private WirelessSteamSavedData() {
@@ -22,7 +24,7 @@ public final class WirelessSteamSavedData extends WirelessPool {
 
     public static WirelessSteamSavedData get() {
         return ServerLifecycleHooks.getCurrentServer().overworld().getDataStorage()
-                .computeIfAbsent(new SavedData.Factory<>(WirelessSteamSavedData::new, WirelessSteamSavedData::load), NAME);
+                .computeIfAbsent(FACTORY, NAME);
     }
 
     /**

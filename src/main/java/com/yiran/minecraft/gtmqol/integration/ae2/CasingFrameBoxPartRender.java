@@ -1,4 +1,4 @@
-package com.yiran.minecraft.gtmqol.integration.ae2.matrix;
+package com.yiran.minecraft.gtmqol.integration.ae2;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
@@ -6,8 +6,6 @@ import com.gregtechceu.gtceu.client.model.machine.IControllerModelRenderer;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderType;
 import com.gregtechceu.gtceu.client.util.RenderUtil;
-
-import com.yiran.minecraft.gtmqol.integration.ae2.CasingFrameBox;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -25,8 +23,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
 import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
+
+import javax.annotation.ParametersAreNonnullByDefault;
 
 /**
  * Formed parts of a {@link CasingFrameBox} drawn as the casing of its frame. A machine's own part textures are fixed per
@@ -34,15 +33,14 @@ import java.util.List;
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class AssemblingMatrixPartRender extends DynamicRender<MultiblockControllerMachine, AssemblingMatrixPartRender>
-                              implements IControllerModelRenderer {
+public class CasingFrameBoxPartRender extends DynamicRender<MultiblockControllerMachine, CasingFrameBoxPartRender>
+                                      implements IControllerModelRenderer {
 
-    public static final MapCodec<AssemblingMatrixPartRender> CODEC = MapCodec.unit(AssemblingMatrixPartRender::new);
-    public static final DynamicRenderType<MultiblockControllerMachine, AssemblingMatrixPartRender> TYPE =
-            new DynamicRenderType<>(CODEC);
+    public static final MapCodec<CasingFrameBoxPartRender> CODEC = MapCodec.unit(CasingFrameBoxPartRender::new);
+    public static final DynamicRenderType<MultiblockControllerMachine, CasingFrameBoxPartRender> TYPE = new DynamicRenderType<>(CODEC);
 
     @Override
-    public DynamicRenderType<MultiblockControllerMachine, AssemblingMatrixPartRender> getType() {
+    public DynamicRenderType<MultiblockControllerMachine, CasingFrameBoxPartRender> getType() {
         return TYPE;
     }
 
@@ -65,7 +63,7 @@ public class AssemblingMatrixPartRender extends DynamicRender<MultiblockControll
     public void renderPartModel(List<BakedQuad> quads, MultiblockControllerMachine controller,
                                 MultiblockPartMachine part, Direction frontFacing, @Nullable Direction side,
                                 RandomSource rand, ModelData modelData, @Nullable RenderType renderType) {
-        if (!(controller instanceof CasingFrameBox.Controller box)) return;
+        if (!(controller instanceof CasingFrameBoxMachine box)) return;
         BlockState casing = box.casingState();
         quads.addAll(RenderUtil.getModelForState(casing).getQuads(casing, side, rand, ModelData.EMPTY, renderType));
     }

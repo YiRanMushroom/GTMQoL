@@ -9,7 +9,6 @@ import com.gregtechceu.gtceu.api.registry.registrate.builder.MachineBuilder;
 import com.gregtechceu.gtceu.client.model.machine.overlays.WorkableOverlays;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
-import com.tterrag.registrate.util.entry.BlockEntry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 
+import com.tterrag.registrate.util.entry.BlockEntry;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
 import it.unimi.dsi.fastutil.ints.IntList;
@@ -47,13 +47,6 @@ public final class CasingFrameBox {
     public static final int MAX_RADIUS = 7;
     public static final int MIN_DEPTH = 2;
     public static final int MAX_DEPTH = 14;
-
-    /** A controller of such a box: {@link com.yiran.minecraft.gtmqol.integration.ae2.matrix.AssemblingMatrixPartRender}. */
-    public interface Controller {
-
-        /** The casing of the frame, which is what its parts show. */
-        BlockState casingState();
-    }
 
     private CasingFrameBox() {}
 

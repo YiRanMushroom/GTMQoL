@@ -15,10 +15,6 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderIngredient;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.mui.GTMuiWidgets;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
-import com.yiran.minecraft.gtmqol.common.stacklike.GenericStackLikeNotifiableHandler;
-import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
-import com.yiran.minecraft.gtmqol.common.stacklike.ae2.AEStackLikeBridge;
-import com.yiran.minecraft.gtmqol.common.stacklike.ae2.AEStackLikeBridges;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -31,9 +27,13 @@ import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.storage.MEStorage;
 import brachy.modularui.api.drawable.Text;
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.common.stacklike.GenericStackLikeNotifiableHandler;
+import com.yiran.minecraft.gtmqol.common.stacklike.ae2.AEStackLikeBridge;
+import com.yiran.minecraft.gtmqol.common.stacklike.ae2.AEStackLikeBridges;
+import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
 import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
 import org.jetbrains.annotations.Nullable;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,7 +42,7 @@ import java.util.function.BooleanSupplier;
 
 /**
  * Lets a pattern buffer take the outputs of the multiblock it is part of straight into the ME network, used by
- * {@code mixin.MEPatternBufferReturnMixin}. It is an extra OUT handler list with the highest priority: while the
+ * {@code mixins.ae2.MEPatternBufferReturnMixin}. It is an extra OUT handler list with the highest priority: while the
  * network accepts the outputs they never reach the output buses, so the crafting CPU gets them the moment the
  * recipe finishes. Whatever the network refuses (offline, full) is left for the other output parts.
  * <p>

@@ -1,21 +1,20 @@
 package com.yiran.minecraft.gtmqol.common.wireless;
 
 import com.gregtechceu.gtceu.GTCEu;
-import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.DefaultAmperageCommand;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyAccessorMachine;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyHatchPartMachine;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergySavedData;
-import com.yiran.minecraft.gtmqol.common.wireless.steam.WirelessSteamSavedData;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.UsernameCache;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.bus.api.EventPriority;
 
+import com.yiran.minecraft.gtmqol.GTMQoL;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.DefaultAmperageCommand;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergySavedData;
+import com.yiran.minecraft.gtmqol.common.wireless.steam.WirelessSteamSavedData;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -27,6 +26,9 @@ import java.util.UUID;
  * Everything here is server side.
  */
 public final class WirelessNetworks {
+
+    /** The overlay of everything wireless. */
+    public static final ResourceLocation WIRELESS_OVERLAY = GTMQoL.id("block/overlay/machine/overlay_wireless");
 
     private WirelessNetworks() {}
 
@@ -50,27 +52,15 @@ public final class WirelessNetworks {
     }
 
     /**
-     * Binds wireless machines to the player who placed them, and gives energy ones that player's default
-     * amperage. Forge only posts this for entities, after
-     * {@code setPlacedBy}; other placers (Building Gadgets, fake players) leave the machine unbound.
+     * Tells wireless machines who placed them. Forge only posts this for entities, after {@code setPlacedBy}; other placers (Building
+     * Gadgets, fake players) leave the machine unbound.
      */
     private static void onEntityPlace(BlockEvent.EntityPlaceEvent event) {
         if (event.getLevel().isClientSide()) return;
         if (!(event.getEntity() instanceof Player player) || player instanceof FakePlayer) return;
-        if (!(event.getLevel().getBlockEntity(event.getPos()) instanceof MetaMachine machine)) return;
-        WirelessBindingTrait binding = machine.getTrait(WirelessBindingTrait.class);
-        if (binding != null) {
-            binding.bind(player.getUUID(), false);
+        if (event.getLevel().getBlockEntity(event.getPos()) instanceof IWirelessMachine machine) {
+            machine.onPlacedBy(player);
         }
-        if (machine instanceof WirelessEnergyHatchPartMachine hatch) {
-            hatch.applySettings(defaultAmperage(player), hatch.isOverclocked());
-        } else if (machine instanceof WirelessEnergyAccessorMachine accessor) {
-            accessor.setAmperage(defaultAmperage(player));
-        }
-    }
-
-    private static int defaultAmperage(Player player) {
-        return WirelessEnergySavedData.get().getDefaultAmperage(player.getUUID());
     }
 
     /** Every kind's pool. Server only. */

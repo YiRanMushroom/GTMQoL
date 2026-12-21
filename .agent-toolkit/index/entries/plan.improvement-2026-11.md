@@ -26,21 +26,19 @@ The user asked for an open, PM-level pass over the whole project. Four read-only
 - AEProcessing's ME assembler recipes for GT's ME parts stay next to GTCEu's own assembler recipes (the user: keep).
 - Not doing: config key renames (they reset players' values for a nicer name), the README as a product page (the user saw no need), renaming the gregified machines' mod abbreviations and the control circuit tier names (GTNL's).
 
+## Second pass 2026-12-21, done on both branches
+- voidminer and fishingpond packages; IWirelessMachine (data stick, placing); PopupWidgets.openButton; CasingFrameBoxMachine and ItemGridWindow for the matrix and the data center; config screen labels; constants in tooltips; upstream's Spotless.
+- Bugs: queued matrix items were lost when a casing broke before the controller; crafting remainders used the first possible input's amount.
+- Speed: energy pool uses long math while the balance fits; the pond keeps its energy hatches; the ME Cable Cover stops ticking once connected.
+
 ## Open: structure
-- Recipes are gated twice, in GTMQoL (init) and GTMQoLAddon.addRecipes; a mismatch is a null recipe type. Proposal: a feature's init registers its recipe callback. An abstraction: propose first.
-- GTMQoLMultiblocks holds the void miner's and fishing pond's definition, lang and recipe: common/voidminer and common/fishingpond like the other features.
-- The recipe viewer column layout exists three times (BlockProviderRecipeViewer, GhostIngredientRecipeViewer, StackLikeRecipeViewer); the "text button toggling a popup" four times (PopupWidgets.openButton); the data stick delegation in every wireless machine (an interface with default methods).
-- FusionReactorMachineMixin's <clinit> wrap is unneeded: the two getModifier wraps could pass PERFECT_OVERCLOCK_SUBTICK themselves.
-- rules.layout: say that a single class needing an optional mod stays in the feature root.
+- Recipes are gated twice, in GTMQoL (init) and GTMQoLAddon.addRecipes; a mismatch is a null recipe type. Proposal: a feature's init registers its recipe callback. An abstraction: propose first (proposed to the user 2026-12-21).
+- Hostile Networks and Productive Bees gregification have the same helpers twice; four mixins on GTCEu's pattern buffer could be fewer; CraftingPatternBehavior mixes item logic and UI.
+- FusionReactorMachineMixin's <clinit> wrap must stay: GTRecipeViewerWidget uses FUSION_OC too.
 
 ## Open: small
-- IndustrialFishingPondMachine rescans all parts for energy containers every working tick: cache at formStructure.
-- markAsChanged() for @SaveField-only state sends an empty client update (GhostIngredientHandler, whose comment is wrong, VoidMinerMachine, fishing pond, PendingOutputTrait, CyclicMultiblockMachine, BatchModeTrait).
-- BuildOptions.isAbility recomputed per predicate lookup; constant ModifierFunctions rebuilt per call (Greenhouse, GTMQoLMultiblocks ILCR, ModularMachines).
-- Tooltip texts repeat constants as literals (void miner EU per stack and cycle, pond numbers, ILCR 64).
-- CraftingSolver runs inside one AE2 time slice (no handlePausing): only if a profile shows it. FluidInput.getPossibleInputs allocates per call. AssemblingMatrixWork:169 uses the first input's amount as perUse for every key.
-- Auto build settings: "Size %s", "Block %s" are bare indexes. Config screen labels are probably raw keys (GTCEu generates config.screen.* lang, we don't): check in game.
-- Covers do a capability lookup on their own block every tick (BlockCapabilityCache), only if covers show in a profile.
+- CraftingSolver runs inside one AE2 time slice (no handlePausing): only if a profile shows it.
+- Covers do a capability lookup on their own block every tick, as GTCEu's do: only if covers show in a profile.
 - A converted recipe with duration 0 would divide by zero in GregificationModifiers (Mekanism values pass through unclamped): not confirmed.
 
 ## Not reviewed

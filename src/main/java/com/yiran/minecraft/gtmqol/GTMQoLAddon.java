@@ -14,38 +14,6 @@ import com.gregtechceu.gtceu.api.registry.registrate.builder.MultiblockMachineBu
 import com.gregtechceu.gtceu.common.data.GTCreativeModeTabs;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
-import com.yiran.minecraft.gtmqol.common.probable.ProbableDevices;
-import com.yiran.minecraft.gtmqol.integration.ae2.AE2Machines;
-import com.yiran.minecraft.gtmqol.integration.ae2.cablecover.MECableCovers;
-import com.yiran.minecraft.gtmqol.integration.ae2.datacenter.MEDataCenter;
-import com.yiran.minecraft.gtmqol.integration.ae2.matrix.AssemblingMatrix;
-import com.yiran.minecraft.gtmqol.integration.ae2.parts.AEDualParts;
-import com.yiran.minecraft.gtmqol.integration.ae2.AEProcessing;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.ae2.WirelessEnergyCellMachine;
-import com.yiran.minecraft.gtmqol.integration.ae2.stickycard.StickyCardItem;
-import com.yiran.minecraft.gtmqol.common.assembler.MagicalAssembler;
-import com.yiran.minecraft.gtmqol.common.circuit.ControlCircuits;
-import com.yiran.minecraft.gtmqol.common.crafter.PatternCrafter;
-import com.yiran.minecraft.gtmqol.common.crystal.CrystalGrowth;
-import com.yiran.minecraft.gtmqol.common.ghost.GhostIngredients;
-import com.yiran.minecraft.gtmqol.common.greenhouse.Greenhouse;
-import com.yiran.minecraft.gtmqol.common.beacon.PersonalBeacon;
-import com.yiran.minecraft.gtmqol.common.engraving.AdvancedChipEngraving;
-import com.yiran.minecraft.gtmqol.common.implosion.ElectricImplosion;
-import com.yiran.minecraft.gtmqol.data.recipe.LegacyPartRecipes;
-import com.yiran.minecraft.gtmqol.common.singleblock.ComposableTieredMachine;
-import com.yiran.minecraft.gtmqol.common.singleblock.SingleblockFeature;
-import com.yiran.minecraft.gtmqol.data.recipe.MiscRecipes;
-import com.yiran.minecraft.gtmqol.common.steam.AdvancedSteamMachines;
-import com.yiran.minecraft.gtmqol.data.recipe.EarlyGameRecipes;
-import com.yiran.minecraft.gtmqol.api.generation.GTMQoLMachineBuilder;
-import com.yiran.minecraft.gtmqol.api.generation.GTMQoLMultiblockBuilder;
-import com.yiran.minecraft.gtmqol.common.modular.ModularMachines;
-import com.yiran.minecraft.gtmqol.gregification.Gregification;
-import com.yiran.minecraft.gtmqol.common.multiblock.GTMQoLMultiblocks;
-import com.yiran.minecraft.gtmqol.config.EarlyConfig;
-import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessRecipes;
 
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.network.chat.Component;
@@ -58,7 +26,42 @@ import net.minecraft.world.level.block.Block;
 
 import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.util.entry.RegistryEntry;
+import com.yiran.minecraft.gtmqol.api.generation.GTMQoLMachineBuilder;
+import com.yiran.minecraft.gtmqol.api.generation.GTMQoLMultiblockBuilder;
+import com.yiran.minecraft.gtmqol.common.assembler.MagicalAssembler;
+import com.yiran.minecraft.gtmqol.common.beacon.PersonalBeacon;
+import com.yiran.minecraft.gtmqol.common.circuit.ControlCircuits;
 import com.yiran.minecraft.gtmqol.common.circuit.UniversalCircuits;
+import com.yiran.minecraft.gtmqol.common.crafter.PatternCrafter;
+import com.yiran.minecraft.gtmqol.common.crystal.CrystalGrowth;
+import com.yiran.minecraft.gtmqol.common.engraving.AdvancedChipEngraving;
+import com.yiran.minecraft.gtmqol.common.fishingpond.IndustrialFishingPond;
+import com.yiran.minecraft.gtmqol.common.ghost.GhostIngredients;
+import com.yiran.minecraft.gtmqol.common.greenhouse.Greenhouse;
+import com.yiran.minecraft.gtmqol.common.implosion.ElectricImplosion;
+import com.yiran.minecraft.gtmqol.common.modular.ModularMachines;
+import com.yiran.minecraft.gtmqol.common.multiblock.GTMQoLMultiblocks;
+import com.yiran.minecraft.gtmqol.common.probable.ProbableDevices;
+import com.yiran.minecraft.gtmqol.common.singleblock.ComposableTieredMachine;
+import com.yiran.minecraft.gtmqol.common.singleblock.SingleblockFeature;
+import com.yiran.minecraft.gtmqol.common.steam.AdvancedSteamMachines;
+import com.yiran.minecraft.gtmqol.common.voidminer.VoidMiner;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessRecipes;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.ae2.WirelessEnergyCellMachine;
+import com.yiran.minecraft.gtmqol.config.EarlyConfig;
+import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
+import com.yiran.minecraft.gtmqol.data.lang.ConfigurationLang;
+import com.yiran.minecraft.gtmqol.data.recipe.EarlyGameRecipes;
+import com.yiran.minecraft.gtmqol.data.recipe.LegacyPartRecipes;
+import com.yiran.minecraft.gtmqol.data.recipe.MiscRecipes;
+import com.yiran.minecraft.gtmqol.gregification.Gregification;
+import com.yiran.minecraft.gtmqol.integration.ae2.AE2Machines;
+import com.yiran.minecraft.gtmqol.integration.ae2.AEProcessing;
+import com.yiran.minecraft.gtmqol.integration.ae2.cablecover.MECableCovers;
+import com.yiran.minecraft.gtmqol.integration.ae2.datacenter.MEDataCenter;
+import com.yiran.minecraft.gtmqol.integration.ae2.matrix.AssemblingMatrix;
+import com.yiran.minecraft.gtmqol.integration.ae2.parts.AEDualParts;
+import com.yiran.minecraft.gtmqol.integration.ae2.stickycard.StickyCardItem;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -70,6 +73,7 @@ import static com.gregtechceu.gtceu.api.GTValues.VN;
 
 @GTAddon(GTMQoL.MOD_ID)
 public final class GTMQoLAddon implements IGTAddon {
+
     // Listeners are registered from the GTMQoL constructor, on our own mod bus.
     private static final GTRegistrate REGISTRATE = GTRegistrate.create(GTMQoL.MOD_ID, false);
 
@@ -118,6 +122,7 @@ public final class GTMQoLAddon implements IGTAddon {
     static {
         REGISTRATE.creativeModeTab(MAIN_TAB);
         REGISTRATE.addRawLang(MAIN_TAB_TITLE_KEY, "GTM Quality of Life");
+        REGISTRATE.addDataGenerator(ProviderType.LANG, ConfigurationLang::init);
     }
 
     public static GTRegistrate registrate() {
@@ -145,7 +150,7 @@ public final class GTMQoLAddon implements IGTAddon {
      * chained.
      */
     public static <M extends MetaMachine> GTMQoLMachineBuilder<MachineDefinition, M> machine(String name,
-                                                                                         MachineInstanceFactory<M> factory) {
+                                                                                             MachineInstanceFactory<M> factory) {
         return REGISTRATE.entry(name, callback -> new GTMQoLMachineBuilder<>(REGISTRATE, name, callback, factory));
     }
 
@@ -155,7 +160,7 @@ public final class GTMQoLAddon implements IGTAddon {
      * {@link GTMQoLMachineBuilder#workableTiered}.
      */
     public static GTMQoLMachineBuilder<MachineDefinition, ComposableTieredMachine> tieredMachine(String name, int tier,
-                                                                                               SingleblockFeature... features) {
+                                                                                                 SingleblockFeature... features) {
         return machine(VN[tier].toLowerCase(Locale.ROOT) + "_" + name,
                 info -> new ComposableTieredMachine(info, tier, features))
                 .tier(tier)
@@ -167,10 +172,11 @@ public final class GTMQoLAddon implements IGTAddon {
      * Same as {@code registrate().multiblock(...)}, see {@link #machine}.
      */
     public static <M extends MultiblockControllerMachine> GTMQoLMultiblockBuilder<M> multiblock(String name,
-                                                                                            MachineInstanceFactory<M> factory) {
+                                                                                                MachineInstanceFactory<M> factory) {
         // MultiblockMachineBuilder fixes its SELF type, which is what entry() infers; it is our builder.
-        return (GTMQoLMultiblockBuilder<M>) REGISTRATE.<MachineDefinition, MultiblockMachineDefinition, GTRegistrate, MultiblockMachineBuilder<M>>entry(
-                name, callback -> new GTMQoLMultiblockBuilder<>(REGISTRATE, name, callback, factory));
+        return (GTMQoLMultiblockBuilder<M>) REGISTRATE
+                .<MachineDefinition, MultiblockMachineDefinition, GTRegistrate, MultiblockMachineBuilder<M>>entry(
+                        name, callback -> new GTMQoLMultiblockBuilder<>(REGISTRATE, name, callback, factory));
     }
 
     @Override
@@ -193,6 +199,8 @@ public final class GTMQoLAddon implements IGTAddon {
         ModularMachines.addRecipes(provider);
         Gregification.addRecipes(provider);
         GTMQoLMultiblocks.addRecipes(provider);
+        if (config.voidMiner()) VoidMiner.addRecipes(provider);
+        if (config.machines.industrialFishingPond) IndustrialFishingPond.addRecipes(provider);
         if (config.machines.advancedSteamMachines) AdvancedSteamMachines.addRecipes(provider);
         if (config.circuits.universalCircuits) UniversalCircuits.addRecipes(provider);
         if (config.circuits.controlCircuits) ControlCircuits.addRecipes(provider);

@@ -3,7 +3,6 @@ package com.yiran.minecraft.gtmqol.common.wireless.energy;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.machine.feature.IDataStickInteractable;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
@@ -11,12 +10,9 @@ import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredIOPartMachine;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 
 import brachy.modularui.drawable.GuiTextures;
 import brachy.modularui.factory.PosGuiData;
@@ -28,6 +24,8 @@ import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.ToggleButton;
 import brachy.modularui.widgets.layout.Flow;
+import com.yiran.minecraft.gtmqol.common.wireless.IWirelessMachine;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 
 import java.util.List;
 
@@ -37,7 +35,7 @@ import java.util.List;
  * network (16× the energy for 4× the voltage). {@link IO#OUT} takes generator output.
  */
 public class WirelessEnergyHatchPartMachine extends TieredIOPartMachine
-                                            implements IMuiMachine, IDataStickInteractable {
+                                            implements IMuiMachine, IWirelessMachine {
 
     public static final String OVERCLOCK_ON_KEY = "gtmqol.wireless.overclock.enabled";
     public static final String OVERCLOCK_OFF_KEY = "gtmqol.wireless.overclock.disabled";
@@ -124,13 +122,14 @@ public class WirelessEnergyHatchPartMachine extends TieredIOPartMachine
     }
 
     @Override
-    public InteractionResult onDataStickUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickUse(player, dataStick);
+    public WirelessBindingTrait getBinding() {
+        return binding;
     }
 
     @Override
-    public InteractionResult onDataStickShiftUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickShiftUse(player, dataStick);
+    public void onPlacedBy(Player player) {
+        IWirelessMachine.super.onPlacedBy(player);
+        applySettings(WirelessEnergySavedData.get().getDefaultAmperage(player.getUUID()), isOverclocked());
     }
 
     @Override

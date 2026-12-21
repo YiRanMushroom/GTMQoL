@@ -10,8 +10,6 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.mui.GTMuiWidgets;
 import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
 import com.gregtechceu.gtceu.integration.ae2.machine.trait.GridNodeHolder;
-import com.yiran.minecraft.gtmqol.integration.ae2.crafting.PatternBatchProvider;
-import com.yiran.minecraft.gtmqol.integration.ae2.crafting.PatternBatch;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -39,10 +37,11 @@ import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.value.sync.StringSyncValue;
 import brachy.modularui.value.sync.SyncHandlers;
 import brachy.modularui.widget.ParentWidget;
-import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.textfield.TextFieldWidget;
+import com.yiran.minecraft.gtmqol.integration.ae2.crafting.PatternBatch;
+import com.yiran.minecraft.gtmqol.integration.ae2.crafting.PatternBatchProvider;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
@@ -50,6 +49,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.openButton;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
 
 /**
@@ -57,8 +57,8 @@ import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
  * names the matrix in pattern terminals and switches the controller's auto upload.
  */
 public class AssemblingMatrixInterfaceMachine extends MultiblockPartMachine
-                                    implements IGridConnectedMachine, ICraftingProvider, PatternBatchProvider,
-                                    PatternContainer, IMuiMachine {
+                                              implements IGridConnectedMachine, ICraftingProvider, PatternBatchProvider,
+                                              PatternContainer, IMuiMachine {
 
     private static final String KEY = AssemblingMatrixMachine.KEY + "interface.";
     private static final String RENAME_PANEL = "matrix_interface_rename";
@@ -72,6 +72,8 @@ public class AssemblingMatrixInterfaceMachine extends MultiblockPartMachine
     private List<IPatternDetails> patterns = List.of();
     private Set<IPatternDetails> offered = Set.of();
     private boolean online;
+    /** The controller that gives its work back through this, formed or not. */
+    private @Nullable AssemblingMatrixMachine givesBackFor;
 
     public AssemblingMatrixInterfaceMachine(BlockEntityCreationInfo info) {
         super(info);
@@ -92,6 +94,17 @@ public class AssemblingMatrixInterfaceMachine extends MultiblockPartMachine
             if (controller instanceof AssemblingMatrixMachine matrix && matrix.isFormed()) return matrix;
         }
         return null;
+    }
+
+    void setGivesBackFor(@Nullable AssemblingMatrixMachine givesBackFor) {
+        this.givesBackFor = givesBackFor;
+    }
+
+    @Override
+    public void onUnload() {
+        super.onUnload();
+        if (givesBackFor != null) givesBackFor.interfaceGone();
+        givesBackFor = null;
     }
 
     void updatePatterns(List<IPatternDetails> patterns) {
@@ -228,14 +241,7 @@ public class AssemblingMatrixInterfaceMachine extends MultiblockPartMachine
                         .coverChildren()
                         .childPadding(2)
                         .collapseDisabledChildren()
-                        .child(new ButtonWidget<>()
-                                .size(18)
-                                .overlay(Text.str("✎").asIcon().size(16))
-                                .tooltipBuilder(tooltip -> tooltip.addLine(Text.lang(KEY + "rename")))
-                                .onMousePressed((context, button) -> {
-                                    renaming.togglePanel();
-                                    return true;
-                                }))
+                        .child(openButton(renaming, Text.str("✎"), KEY + "rename"))
                         .child(GTMuiWidgets.createToggleButton(this::isAutoUpload, this::setAutoUpload,
                                 IO.OUT.uiTexture, AssemblingMatrixMachine.KEY + "auto_upload")
                                 .setEnabledIf(button -> connected.getBoolValue()))));

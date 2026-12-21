@@ -2,23 +2,19 @@ package com.yiran.minecraft.gtmqol.common.wireless;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.api.machine.feature.IDataStickInteractable;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
-import com.yiran.minecraft.gtmqol.common.ui.NumberText;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 
 import brachy.modularui.factory.PosGuiData;
 import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.DoubleSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.ParentWidget;
+import com.yiran.minecraft.gtmqol.common.ui.NumberText;
 
 import java.util.function.Supplier;
 
@@ -26,7 +22,7 @@ import java.util.function.Supplier;
  * Shows the bound network's stored amount plus its input, output and net rates (see {@link IOStats}). One subclass
  * per kind, which holds the lang keys.
  */
-public abstract class WirelessMonitorMachine extends MetaMachine implements IMuiMachine, IDataStickInteractable {
+public abstract class WirelessMonitorMachine extends MetaMachine implements IMuiMachine, IWirelessMachine {
 
     @SaveField
     @SyncToClient
@@ -62,13 +58,8 @@ public abstract class WirelessMonitorMachine extends MetaMachine implements IMui
     }
 
     @Override
-    public InteractionResult onDataStickUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickUse(player, dataStick);
-    }
-
-    @Override
-    public InteractionResult onDataStickShiftUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickShiftUse(player, dataStick);
+    public WirelessBindingTrait getBinding() {
+        return binding;
     }
 
     @Override

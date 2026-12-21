@@ -13,3 +13,4 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/Ge
 snippet = "enum GeneExtractorLogic implements GTRecipeType.ICustomRecipeLogic {"
 +++
 Not done (possible later): gene-applying treats in the incubator.
+UI: src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/BeeMachineUI.java; the gene icons follow the order GeneExtractorLogic adds the genes in, which differs between the branches (1.20: BeeAttributes.attributeList, 1.21: GeneAttribute).

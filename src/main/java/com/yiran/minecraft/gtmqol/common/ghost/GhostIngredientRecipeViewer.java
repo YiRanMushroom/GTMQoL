@@ -5,7 +5,6 @@ import com.gregtechceu.gtceu.api.recipe.gui.CapabilityContentBuilder;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeTypeUILayout;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
 import com.gregtechceu.gtceu.api.recipe.gui.RecipeViewerCapabilityLayoutBuilder;
-import com.yiran.minecraft.gtmqol.common.ui.RecipeViewerWidgetAccess;
 
 import net.minecraft.network.chat.Component;
 
@@ -15,15 +14,18 @@ import brachy.modularui.integration.recipeviewer.RecipeSlotRole;
 import brachy.modularui.integration.recipeviewer.RecipeViewerSlotWidget;
 import brachy.modularui.integration.recipeviewer.entry.EntryList;
 import brachy.modularui.widget.ParentWidget;
+import com.yiran.minecraft.gtmqol.common.ui.RecipeViewerWidgetAccess;
 
 /**
- * Recipe viewer display of {@link GhostIngredientRecipeCapability} inputs: as catalysts, above the progress bar, one
+ * Recipe viewer display of {@link GhostIngredientRecipeCapability} inputs: as catalysts, below the progress bar, one
  * slot per ghost ingredient the recipe has, faded like a ghost. Recipe types need
  * {@code setMaxSize(IO.IN, CAP, n)}.
  *
- * <p>One capability holds items and fluids, but a recipe viewer slot has one stack class, fixed when it is made, and
+ * <p>
+ * One capability holds items and fluids, but a recipe viewer slot has one stack class, fixed when it is made, and
  * the layout is made before the recipe is known. So the layout places empty 18 × 18 holders, and the content builder
- * (run before the widgets are initialised) puts a slot of the right class into each.</p>
+ * (run before the widgets are initialised) puts a slot of the right class into each.
+ * </p>
  */
 public final class GhostIngredientRecipeViewer {
 
@@ -40,9 +42,10 @@ public final class GhostIngredientRecipeViewer {
         if (info.capabilityWidgetBuilder == null) info.capabilityWidgetBuilder = CONTENT;
     }
 
-    /** Inputs above the progress bar ({@link RecipeViewerWidgetAccess}); recipes without one get no empty slot. */
+    /** Inputs below the progress bar ({@link RecipeViewerWidgetAccess}); recipes without one get no empty slot. */
     // Untested: a recipe with a ghost ingredient (Create saw, MI assembler, Advanced Chip Engraving Factory) shows it
-    // above the progress bar, faded and slowly pulsing, with its tooltip on hover; recipes without one look as before
+    // below the progress bar, faded and slowly pulsing, with its tooltip on hover, and the bar stays level with the
+    // slots beside it; recipes without one look as before
     private static final RecipeViewerCapabilityLayoutBuilder LAYOUT = (layout, widget, io) -> {
         if (layout.getRecipeType().getMaxSlots(CAP, io) == 0) return;
         var access = (RecipeViewerWidgetAccess) widget;

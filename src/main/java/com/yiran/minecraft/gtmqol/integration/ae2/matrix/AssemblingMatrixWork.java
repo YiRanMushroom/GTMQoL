@@ -166,10 +166,11 @@ final class AssemblingMatrixWork implements INBTSerializable<CompoundTag> {
         KeyCounter remainders = new KeyCounter();
         var patternInputs = pattern.getInputs();
         for (int i = 0; i < patternInputs.length; i++) {
-            long perUse = patternInputs[i].getPossibleInputs()[0].amount();
             for (var input : inputs[i]) {
                 AEKey remainder = patternInputs[i].getRemainingKey(input.getKey());
-                if (remainder != null) remainders.add(remainder, input.getLongValue() / perUse);
+                if (remainder != null) {
+                    remainders.add(remainder, input.getLongValue() / Slot.perUse(patternInputs[i], input.getKey()));
+                }
             }
         }
         if (remainders.isEmpty()) {

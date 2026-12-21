@@ -1,13 +1,13 @@
-package com.yiran.minecraft.gtmqol.core.mixins;
+package com.yiran.minecraft.gtmqol.core.mixins.ae2;
 
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanelBuilder;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeHandlerList;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
-import com.yiran.minecraft.gtmqol.integration.ae2.patternbuffer.PatternBufferReturn;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.yiran.minecraft.gtmqol.integration.ae2.patternbuffer.PatternBufferReturn;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

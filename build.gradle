@@ -5,7 +5,11 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.141'
     // Applies META-INF/accesstransformer.cfg to compileOnly dependencies (accessCompileOnly), compile time only.
     id 'dev.vfyjxf.modaccessor' version '1.2.1'
+    // GTCEu's formatter, with its rules (spotless/): ./gradlew spotlessApply formats what differs from the pushed branch.
+    id 'com.diffplug.spotless' version '8.1.0'
 }
+
+apply from: "$rootDir/gradle/scripts/spotless.gradle"
 
 base {
     archivesName = project.archives_base_name

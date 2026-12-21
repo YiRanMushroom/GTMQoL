@@ -4,7 +4,6 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.api.machine.feature.IDataStickInteractable;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.feature.ITieredMachine;
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
@@ -13,13 +12,10 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.RerenderOnChanged;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.utils.GTMath;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import brachy.modularui.api.drawable.IDrawable;
@@ -36,7 +32,8 @@ import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widget.Widget;
 import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.layout.Flow;
-
+import com.yiran.minecraft.gtmqol.common.wireless.IWirelessMachine;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
@@ -49,7 +46,7 @@ import java.util.function.Function;
  * world's, north to down.
  */
 public class WirelessEnergyCubeMachine extends MetaMachine
-                                       implements ITieredMachine, IMuiMachine, IDataStickInteractable {
+                                       implements ITieredMachine, IMuiMachine, IWirelessMachine {
 
     public static final String SIDE_KEY = "gtmqol.wireless.energy_cube.side.";
     public static final String MODE_KEY = "gtmqol.wireless.energy_cube.mode.";
@@ -144,13 +141,8 @@ public class WirelessEnergyCubeMachine extends MetaMachine
     }
 
     @Override
-    public InteractionResult onDataStickUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickUse(player, dataStick);
-    }
-
-    @Override
-    public InteractionResult onDataStickShiftUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickShiftUse(player, dataStick);
+    public WirelessBindingTrait getBinding() {
+        return binding;
     }
 
     @Override

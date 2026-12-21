@@ -21,15 +21,21 @@ Two long-lived branches, kept in sync with cherry-picks. Features go on both unl
 
 ## In progress
 
+- Second improvement pass (2026-12-21), in 3.11.0 (pushed, no GitHub release yet): see `plan.improvement-2026-11`,
+  in-game checks in `status.untested`. 1.21 also: electric tools can be crafted with charged power units again
+  (`gtceufix.tool-recipe-power-unit`, not reported upstream), AEConfigSyncHandlerMixin deleted (ModularUI fixed it).
+- Also in 3.11.0: new windows and recipe pages for the five PB machines (`gregification.pb-beehive`),
+  ghost slots below a level progress bar, and a guard for the multiblock preview menu crash.
+- 3.10.0 (2026-12-20) released the GTCEu bump below. Upstream PR #5660 is approved and waits for its merge.
 - Committed and pushed on both branches, not released: tag ghost ingredients (`ghost.tags`; MI fluid marks follow
   the GT fluid), per-recipe recipe viewer slots (`recipeviewer.dynamic-slots`, `DynamicRecipeSlots.ANY` for every
-  gregified multiblock), ghost slots above the progress bar (`ghost.recipe-viewer`) and Mark by ID
+  gregified multiblock), ghost slots by the progress bar (`ghost.recipe-viewer`) and Mark by ID
   (`ghost.list-widget`). The user checked the slots and Mark by ID on 1.21; still to check: `status.untested`
   tag-ghosts, ghost-column (and on 1.20 dynamic-slots, ghost-by-id with JEI).
 - 3.7.0 (2026-11-14) released the ME Data Center (`ae2.me-data-center`), the Assembling Matrix's Patterns with
   problems line (`ae2.assembling-matrix`) and short numbers (`NumberText`, `skill.modular-ui`). The user tried all of
   it in game on 1.21; on 1.20 it is untried (`status.untested` there). Not triable: me-data-center-compat.
-- GTCEu bump (2026-12-20, uncommitted until the user asks): 1.21 build 165 / MUI 3.3.1-20261125 build 9, 1.20 build
+- GTCEu bump (released as 3.10.0): 1.21 build 165 / MUI 3.3.1-20261125 build 9, 1.20 build
   374 / MUI build 31 (`skill.gtceu-upgrade` has what cost time). 1.21 lost three gtceufix mixins upstream fixed
   (`gtceufix.overview`) and runs 1.20's auto-build now. 1.20 took GTCEu's lang refactor (machine names are
   `machine.gtmqol.*`, GTCEu's own keys renamed) and has EMI, not JEI, in dev: players need JEI 15.74.0.234 or newer
@@ -65,9 +71,6 @@ Two long-lived branches, kept in sync with cherry-picks. Features go on both unl
   ModularUI 3.3.1-SNAPSHOT `ThemeManager` merges the java theme with a shallow `addAllOf`, then `parse` writes
   `background: "none"` into GTCEu's registered `GTGuiTheme` JSON (still so in MUI `3.3.1-20261013`). Possible fix:
   a `gtceufix/` client mixin passing `builder.getJson().deepCopy()`.
-- Client crash in GTCEu's multiblock preview menu button (`AbstractMenuButton.checkClose`, ContextMenuButton), seen
-  once (`run/crash-reports/crash-2026-11-07_00.46.34-client.txt`); cause unconfirmed, a gtceufix guard was proposed
-  and not yet approved by the user.
 - Upstream: on steam (BRONZE theme) panels the title and GT logo are pushed right and squeezed, GTCEu's own steam
   machines too.
 

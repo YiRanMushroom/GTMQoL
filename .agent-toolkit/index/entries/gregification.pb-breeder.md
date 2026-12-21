@@ -9,7 +9,7 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/Br
 snippet = "enum BreederLogic implements GTRecipeType.ICustomRecipeLogic {"
 
 [[links]]
-path = "src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/BreederUI.java"
-snippet = "private static final String[] OUTPUT_GRID = { \"ssss\", \"ssss\", \"ssss\", \"ssss\" };"
+path = "src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/BeeMachineUI.java"
+snippet = "final class BeeMachineUI {"
 +++
 16 output slots because gtceu wants room for every chanced output. Baby genes = type defaults improved by the parents'. One EMI recipe per parent pair.

@@ -17,8 +17,6 @@
     "MachineBuilderMixin",
     "MachineUIPanelBuilderMixin",
     "ManualCompressionMixin",
-    "MEPatternBufferPartMachineMixin",
-    "MEPatternBufferReturnMixin",
     "DynamicTagHandlerMixin",
     "OverclockingLogicMixin",
     "PotionBrewingContainerMixesAccessor",
@@ -30,8 +28,8 @@
     "ResearchOverclockMixin",
     "WorkableElectricMultiblockMachineMixin",
     "WorkableMultiblockMachineMixin",
+    "gtceufix.AbstractMenuButtonMixin",
     "gtceufix.AbstractWidgetMenuMixin",
-    "gtceufix.AEConfigSyncHandlerMixin",
     "gtceufix.EnergyContainerListMixin",
     "gtceufix.EmiCallWrapperMixin",
     "gtceufix.FluidRecipeCapabilityMixin",
@@ -41,7 +39,8 @@
     "gtceufix.ItemDataComponentMapIngredientMixin",
     "gtceufix.MEPatternBufferInternalSlotMixin",
     "gtceufix.RecipeLogicMixin",
-    "gtceufix.RecipeRunnerMixin"
+    "gtceufix.RecipeRunnerMixin",
+    "gtceufix.ToolRecipeHandlerMixin"
   ],
   "client": [
     "GTEmiRecipeIngredientsMixin",

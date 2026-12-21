@@ -8,19 +8,17 @@ import appeng.api.crafting.IPatternDetails;
 import appeng.api.stacks.GenericStack;
 import brachy.modularui.api.IPanelHandler;
 import brachy.modularui.api.drawable.Text;
-import brachy.modularui.screen.RichTooltip;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.value.sync.SyncHandlers;
-import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.textfield.TextFieldWidget;
-import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 
+import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.openButton;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
 
 /**
@@ -74,17 +72,7 @@ public final class PatternBatching {
                                 .margin(5)));
 
         var left = builder.leftConfigurators();
-        return builder.leftConfigurators(left.andThen(f -> f.child(new ButtonWidget<>()
-                .size(18)
-                .onMousePressed((context, b) -> {
-                    if (b == InputConstants.MOUSE_BUTTON_LEFT) {
-                        panelHandler.togglePanel();
-                        return true;
-                    }
-                    return false;
-                })
-                .overlay(Text.str("×2").asIcon().size(16))
-                .tooltip(new RichTooltip().addLine(Text.lang(TITLE_KEY))
-                        .addLine(Text.lang(TITLE_KEY + ".tooltip"))))));
+        return builder.leftConfigurators(left.andThen(f -> f.child(openButton(panelHandler, Text.str("×2"),
+                TITLE_KEY, TITLE_KEY + ".tooltip"))));
     }
 }

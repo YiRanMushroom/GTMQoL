@@ -274,7 +274,7 @@ from the same log. It is never used up.
   the recipe viewer, or click the + row empty-handed to type an ID). It counts as an input bus, so any multiblock
   takes it.
 - Single blocks whose recipes need ghost ingredients get a button for them in their window.
-- Recipes that need a ghost ingredient show it in the recipe viewer, faded, above the progress bar.
+- Recipes that need a ghost ingredient show it in the recipe viewer, faded, below the progress bar.
 - A recipe's ghost ingredient can be a tag: marking any item or fluid of it works. Gregified MI recipes whose fluid
   product becomes GT's are marked by that fluid's tag, so marking GT's fluid (or a pattern making it) picks them.
   In KubeJS scripts, `"#namespace:path"` is an item tag.

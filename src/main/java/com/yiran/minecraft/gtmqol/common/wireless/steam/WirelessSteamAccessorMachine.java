@@ -4,19 +4,14 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.TickableSubscription;
-import com.gregtechceu.gtceu.api.machine.feature.IDataStickInteractable;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.utils.GTTransferUtils;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 
 import brachy.modularui.drawable.GuiTextures;
 import brachy.modularui.factory.PosGuiData;
@@ -25,6 +20,8 @@ import brachy.modularui.value.sync.BooleanSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widgets.ToggleButton;
+import com.yiran.minecraft.gtmqol.common.wireless.IWirelessMachine;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -33,7 +30,7 @@ import java.util.List;
  * Standalone block exposing the bound player's wireless steam network as a fluid handler on every side.
  * Pipes can push steam in or pull it out; with auto output on, it also pushes steam out of its front.
  */
-public class WirelessSteamAccessorMachine extends MetaMachine implements IMuiMachine, IDataStickInteractable {
+public class WirelessSteamAccessorMachine extends MetaMachine implements IMuiMachine, IWirelessMachine {
 
     public static final String AUTO_OUTPUT_ON_KEY = "gtmqol.wireless.auto_output.enabled";
     public static final String AUTO_OUTPUT_OFF_KEY = "gtmqol.wireless.auto_output.disabled";
@@ -69,6 +66,9 @@ public class WirelessSteamAccessorMachine extends MetaMachine implements IMuiMac
     public void setAutoOutput(boolean autoOutput) {
         this.autoOutput = autoOutput;
         syncDataHolder.markClientSyncFieldDirty("autoOutput");
+        // the front takes steam or not: the capability caches of the neighbours have to look again
+        // Untested: a pipe next to it notices the auto output toggle at once
+        getLevel().invalidateCapabilities(getBlockPos());
     }
 
     @Override
@@ -95,13 +95,8 @@ public class WirelessSteamAccessorMachine extends MetaMachine implements IMuiMac
     }
 
     @Override
-    public InteractionResult onDataStickUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickUse(player, dataStick);
-    }
-
-    @Override
-    public InteractionResult onDataStickShiftUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickShiftUse(player, dataStick);
+    public WirelessBindingTrait getBinding() {
+        return binding;
     }
 
     @Override

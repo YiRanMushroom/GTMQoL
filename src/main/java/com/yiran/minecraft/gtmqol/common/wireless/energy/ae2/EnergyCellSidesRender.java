@@ -3,8 +3,6 @@ package com.yiran.minecraft.gtmqol.common.wireless.energy.ae2;
 import com.gregtechceu.gtceu.client.model.FaceLayer;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderType;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.EnergyCubeSidesRender;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyMachines;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -21,6 +19,8 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessNetworks;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.EnergyCubeSidesRender;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -29,8 +29,7 @@ import java.util.List;
 public class EnergyCellSidesRender extends DynamicRender<WirelessEnergyCellMachine, EnergyCellSidesRender> {
 
     public static final MapCodec<EnergyCellSidesRender> CODEC = MapCodec.unit(EnergyCellSidesRender::new);
-    public static final DynamicRenderType<WirelessEnergyCellMachine, EnergyCellSidesRender> TYPE =
-            new DynamicRenderType<>(CODEC);
+    public static final DynamicRenderType<WirelessEnergyCellMachine, EnergyCellSidesRender> TYPE = new DynamicRenderType<>(CODEC);
 
     @Override
     public DynamicRenderType<WirelessEnergyCellMachine, EnergyCellSidesRender> getType() {
@@ -59,7 +58,7 @@ public class EnergyCellSidesRender extends DynamicRender<WirelessEnergyCellMachi
                                           RandomSource rand, ModelData modelData, @Nullable RenderType renderType) {
         if (side == null || !EnergyCubeSidesRender.inLayer(machine != null, renderType)) return List.of();
         if (machine != null && machine.isConnected(side)) return List.of();
-        return List.of(EnergyCubeSidesRender.quad(side, WirelessEnergyMachines.WIRELESS_OVERLAY,
+        return List.of(EnergyCubeSidesRender.quad(side, WirelessNetworks.WIRELESS_OVERLAY,
                 FaceLayer.MACHINE_FACE));
     }
 }

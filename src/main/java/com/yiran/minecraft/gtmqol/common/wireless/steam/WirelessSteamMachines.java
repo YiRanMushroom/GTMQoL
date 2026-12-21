@@ -7,13 +7,13 @@ import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
-import com.yiran.minecraft.gtmqol.GTMQoL;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
-import com.yiran.minecraft.gtmqol.common.wireless.IOStats;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessUI;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.common.wireless.IOStats;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessNetworks;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessUI;
 
 import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.IS_FORMED;
 
@@ -24,8 +24,6 @@ public final class WirelessSteamMachines {
     private static final String HATCH_OUTPUT_TOOLTIP_KEY = "gtmqol.wireless.tooltip.steam_output_hatch";
     private static final String ACCESSOR_TOOLTIP_KEY = "gtmqol.wireless.tooltip.steam_accessor";
     private static final String MONITOR_TOOLTIP_KEY = "gtmqol.wireless.tooltip.steam_monitor";
-
-    private static final ResourceLocation WIRELESS_OVERLAY = GTMQoL.id("block/overlay/machine/overlay_wireless");
 
     public static MachineEntry<MachineDefinition> STEAM_INPUT_HATCH;
     public static MachineEntry<MachineDefinition> STEAM_OUTPUT_HATCH;
@@ -42,7 +40,7 @@ public final class WirelessSteamMachines {
                 // Untested: an electric multiblock forms with it in a fluid input spot and runs a recipe that uses steam
                 .abilities(PartAbility.STEAM, PartAbility.IMPORT_FLUIDS)
                 .modelProperty(IS_FORMED, false)
-                .colorOverlaySteamHullModel(WIRELESS_OVERLAY)
+                .colorOverlaySteamHullModel(WirelessNetworks.WIRELESS_OVERLAY)
                 .themeId(GTGuiTheme.BRONZE.getId())
                 .allowCoverOnFront(true)
                 .langValue("Wireless Steam Input Hatch")
@@ -55,7 +53,7 @@ public final class WirelessSteamMachines {
                 .rotationState(RotationState.ALL)
                 .abilities(PartAbility.EXPORT_FLUIDS)
                 .modelProperty(IS_FORMED, false)
-                .colorOverlaySteamHullModel(WIRELESS_OVERLAY)
+                .colorOverlaySteamHullModel(WirelessNetworks.WIRELESS_OVERLAY)
                 .themeId(GTGuiTheme.BRONZE.getId())
                 .allowCoverOnFront(true)
                 .langValue("Wireless Steam Output Hatch")

@@ -9,3 +9,5 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/AbstractWi
 snippet = "public class AbstractWidgetMenuMixin {"
 +++
 Both branches. GTCEu side: GTMultiblockTextUtil.addUnformedWarning (DynamicWidget with one hover-opened button per missing part ability, e.g. export_fluids).
+
+Second guard, src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/AbstractMenuButtonMixin.java (2026-12-21): the multiblock preview (GTCEu MultiblockPreviewWidget.createSelectedBlockMenu, has an upstream TODO about it) crashed even with the first one: clicking the selected block again rebuilds its button under the same name (the block position), the old menu stays, and closing it made the removed button look for its parent menu. checkClose now does nothing on a removed button; Menu.checkClose has closed the menu already.

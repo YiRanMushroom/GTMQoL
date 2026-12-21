@@ -1,24 +1,14 @@
-package com.yiran.minecraft.gtmqol.common.multiblock;
+package com.yiran.minecraft.gtmqol.common.voidminer;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import com.gregtechceu.gtceu.api.machine.feature.IDataStickInteractable;
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
-import com.yiran.minecraft.gtmqol.common.multiblock.VoidMinerOres.OreChance;
-import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
-import com.yiran.minecraft.gtmqol.common.wireless.NetworkId;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergySavedData;
-import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyUI;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import brachy.modularui.api.drawable.Text;
@@ -31,10 +21,18 @@ import brachy.modularui.value.sync.GenericListSyncHandler;
 import brachy.modularui.value.sync.IntSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.ParentWidget;
-import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.ListWidget;
 import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.layout.Flow;
+import com.yiran.minecraft.gtmqol.common.multiblock.CyclicMultiblockMachine;
+import com.yiran.minecraft.gtmqol.common.ui.NumberText;
+import com.yiran.minecraft.gtmqol.common.voidminer.VoidMinerOres.OreChance;
+import com.yiran.minecraft.gtmqol.common.wireless.IWirelessMachine;
+import com.yiran.minecraft.gtmqol.common.wireless.NetworkId;
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessBindingTrait;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergySavedData;
+import com.yiran.minecraft.gtmqol.common.wireless.energy.WirelessEnergyUI;
+import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -42,6 +40,7 @@ import java.util.List;
 import java.util.Locale;
 
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.counterRow;
+import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.openButton;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
 
 /**
@@ -49,7 +48,7 @@ import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
  * draws one ore and yields {@code multiplier} stacks of it. A cycle pays {@link #EU_PER_STACK} per stack up front
  * and takes {@link #CYCLE_TICKS}; see {@link CyclicMultiblockMachine} for the rest.
  */
-public class VoidMinerMachine extends CyclicMultiblockMachine implements IDataStickInteractable {
+public class VoidMinerMachine extends CyclicMultiblockMachine implements IWirelessMachine {
 
     public static final long EU_PER_STACK = 1_000_000;
     public static final int CYCLE_TICKS = 15 * 20;
@@ -89,13 +88,8 @@ public class VoidMinerMachine extends CyclicMultiblockMachine implements IDataSt
     }
 
     @Override
-    public InteractionResult onDataStickUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickUse(player, dataStick);
-    }
-
-    @Override
-    public InteractionResult onDataStickShiftUse(Player player, ItemStack dataStick) {
-        return binding.onDataStickShiftUse(player, dataStick);
+    public WirelessBindingTrait getBinding() {
+        return binding;
     }
 
     @Override
@@ -125,7 +119,7 @@ public class VoidMinerMachine extends CyclicMultiblockMachine implements IDataSt
     }
 
     private long costPerCycle() {
-        return operations * multiplier * EU_PER_STACK;
+        return EU_PER_STACK * operations * multiplier;
     }
 
     @Override
@@ -199,30 +193,17 @@ public class VoidMinerMachine extends CyclicMultiblockMachine implements IDataSt
         mainWidget.child(WirelessEnergyUI.create(syncManager, binding, guiData.getPlayer())
                 .height(MachineUIPanel.DEFAULT_CONTENT_HEIGHT + 64)
                 .child(statusLine(syncManager).horizontalCenter())
-                .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(KEY + "settings",
-                        operationsValue.getIntValue(), multiplierValue.getIntValue(),
-                        FormattingUtil.formatNumbers(
-                                operationsValue.getIntValue() * multiplierValue.getIntValue() * EU_PER_STACK))))
+                .child(NumberText.line(format -> Component.translatable(KEY + "settings",
+                        format.apply(operationsValue.getIntValue()), format.apply(multiplierValue.getIntValue()),
+                        format.apply(EU_PER_STACK * operationsValue.getIntValue() * multiplierValue.getIntValue())))
                         .horizontalCenter())
                 .child(Flow.row()
                         .coverChildren()
                         .childPadding(4)
                         .horizontalCenter()
-                        .child(new ButtonWidget<>()
-                                .size(44, 18)
-                                .overlay(Text.lang(KEY + "preview"))
-                                .onMousePressed((context, button) -> {
-                                    preview.togglePanel();
-                                    return true;
-                                }))
+                        .child(openButton(preview, 44, KEY + "preview"))
                         .child(storedButton(syncManager, maxOperations()))
-                        .child(new ButtonWidget<>()
-                                .size(44, 18)
-                                .overlay(Text.lang(KEY + "config"))
-                                .onMousePressed((context, button) -> {
-                                    config.togglePanel();
-                                    return true;
-                                }))
+                        .child(openButton(config, 44, KEY + "config"))
                         .child(powerButton(syncManager))));
     }
 
