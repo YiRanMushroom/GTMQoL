@@ -1,5 +1,6 @@
 package com.yiran.minecraft.gtmqol.gametest;
 
+import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
@@ -57,5 +58,16 @@ public class OverclockTest {
                 GTValues.V[GTValues.EV], 1000, 1000 + above);
         long ticks = Math.round(duration * result.durationMultiplier());
         helper.assertTrue(ticks == expected, duration + " ticks, " + above + "K over: " + ticks);
+    }
+
+    /** GTCEu takes 2.5% off per overclock at 4x EU/t. */
+    @GameTest(template = "empty_5x5")
+    public static void researchHalvesTotalComputationPerOverclock(GameTestHelper helper) {
+        var recipe = TestReactor.recipe("research").addData("duration_is_total_cwu", true)
+                .EUt(1).duration(4000).build();
+        int once = ModifierFunction.builder().addOCs(1).build().apply(recipe).duration;
+        int twice = ModifierFunction.builder().addOCs(2).build().apply(recipe).duration;
+        helper.assertTrue(once == 2000 && twice == 1000, "4000 CWU became " + once + " and " + twice);
+        helper.succeed();
     }
 }

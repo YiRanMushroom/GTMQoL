@@ -7,12 +7,12 @@ import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
-import com.yiran.minecraft.gtmqol.GTMQoL;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+import com.yiran.minecraft.gtmqol.GTMQoL;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -36,7 +36,9 @@ enum PatternCrafterLogic implements GTRecipeType.ICustomRecipeLogic {
                     ICrafterPattern pattern = ICrafterPattern.decode(stack, level);
                     if (pattern == null) continue;
                     GTRecipe recipe = recipe(stack, pattern, level);
-                    if (RecipeHelper.matchRecipe(holder, recipe).isSuccess()) return recipe;
+                    if (PatternWear.canRun(holder, pattern) && RecipeHelper.matchRecipe(holder, recipe).isSuccess()) {
+                        return recipe;
+                    }
                 }
             }
         }
@@ -48,6 +50,8 @@ enum PatternCrafterLogic implements GTRecipeType.ICustomRecipeLogic {
                 .recipeBuilder(GTMQoL.id(Integer.toHexString(ItemStack.hashItemAndComponents(stack))))
                 .notConsumable(stack.copyWithCount(1));
         for (var input : pattern.itemInputs()) {
+            // PatternWear's: GT looks for the inputs again after a tool's last use has broken it
+            if (input.changes()) continue;
             if (input.consumed()) builder.inputItems(input.ingredient(), input.count());
             else builder.notConsumable(input.ingredient());
         }

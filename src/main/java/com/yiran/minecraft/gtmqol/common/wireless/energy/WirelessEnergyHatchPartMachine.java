@@ -138,8 +138,6 @@ public class WirelessEnergyHatchPartMachine extends TieredIOPartMachine
         // Edits stay in this UI until saved; closing the UI saves too.
         var pending = new PendingSettings(getAmperage(), isOverclocked());
         // only what was changed here: another player may have saved other values while this window was open
-        // Untested: closing a wireless energy hatch's window without touching anything keeps amperage and overclock,
-        // and changing them and closing (or Save) still applies them
         Runnable save = () -> {
             if (pending.changed && binding.checkSettings(guiData.getPlayer())) {
                 applySettings(pending.amperage, pending.overclocked);

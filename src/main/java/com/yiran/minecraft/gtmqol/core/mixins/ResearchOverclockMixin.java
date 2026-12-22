@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * still goes up 4x, so more voltage only costs power. Here each overclock halves the total CWU instead. The recipe
  * viewer's OC preview builds through the same lambda.
  */
-// Untested: a research station one tier above the recipe shows and takes half the total CWU at 4x EU/t
+// Untested: the recipe viewer shows half the total CWU at 4x EU/t for a research station one tier above the recipe
 @Mixin(value = ModifierFunction.FunctionBuilder.class, remap = false)
 public class ResearchOverclockMixin {
 

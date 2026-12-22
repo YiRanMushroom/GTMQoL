@@ -24,8 +24,6 @@ import java.util.Set;
  * slot the mouse passes over is Shift-clicked once, as Mouse Tweaks does in other screens. ModularUI's slot widgets take
  * the mouse press and drag for themselves, so Mouse Tweaks never sees them there.
  */
-// Untested: Shift + drag over the inventory moves stacks into a GTCEu machine, and over machine slots back out;
-// dragging a held stack still spreads it
 public final class ShiftDragQuickMove {
 
     private static final Set<Slot> visited = new HashSet<>();

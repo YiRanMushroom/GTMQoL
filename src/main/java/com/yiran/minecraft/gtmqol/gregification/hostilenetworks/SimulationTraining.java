@@ -10,21 +10,21 @@ import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHan
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.api.recipe.chance.logic.ChanceLogic;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
-import com.gregtechceu.gtceu.api.recipe.chance.logic.ChanceLogic;
-import com.yiran.minecraft.gtmqol.api.machine.MachineFeatures;
-import com.yiran.minecraft.gtmqol.gregification.Gregification;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
+import com.yiran.minecraft.gtmqol.api.machine.MachineFeatures;
+import com.yiran.minecraft.gtmqol.common.overclock.Overclocking;
+import com.yiran.minecraft.gtmqol.gregification.Gregification;
 import dev.shadowsoffire.hostilenetworks.data.DataModelInstance;
 import dev.shadowsoffire.hostilenetworks.data.DataModelRegistry;
 import dev.shadowsoffire.hostilenetworks.item.DataModelItem;
 import org.jetbrains.annotations.Nullable;
-import com.yiran.minecraft.gtmqol.common.overclock.Overclocking;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,10 +40,8 @@ import static com.yiran.minecraft.gtmqol.gregification.hostilenetworks.Simulatio
  * still teach it, a simulation gets the predictions of all crafts together. The model learns when the run ends (an
  * interrupted run teaches nothing); the next run, made for the model as it was, is looked up again.
  */
-// Untested: in the simulation chamber (and its modular multiblock), a run of several parallels adds as many data to
-// the model when it ends, and its predictions follow the rising accuracy (on average a craft makes accuracy
-// predictions, also with many parallels); circuit 1 trains from Faulty on, without a matrix, and stops at max tier;
-// the recipe viewer says which recipes teach the model
+// Untested: the modular simulation chamber teaches the model as the single block does; predictions average the rising
+// accuracy; training stops at max tier; the recipe viewer says which recipes teach the model
 final class SimulationTraining extends MachineTrait implements IRecipeLogicModifierTrait {
 
     /** In a run's data: what the model had learnt when the run was made for it. */

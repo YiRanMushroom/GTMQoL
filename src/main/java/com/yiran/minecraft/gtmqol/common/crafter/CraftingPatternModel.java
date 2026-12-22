@@ -21,7 +21,6 @@ import org.jetbrains.annotations.Nullable;
  * crafted item's model. Items drawn by a custom renderer (chests, shields) keep the pattern's look, since that renderer
  * would be handed the pattern and draw nothing.
  */
-// Untested: holding Shift shows Crafting Patterns as what they craft (inventory, pattern crafter, patterns window)
 @OnlyIn(Dist.CLIENT)
 public final class CraftingPatternModel extends BakedModelWrapper<BakedModel> {
 

@@ -25,8 +25,7 @@ import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelPropertie
  * The channel machines: wireless computation hatches and router, wireless optical data hatches. Same tiers as
  * gtceu's optical hatches; bound only from their UI ({@link ChannelUI}).
  */
-// Untested: channel UI (list, create/edit/delete, private/team/public); an HPCA's wireless
-// transmitter feeds a research station's receiver; a second receiver is refused without a router and allowed with one;
+// Untested: channel UI (list, create/edit/delete); an HPCA's wireless transmitter feeds a research station's receiver;
 // a data bank's wireless transmitter gives an assembly line its research; bindings survive a reload
 public final class ChannelMachines {
 
