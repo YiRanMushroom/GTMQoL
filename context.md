@@ -21,7 +21,7 @@ Two long-lived branches, kept in sync with cherry-picks. Features go on both unl
 
 ## In progress
 
-- Second improvement pass (2026-12-21), in 3.11.0 (pushed, no GitHub release yet): see `plan.improvement-2026-11`,
+- Second improvement pass (2026-12-21), in 3.11.0 (released 2026-12-21): see `plan.improvement-2026-11`,
   in-game checks in `status.untested`. 1.21 also: electric tools can be crafted with charged power units again
   (`gtceufix.tool-recipe-power-unit`, not reported upstream), AEConfigSyncHandlerMixin deleted (ModularUI fixed it).
 - Also in 3.11.0: new windows and recipe pages for the five PB machines (`gregification.pb-beehive`),
