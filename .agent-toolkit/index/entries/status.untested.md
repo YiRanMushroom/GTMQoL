@@ -78,15 +78,15 @@ snippet = "# Untested: build 25 (only FluidSlotSyncHandler changed"
 
 [[items]]
 name = "research-oc"
-value = "Research OC (oc.research): a research station one tier above the recipe shows (EMI) and takes half the total CWU at 4x EU/t."
+value = "Research OC (oc.research): EMI shows half the total CWU at 4x EU/t one tier above the recipe (that the recipe itself halves: OverclockTest)"
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/ResearchOverclockMixin.java"
-snippet = "// Untested: a research station one tier above the recipe shows and takes half the total CWU at 4x EU/t"
+snippet = "// Untested: the recipe viewer shows half the total CWU"
 
 [[items]]
 name = "wireless-channels"
-value = "Wireless channels (wireless.channels): channel list (any length, scrolls), create/edit/delete, private/team/public; HPCA -> research station over a channel; 2nd receiver refused without router, allowed with; data bank -> assembly line; bindings survive reload."
+value = "Wireless channels (wireless.channels): channel list (any length, scrolls), create/edit/delete in the window; HPCA -> research station over a channel; data bank -> assembly line; bindings survive reload (access, router rule and lost transmitters: WirelessChannelTest)"
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/channel/ChannelMachines.java"
-snippet = "// Untested: channel UI (list, create/edit/delete, private/team/public); an HPCA's wireless"
+snippet = "// Untested: channel UI (list, create/edit/delete)"
 
 [[items]]
 name = "pending-output-bulk"
@@ -149,12 +149,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/common/crafter/DecodedPatterns.
 snippet = "// Untested: Pattern Crafters, the Assembling Matrix and pattern tooltips work as before, and after a /reload that"
 
 [[items]]
-name = "shift-drag"
-value = "Shift + drag moves stacks in and out of GTCEu machine UIs; held-stack spreading unchanged"
-path = "src/main/java/com/yiran/minecraft/gtmqol/client/ShiftDragQuickMove.java"
-snippet = "// Untested: Shift + drag over the inventory moves stacks into a GTCEu machine, and over machine slots back out;"
-
-[[items]]
 name = "patterns-window-speed"
 value = "Assembling Matrix: patterns window fast with thousands of patterns; since 2026-11-14 (shared ItemGridWidget, CasingFrameBox) the matrix still forms and its window still takes and puts patterns"
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/ui/ItemGridWidget.java"
@@ -185,22 +179,16 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/common/potion/PotionEmi.java"
 snippet = "// Untested: in EMI, recipes for a splash potion fluid don't list the plain or lingering one's, and filling a splash"
 
 [[items]]
-name = "pattern-shift-icon"
-value = "Holding Shift shows Crafting Patterns as what they craft (inventory, pattern crafter, patterns window); chests keep the pattern look; releasing Shift brings the pattern back"
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/crafter/CraftingPatternModel.java"
-snippet = "// Untested: holding Shift shows Crafting Patterns as what they craft (inventory, pattern crafter, patterns window)"
-
-[[items]]
 name = "pattern-wear-modular"
-value = "The modular pattern crafter wears tools like the single block; a run stops at the last usable tool (worn-out reason shown)"
+value = "The modular pattern crafter wears tools like the single block (single block, up to the last use: PatternWearTest)"
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/crafter/PatternWear.java"
-snippet = "// Untested: the modular pattern crafter wears tools like the single block, and a run stops at the last usable tool"
+snippet = "// Untested: the modular pattern crafter wears tools like the single block"
 
 [[items]]
 name = "hnn-training"
-value = "HNN simulation chamber (and modular): N parallels add N data when the run ends (not when interrupted), predictions average the accuracy per craft also with many parallels, circuit 1 trains from Faulty on without a matrix up to max tier; EMI/JEI show the learning line"
+value = "HNN modular simulation chamber teaches like the single block; predictions average the accuracy per craft; an interrupted run teaches nothing; training stops at max tier; the recipe viewer shows the learning line (one data per parallel, circuit 1 without a matrix: SimulationTrainingTest)"
 path = "src/main/java/com/yiran/minecraft/gtmqol/gregification/hostilenetworks/SimulationTraining.java"
-snippet = "// Untested: in the simulation chamber (and its modular multiblock), a run of several parallels adds as many data to"
+snippet = "// Untested: the modular simulation chamber teaches the model"
 
 [[items]]
 name = "hnn-loot-fabricator"
@@ -263,12 +251,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/Assembli
 snippet = "// Untested: after /reload with a changed recipe, an Assembling Matrix offers and crafts the new result"
 
 [[items]]
-name = "wireless-hatch-window"
-value = "Wireless energy hatch window: closing it untouched keeps amperage and overclock (another player's change survives); changing them and closing or Save still applies"
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/energy/WirelessEnergyHatchPartMachine.java"
-snippet = "// Untested: closing a wireless energy hatch's window without touching anything keeps amperage and overclock,"
-
-[[items]]
 name = "stacklike-simulated"
 value = "Recipes taking chemicals from an ME Universal Input or a pattern buffer still start and run (inputs are now simulated against the storage)"
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/stacklike/GenericStackLikeNotifiableHandler.java"
@@ -297,12 +279,6 @@ name = "wireless-settings-permission"
 value = "A player outside the bound player's team can't change a wireless hatch's amperage/overclock, a cube's sides, an accessor's or cover's amperage, the steam accessor's auto output (action bar message, old value back); owner, team member, op can."
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/WirelessBindingTrait.java"
 snippet = "// Untested: a player outside the bound player's team"
-
-[[items]]
-name = "channel-stale-endpoint"
-value = "A computation/data channel without a router whose only transmitter was lost with its region (deleted/regenerated chunk) takes a new transmitter once the old position is loaded, instead of 'router needed'."
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/channel/ChannelSavedData.java"
-snippet = "// Untested: a channel whose only transmitter was lost"
 
 [[items]]
 name = "steam-cover-tag"
@@ -481,12 +457,6 @@ name = "server-upload-toast"
 value = "A dedicated server should start again (AssemblingMatrixUploadToast lost @OnlyIn; only 1.21's headless dev server was run): on a server, Shift-clicking encode still uploads the pattern to the Assembling Matrix and shows the toast."
 path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/AssemblingMatrixUploadToast.java"
 snippet = "// No @OnlyIn:"
-
-[[items]]
-name = "item-grid-window"
-value = "Matrix and data center windows: Shift-click takes to the inventory, nothing moves while a data center job runs (search, put in and take out checked 2026-12-22)."
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/ui/ItemGridWindow.java"
-snippet = "// Untested: Shift-click takes an item"
 
 [[items]]
 name = "voidminer-fishingpond-move"

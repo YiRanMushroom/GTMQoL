@@ -20,3 +20,4 @@ Written as upstream's (`src/test/.../OverclockLogicTest`), but not in `src/test`
 - `TestReactor.build(helper, tier, device)`: the machine; `start(recipe)` hands a recipe over as if the search had found it, so no recipe type is registered.
 - An item bus gives at most 64 per slot at once: use fluids (`setFluidInTank` takes any amount) for huge runs. Output hatches stop growing at UHV (4,096,000 mB), and their room limits parallels, also for chanced outputs, unless voiding is on.
 - Prove a new test: undo the fix, it has to fail (done for the four bug fixes here).
+- `TestSingleBlock.place(helper, block, test)`: a single block machine; `test` runs 2 ticks later, as a new block entity has no recipe capabilities before it is loaded. `start(crafts)` takes the recipe the machine finds; overclocking may add parallels, so compare with `getTotalRuns()`, and take an input out if a second run would disturb the count.

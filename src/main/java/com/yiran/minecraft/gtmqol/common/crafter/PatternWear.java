@@ -41,7 +41,7 @@ public final class PatternWear extends MachineTrait implements IRecipeLogicModif
     static final String PATTERN_KEY = "crafter_pattern";
     static final String WORN_OUT_KEY = "gtmqol.machine.pattern_crafter.worn_out";
 
-    // Untested: the modular pattern crafter wears tools like the single block, and a run stops at the last usable tool
+    // Untested: the modular pattern crafter wears tools like the single block
     static void init() {
         MachineFeatures.onRecipeType(() -> PatternCrafter.RECIPE_TYPE,
                 machine -> machine.attachPersistentTrait(NAME, new PatternWear()));
@@ -86,6 +86,11 @@ public final class PatternWear extends MachineTrait implements IRecipeLogicModif
             }
         }
         return buses;
+    }
+
+    /** Whether the inputs that change are there for one craft; they aren't among the recipe's inputs. */
+    static boolean canRun(IRecipeCapabilityHolder holder, ICrafterPattern pattern) {
+        return simulate(buses(holder), pattern, 1).crafts > 0;
     }
 
     /**

@@ -1,7 +1,6 @@
 package com.yiran.minecraft.gtmqol.common.wireless.channel;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.yiran.minecraft.gtmqol.common.wireless.WirelessNetworks;
 
 import net.minecraft.core.GlobalPos;
 import net.minecraft.nbt.CompoundTag;
@@ -12,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
+import com.yiran.minecraft.gtmqol.common.wireless.WirelessNetworks;
 import it.unimi.dsi.fastutil.ints.Int2ObjectLinkedOpenHashMap;
 import org.jetbrains.annotations.Nullable;
 
@@ -124,8 +124,7 @@ public final class ChannelSavedData extends SavedData {
         if (channel == null || channel.kind != kind) return NOT_FOUND_KEY;
         if (!canSee(player, channel)) return NO_ACCESS_KEY;
         if (channel.kind.routerForMany && role != ChannelRole.ROUTER && channel.count(ChannelRole.ROUTER) == 0) {
-            // Untested: a channel whose only transmitter was lost with its region (deleted or regenerated) takes a
-            // new transmitter again, once the old position is loaded
+            // a transmitter lost with its region (deleted or regenerated) makes room for a new one
             if (channel.endpoints.keySet().removeIf(other -> isGone(channel, other))) setDirty();
             for (var e : channel.endpoints.entrySet()) {
                 if (e.getValue() == role && !e.getKey().equals(pos)) return ROUTER_NEEDED_KEY;

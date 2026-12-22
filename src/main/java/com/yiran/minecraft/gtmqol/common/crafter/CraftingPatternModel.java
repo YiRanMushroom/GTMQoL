@@ -10,9 +10,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.model.BakedModelWrapper;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -21,7 +21,6 @@ import org.jetbrains.annotations.Nullable;
  * crafted item's model. Items drawn by a custom renderer (chests, shields) keep the pattern's look, since that renderer
  * would be handed the pattern and draw nothing.
  */
-// Untested: holding Shift shows Crafting Patterns as what they craft (inventory, pattern crafter, patterns window)
 @OnlyIn(Dist.CLIENT)
 public final class CraftingPatternModel extends BakedModelWrapper<BakedModel> {
 
