@@ -67,7 +67,6 @@ public class WirelessSteamAccessorMachine extends MetaMachine implements IMuiMac
         this.autoOutput = autoOutput;
         syncDataHolder.markClientSyncFieldDirty("autoOutput");
         // the front takes steam or not: the capability caches of the neighbours have to look again
-        // Untested: a pipe next to it notices the auto output toggle at once
         getLevel().invalidateCapabilities(getBlockPos());
     }
 

@@ -7,7 +7,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /** A machine on a wireless network. A data stick copies its binding (Shift-right-click) and pastes it. */
-// Untested: energy hatches and accessors get the default amperage when placed
 public interface IWirelessMachine extends IDataStickInteractable {
 
     WirelessBindingTrait getBinding();
