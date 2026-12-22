@@ -89,12 +89,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/channel/Channel
 snippet = "// Untested: channel UI (list, create/edit/delete, private/team/public); an HPCA's wireless"
 
 [[items]]
-name = "coil-oc"
-value = "Coil OC: coils 900K over the recipe give one 8x OC and the rest 4x (1800K: two), at 4x EU/t each; an EBF with inputs for few parallels still goes to 1 tick"
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/OverclockingLogicMixin.java"
-snippet = "// Untested: coils 900K over the recipe give one 8x OC and the rest 4x (1800K: two); still 1 tick with few parallels"
-
-[[items]]
 name = "pending-output-bulk"
 value = "Fishing pond treasure (multiblock.pending-output): thousands of pending unstackables on an ME output bus no longer lag."
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/multiblock/PendingOutputTrait.java"
@@ -227,12 +221,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/steam/WirelessS
 snippet = "// Untested: an electric multiblock forms with it in a fluid input spot and runs a recipe that uses steam"
 
 [[items]]
-name = "max-parallels"
-value = "Parallel limit capped at 2e9 (GT's getMaxByInput took Integer.MAX_VALUE for no capabilities): gregified rotary condensentrator, UHV max amps, input fluid over 2.1G mB runs"
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/overclock/Overclocking.java"
-snippet = "// Untested: the gregified rotary condensentrator at UHV max amperage with over 2.1G mB of input fluid runs"
-
-[[items]]
 name = "me-output-hatch-buffer"
 value = "GT ME output hatch buffers more than 2.1G mB of one fluid (network full or offline) and the machine keeps running"
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/ae2/MEOutputHatchBufferMixin.java"
@@ -249,12 +237,6 @@ name = "ghost-type-registration"
 value = "Ghost ingredient types registered in init: a Ghost Ingredient Hatch keeps its marked items and fluids after rejoining"
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/ghost/GhostIngredients.java"
 snippet = "// Untested: a Ghost Ingredient Hatch keeps its marked items and fluids after rejoining the world"
-
-[[items]]
-name = "perfect-oc-gap"
-value = "Perfect overclock: a recipe of 128-255 ticks one tier above its own (512-1023 two tiers, ...) is overclocked again; it ran at base speed (Smart Assembly Factory, modular machines)"
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/OverclockingLogicMixin.java"
-snippet = "// Untested: a perfect-overclock machine (e.g. the Smart Assembly Factory) one tier above a 128-255 tick"
 
 [[items]]
 name = "me-assembler-machines"
@@ -306,7 +288,7 @@ snippet = "// Untested: a multiblock fed through an ME Pattern Buffer Proxy"
 
 [[items]]
 name = "circuit-tags-runtime"
-value = "With Mekanism: GT recipes take Mekanism's control circuits and Mekanism's take GT circuits of the tier; mekanismCircuitTags off + /reload ends it (recipes.circuit-tags)."
+value = "circuits.mekanismCircuitTags off + /reload: GT and Mekanism circuits no longer replace each other (that they do when it is on: LoadedDataTest) (recipes.circuit-tags)."
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/circuit/CircuitTags.java"
 snippet = "// Untested:"
 
@@ -477,12 +459,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/common/beacon/PersonalBeaconMac
 snippet = "// Untested: a working beacon hums like a vanilla one"
 
 [[items]]
-name = "certainty-parallels"
-value = "Probable Certainty Device with parallels: each chanced output comes out once per parallel (before: once per recipe, so 1/parallels of it)"
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/probable/ProbableDevicePartMachine.java"
-snippet = "// Untested: with parallels, a Probable Certainty Device gives every chanced output once per parallel"
-
-[[items]]
 name = "potion-core-infuser-recipes"
 value = "Potion Core Infuser: EMI page with every potion (plain, lingering) and how much makes a core; a core from exactly 24 h clears the stored effect"
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/beacon/PotionCoreInfuserRecipes.java"
@@ -493,18 +469,6 @@ name = "keep-vanilla-recipes"
 value = "recipes.keepVanillaRecipes on: vanilla TNT, sand -> glass, bucket, paper, charcoal, flint and steel craftable next to GTCEu's harder recipes; 3x3 compression of GT materials still works; off: GTCEu removes them again"
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/RecipeRemovalMixin.java"
 snippet = "// Untested: with recipes.keepVanillaRecipes on"
-
-[[items]]
-name = "total-runs-overflow"
-value = "Batch mode on a multiblock with a huge parallel hatch and subtick parallels (above 2.1 billion crafts before): chanced outputs come out, total runs positive (at most 2,000,000,000); the numbers were checked on 20,000 recipes 2026-12-22, no machine ran"
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/GTRecipeMixin.java"
-snippet = "// Untested: a batch-mode multiblock with a huge parallel hatch"
-
-[[items]]
-name = "parallel-input-amounts"
-value = "A multiblock fed from an ME network with over 2.1 billion of an input it uses 2+ per craft, at parallels needing more than 2.1 billion of it per run: the full amount is taken (before: at most 2.1 billion)"
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/ParallelLogicMixin.java"
-snippet = "// Untested: a multiblock fed from an ME network with over 2.1 billion of an input it uses 2 or more of per craft, with"
 
 [[items]]
 name = "gtceu-374-lang"

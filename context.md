@@ -22,6 +22,7 @@ computers, so paths differ (`C:\Users\yiran.wang\IdeaProjects\` or `E:\code\Mine
 
 ## In progress
 
+- In-game tests (2026-12-22, after 3.11.2): `src/gametest`, 8 tests pass; see `build.game-tests`.
 - 3.11.2 (released 2026-12-22): with JEI installed 1.20 crashed on start, then on joining a world (3.10.0 to 3.11.1; two of
   GTCEu's mixins, #5791). Worked around, see `gtceufix.overview`. JEI checked in game 2026-12-22 on 15.74.0.234:
   recipe pages and lookups, chemicals, ghost ingredients, potion fluids, AE2 encoding, Pattern Crafter transfer.

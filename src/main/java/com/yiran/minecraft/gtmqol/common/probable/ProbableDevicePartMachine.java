@@ -46,7 +46,6 @@ public class ProbableDevicePartMachine extends MultiblockPartMachine {
         return modified;
     }
 
-    // Untested: with parallels, a Probable Certainty Device gives every chanced output once per parallel
     /**
      * @param runs the recipe's parallels: gtceu multiplies only certain contents by them and rolls chanced ones that
      *             many times instead, so a chanced output still has the amount of one run here

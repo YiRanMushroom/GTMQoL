@@ -7,9 +7,9 @@ import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.utils.GTUtil;
-import com.yiran.minecraft.gtmqol.common.overclock.Overclocking;
 
 import com.google.common.math.IntMath;
+import com.yiran.minecraft.gtmqol.common.overclock.Overclocking;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -47,8 +47,6 @@ public interface OverclockingLogicMixin {
             int effectiveBoostPower = OCs * 2 - IntMath.log2(Math.max(1, recipe.duration), RoundingMode.FLOOR) + 4;
             // negative: the recipe stays above 1 tick, so no parallels (a shift by -1 gave a negative limit, and
             // recipes of 128-255 ticks one tier up, 512-1023 two tiers up, ... got no overclock at all)
-            // Untested: a perfect-overclock machine (e.g. the Smart Assembly Factory) one tier above a 128-255 tick
-            // recipe runs it overclocked
             int limit = effectiveBoostPower > 30 ? Overclocking.MAX_PARALLELS :
                     effectiveBoostPower < 0 ? 1 : (1 << effectiveBoostPower) + 1;
             maxParallels = ParallelLogic.getParallelAmountWithoutEU(machine, recipe, limit);
@@ -80,7 +78,6 @@ public interface OverclockingLogicMixin {
      *         come first. Equivalent OC, so a recipe whose inputs allow few parallels still reaches 1 tick. gtceu's
      *         EU/t discount of 5% per 900K is applied by the recipe modifier, outside this.
      */
-    // Untested: coils 900K over the recipe give one 8x OC and the rest 4x (1800K: two); still 1 tick with few parallels
     @Overwrite
     static OverclockingLogic.OCResult heatingCoilOC(OverclockingLogic.OCParams params, long maxVoltage,
                                                     int recipeTemp, int machineTemp) {
