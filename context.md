@@ -26,10 +26,10 @@ Two long-lived branches, kept in sync with cherry-picks. Features go on both unl
   it), the miner's and pond's settings have the name above a number that can be typed. Checked: the PB
   machines, electric tools, matrix giving back its queue, config screen, preview, wireless binding, miner and pond,
   every multiblock's auto-build and window.
-- After 3.11.1, not released: an item in hand can be put in anywhere in the matrix's and data center's item window
+- 3.11.2 (released 2026-12-22): an item in hand can be put in anywhere in the matrix's and data center's item window
   (only the filled rows took it). Checked in game 2026-12-22 too: those windows, ME Cable Cover after a chunk reload,
-  cake pattern giving 15 buckets for 5 crafts, default amperage, steam accessor toggle. Nothing ran through JEI yet: 1.20
-  needs JEI 15.74.0.234+, not in the Gradle cache.
+  cake pattern giving 15 buckets for 5 crafts, default amperage, steam accessor toggle. JEI on 1.20: see its
+  `context.md` (crashed on start, worked around there).
 - The Assembling Matrix can't form at auto-build's default size: 3x3x3 has one inner block and it needs two cores.
   One block larger works. Not changed.
 - Second improvement pass (2026-12-21), in 3.11.0 (released 2026-12-21): see `plan.improvement-2026-11`,
