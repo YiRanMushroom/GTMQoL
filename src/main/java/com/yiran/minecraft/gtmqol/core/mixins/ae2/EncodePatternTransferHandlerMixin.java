@@ -1,11 +1,12 @@
 package com.yiran.minecraft.gtmqol.core.mixins.ae2;
 
-import appeng.api.stacks.GenericStack;
-import appeng.integration.modules.jei.transfer.EncodePatternTransferHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
+
+import appeng.api.stacks.GenericStack;
+import appeng.integration.modules.jei.transfer.EncodePatternTransferHandler;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -26,14 +27,13 @@ import java.util.List;
  * ours), then {@code StackLikeJei} one per stack-like content (e.g. chemicals, encoded through AppMek's converter).
  * AE2 skips empty input slots.
  */
-// Untested: with gtceu build 374 (new JEI slot layout), a processing pattern encoded from JEI on 1.20 leaves out the
-// not consumed inputs (circuit, mold)
 @Mixin(EncodePatternTransferHandler.class)
 public class EncodePatternTransferHandlerMixin {
 
     @WrapOperation(method = "transferRecipe(Lappeng/menu/me/items/PatternEncodingTermMenu;Ljava/lang/Object;Lmezz/jei/api/gui/ingredient/IRecipeSlotsView;Lnet/minecraft/world/entity/player/Player;ZZ)Lmezz/jei/api/recipe/transfer/IRecipeTransferError;",
                    at = @At(value = "INVOKE",
-                            target = "Lappeng/integration/modules/jei/GenericEntryStackHelper;ofInputs(Lmezz/jei/api/gui/ingredient/IRecipeSlotsView;)Ljava/util/List;"), remap = false)
+                            target = "Lappeng/integration/modules/jei/GenericEntryStackHelper;ofInputs(Lmezz/jei/api/gui/ingredient/IRecipeSlotsView;)Ljava/util/List;"),
+                   remap = false)
     private List<List<GenericStack>> gtmqol$skipNotConsumed(IRecipeSlotsView slotsView,
                                                             Operation<List<List<GenericStack>>> original,
                                                             @Local(argsOnly = true) Object recipeBase) {

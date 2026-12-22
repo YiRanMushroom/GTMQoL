@@ -1,13 +1,13 @@
 package com.yiran.minecraft.gtmqol.core.mixins;
 
 import com.gregtechceu.gtceu.integration.recipeviewer.jei.subtype.PotionFluidSubtypeInterpreter;
-import com.yiran.minecraft.gtmqol.common.potion.PotionContainers;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.yiran.minecraft.gtmqol.common.potion.PotionContainers;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +17,6 @@ import org.spongepowered.asm.mixin.injection.At;
  * looking one up doesn't find the others' recipes. JEI takes the first subtype interpreter registered for a fluid,
  * which is GTCEu's, so it is extended here rather than replaced by our own plugin. EMI: PotionEmi.
  */
-// Untested: with JEI (no EMI), recipes for a splash potion fluid don't list the plain or lingering one's
 @Mixin(value = PotionFluidSubtypeInterpreter.class, remap = false)
 public class PotionFluidSubtypeInterpreterMixin {
 

@@ -191,12 +191,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/common/potion/PotionEmi.java"
 snippet = "// Untested: in EMI, recipes for a splash potion fluid don't list the plain or lingering one's, and filling a splash"
 
 [[items]]
-name = "potion-jei-subtype"
-value = "JEI without EMI: recipes for a splash potion fluid don't list the plain or lingering one's"
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/PotionFluidSubtypeInterpreterMixin.java"
-snippet = "// Untested: with JEI (no EMI), recipes for a splash potion fluid don't list the plain or lingering one's"
-
-[[items]]
 name = "pattern-shift-icon"
 value = "Holding Shift shows Crafting Patterns as what they craft (inventory, pattern crafter, patterns window); chests keep the pattern look; releasing Shift brings the pattern back"
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/crafter/CraftingPatternModel.java"
@@ -517,12 +511,6 @@ name = "gtceu-374-lang"
 value = "1.20 on GTCEu build 374 (lang refactor #3246): every machine of ours shows its name (keys are machine.gtmqol.* now), recipe types show theirs in the recipe viewer, and the GTCEu texts we reuse (network status, auto-pull, part sharing, parallel, voltage lines, per tick) are not raw keys."
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/energy/WirelessEnergyMachines.java"
 snippet = "GTCommonComponents.Tooltips.voltage(IO.IN, tier)"
-
-[[items]]
-name = "gtceu-374-jei"
-value = "1.20 on GTCEu build 374: nothing through JEI has run (dev has EMI now; players need JEI 15.74.0.234 or newer with the new ModularUI): recipe lookups, stack-like slots in GT recipes, pattern encoding from JEI leaving out not consumed inputs, the Pattern Crafter's transfer."
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/ae2/EncodePatternTransferHandlerMixin.java"
-snippet = "// Untested: with gtceu build 374"
 
 [[items]]
 name = "server-upload-toast"
