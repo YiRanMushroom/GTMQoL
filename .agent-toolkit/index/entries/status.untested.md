@@ -77,12 +77,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/Assembli
 snippet = "// Untested: Shift-click on the controller's cancel button"
 
 [[items]]
-name = "matrix-controller-broken"
-value = "Break the Assembling Matrix controller mid-job: undone crafts' inputs and finished items go to the network, what it can't take is gone"
-path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/AssemblingMatrixWork.java"
-snippet = "// Untested: breaking the controller mid-job sends undone crafts' inputs and finished items to the network"
-
-[[items]]
 name = "machine-features"
 value = "Steam single blocks keep circuit slot and tanks (also after reload), steam input bus circuit slot, auto-build button on controllers, now through MachineFeatures"
 path = "src/main/java/com/yiran/minecraft/gtmqol/api/machine/MachineFeatures.java"
@@ -377,12 +371,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/common/autobuild/BuildSettings.
 snippet = "public record BuildSettings"
 
 [[items]]
-name = "gtceu-165-machine-names"
-value = "1.21 on GTCEu build 165: modular machines and gregified machines still get their English names (the name now comes from a copy MachineBuilderMixin keeps of langValue)."
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/MachineBuilderMixin.java"
-snippet = "gtmqol$langValue"
-
-[[items]]
 name = "gtceu-165-potions"
 value = "1.21 on GTCEu build 165, our three potion fixes deleted (upstream #5688): brewery recipes output the right potion fluid, R on a potion fluid in EMI finds its recipe, potion fluids have translated names."
 path = "src/main/resources/gtmqol.mixins.json"
@@ -394,12 +382,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/Assembli
 snippet = "// No @OnlyIn:"
 
 [[items]]
-name = "config-labels"
-value = "Config screen: options show readable names (AE2, ME, FE spelled right)."
-path = "src/main/java/com/yiran/minecraft/gtmqol/data/lang/ConfigurationLang.java"
-snippet = "// Untested: the config screen shows"
-
-[[items]]
 name = "item-grid-window"
 value = "Assembling Matrix patterns window and ME Data Center storage window: search, put in, take out, locked slots."
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/ui/ItemGridWindow.java"
@@ -407,9 +389,9 @@ snippet = "// Untested: the matrix and data center windows"
 
 [[items]]
 name = "wireless-machine-interface"
-value = "Every wireless machine binds to the placer, energy hatches and accessors get the default amperage, a data stick copies and pastes the binding."
+value = "Energy hatches and accessors get the default amperage when placed (binding and data sticks checked 2026-12-21)."
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/IWirelessMachine.java"
-snippet = "// Untested: every wireless machine binds"
+snippet = "// Untested: energy hatches and accessors get"
 
 [[items]]
 name = "cable-cover-tick"
@@ -419,15 +401,9 @@ snippet = "// Untested: still connects after a reload"
 
 [[items]]
 name = "voidminer-fishingpond-move"
-value = "Void Miner and Industrial Fishing Pond: form, run, open their popups; a pond with an energy hatch in an unloaded chunk stops drawing from it."
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/voidminer/VoidMiner.java"
-snippet = "// Untested: miner and fishing pond"
-
-[[items]]
-name = "matrix-break-order"
-value = "Assembling Matrix with queued work: break a casing, then the controller; items still go to the network."
-path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/AssemblingMatrixMachine.java"
-snippet = "// Untested: breaking a casing first"
+value = "A fishing pond with an energy hatch in an unloaded chunk stops drawing from it (the rest checked 2026-12-21)."
+path = "src/main/java/com/yiran/minecraft/gtmqol/common/fishingpond/IndustrialFishingPondMachine.java"
+snippet = "// Untested: a hatch in an unloaded chunk"
 
 [[items]]
 name = "split-batches"
@@ -441,22 +417,5 @@ value = "Wireless Steam Accessor: a pipe next to it notices the auto output togg
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/steam/WirelessSteamAccessorMachine.java"
 snippet = "// Untested: a pipe next to it"
 
-[[items]]
-name = "electric-tools"
-value = "A charged and an empty power unit both craft an electric drill, which keeps the charge."
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/ToolRecipeHandlerMixin.java"
-snippet = "// Untested: a charged and an empty power unit"
-
-[[items]]
-name = "pb-machine-ui"
-value = "Windows and recipe viewer pages of the five PB machines: slots in place, icons, tooltips on empty slots, progress bars filling, shift-click"
-path = "src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/BeeMachineUI.java"
-snippet = "// Untested: windows and recipe viewer pages of the five PB machines"
-
-[[items]]
-name = "preview-menu-crash"
-value = "Multiblock preview: click a block with several candidates twice, open its menu, click elsewhere: no crash"
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/AbstractMenuButtonMixin.java"
-snippet = "// Untested: in the multiblock preview, click a block with several candidates twice"
 +++
 Remind the user of these at the start of a session. Once one is checked: delete its Untested: comment; the item goes stale, then remove it (index_update remove_items).

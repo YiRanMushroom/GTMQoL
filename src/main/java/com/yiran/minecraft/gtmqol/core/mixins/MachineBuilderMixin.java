@@ -6,18 +6,18 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.MachineBuilder;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.MultiblockMachineBuilder;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
-import com.yiran.minecraft.gtmqol.api.generation.IDynamicGenerationHandler;
-import com.yiran.minecraft.gtmqol.api.generation.RuntimeGeneration;
-import com.yiran.minecraft.gtmqol.api.machine.MachineFeatures;
-import com.yiran.minecraft.gtmqol.common.modular.ModularMachines;
 
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import com.yiran.minecraft.gtmqol.api.generation.IDynamicGenerationHandler;
+import com.yiran.minecraft.gtmqol.api.generation.RuntimeGeneration;
+import com.yiran.minecraft.gtmqol.api.machine.MachineFeatures;
+import com.yiran.minecraft.gtmqol.common.modular.ModularMachines;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -44,8 +44,6 @@ public abstract class MachineBuilderMixin implements IDynamicGenerationHandler {
         this.gtmqol$dynamicGenerated = dynamicGenerated;
     }
 
-    // Untested: with gtceu build 165 (the builder keeps no copy of the name), modular and gregified machines still
-    // get their English names
     @Unique
     @Nullable
     private String gtmqol$langValue;

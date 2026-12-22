@@ -39,7 +39,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.counterRow;
+import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.counter;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.openButton;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
 
@@ -231,12 +231,12 @@ public class VoidMinerMachine extends CyclicMultiblockMachine implements IWirele
     }
 
     private static ModularPanel<?> configPanel(IntSyncValue operations, IntSyncValue multiplier) {
-        return popup("void_miner_config", 160, 76)
+        return popup("void_miner_config", 160, 86)
                 .child(Flow.column()
                         .padding(6)
                         .childPadding(4)
-                        .child(Text.lang(KEY + "config.title").asWidget())
-                        .child(counterRow(operations, maxOperations(), 8, KEY + "config.operations"))
-                        .child(counterRow(multiplier, maxMultiplier(), 64, KEY + "config.multiplier")));
+                        .child(Text.lang(KEY + "config").asWidget())
+                        .child(counter(operations, maxOperations(), 8, KEY + "config.operations"))
+                        .child(counter(multiplier, maxMultiplier(), 64, KEY + "config.multiplier")));
     }
 }

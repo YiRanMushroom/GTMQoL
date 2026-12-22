@@ -14,12 +14,10 @@ import java.util.Set;
  * Labels of the config screen, one per option name, like GTCEu's class of this name. It reads the config class instead
  * of the registered config: data runs don't register it.
  */
-// Untested: the config screen shows readable names
 public final class ConfigurationLang {
 
     private ConfigurationLang() {}
 
-    // Untested: the config screen shows names like "Void Miner" instead of config.gtmqol.option keys
     public static void init(RegistrateLangProvider provider) {
         provider.add("config.screen." + GTMQoL.MOD_ID, "GTM Quality of Life Configuration");
         addOptions(provider, new HashSet<>(), GTMQoLConfig.class);

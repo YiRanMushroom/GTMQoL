@@ -35,7 +35,6 @@ import static com.gregtechceu.gtceu.common.data.GTRecipeModifiers.*;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
 
 /** The Void Miner's registration, lang and recipe. */
-// Untested: miner and fishing pond still form, run and open their popups after the move
 public final class VoidMiner {
 
     public static MachineEntry<MultiblockMachineDefinition> VOID_MINER;
@@ -103,9 +102,8 @@ public final class VoidMiner {
         lang.addRawLang(key + "config", "Settings");
         lang.addRawLang(key + "preview.title", "Ore chances");
         lang.addRawLang(key + "preview.empty", "No ore veins in this dimension");
-        lang.addRawLang(key + "config.title", "Settings (Shift: ±8 / ±64, Ctrl: ×2 / ÷2)");
-        lang.addRawLang(key + "config.operations", "Operations: %s");
-        lang.addRawLang(key + "config.multiplier", "Stacks per ore: %s");
+        lang.addRawLang(key + "config.operations", "Operations per cycle");
+        lang.addRawLang(key + "config.multiplier", "Stacks per operation");
     }
 
     public static void addRecipes(RecipeOutput provider) {

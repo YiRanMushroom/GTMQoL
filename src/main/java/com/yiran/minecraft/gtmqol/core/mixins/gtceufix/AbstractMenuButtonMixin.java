@@ -13,7 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * none; {@code Menu.checkClose} has closed its own menu already. GTCEu has a TODO about it in
  * {@code MultiblockPreviewWidget.createSelectedBlockMenu}. Remove this mixin once that or ModularUI is fixed.
  */
-// Untested: in the multiblock preview, click a block with several candidates twice, open its menu, click elsewhere
 @Mixin(value = AbstractMenuButton.class, remap = false)
 public class AbstractMenuButtonMixin {
 

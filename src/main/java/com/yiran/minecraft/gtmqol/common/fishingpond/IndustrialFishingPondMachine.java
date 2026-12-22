@@ -53,7 +53,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.counterRow;
+import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.counter;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.openButton;
 import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
 
@@ -151,6 +151,7 @@ public class IndustrialFishingPondMachine extends CyclicMultiblockMachine {
         findEnergyInputs();
     }
 
+    // Untested: a hatch in an unloaded chunk isn't drawn from any more
     /** An energy hatch's chunk can unload while the structure stays formed. */
     @Override
     public void onPartUnload() {
@@ -301,7 +302,7 @@ public class IndustrialFishingPondMachine extends CyclicMultiblockMachine {
                 .child(Flow.column()
                         .padding(6)
                         .childPadding(4)
-                        .child(Text.lang(KEY + "config.title").asWidget())
-                        .child(counterRow(rolls, MAX_ROLLS, 8, KEY + "config.rolls")));
+                        .child(Text.lang(KEY + "config").asWidget())
+                        .child(counter(rolls, MAX_ROLLS, 8, KEY + "config.rolls")));
     }
 }

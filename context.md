@@ -21,6 +21,13 @@ Two long-lived branches, kept in sync with cherry-picks. Features go on both unl
 
 ## In progress
 
+- 3.11.1 (released 2026-12-22): 3.11.0 was run in game on both branches. 1.20 had three bad bugs, fixed there (its
+  `context.md`). Both: the beehive's recipe page text ran under the ID button (removed, the machine's tooltip says
+  it), the miner's and pond's settings have the name above a number that can be typed. Checked: the PB
+  machines, electric tools, matrix giving back its queue, config screen, preview, wireless binding, miner and pond,
+  every multiblock's auto-build and window.
+- The Assembling Matrix can't form at auto-build's default size: 3x3x3 has one inner block and it needs two cores.
+  One block larger works. Not changed.
 - Second improvement pass (2026-12-21), in 3.11.0 (released 2026-12-21): see `plan.improvement-2026-11`,
   in-game checks in `status.untested`. 1.21 also: electric tools can be crafted with charged power units again
   (`gtceufix.tool-recipe-power-unit`, not reported upstream), AEConfigSyncHandlerMixin deleted (ModularUI fixed it).

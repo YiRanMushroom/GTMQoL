@@ -217,7 +217,6 @@ final class AssemblingMatrixWork implements INBTSerializable<CompoundTag> {
      * For a controller that is going away: what was pushed for crafts not done and every finished item go to the
      * network, as far as it takes them; the rest is gone, as is all the work.
      */
-    // Untested: breaking the controller mid-job sends undone crafts' inputs and finished items to the network
     void giveBackAll(AssemblingMatrixMachine matrix) {
         cancel();
         flushOutputs(matrix);

@@ -15,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.At;
  * writes an empty charge component to it, and {@code addElectricToolRecipe} uses that same stack as the ingredient,
  * which then asks for exactly that component. Not reported upstream (2026-12-21). Remove once gtceu fixes it.
  */
-// Untested: a charged and an empty power unit both craft an electric drill, which keeps the charge
 @Mixin(value = ToolRecipeHandler.class, remap = false)
 public class ToolRecipeHandlerMixin {
 

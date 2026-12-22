@@ -13,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import brachy.modularui.api.drawable.IDrawable;
-import brachy.modularui.api.drawable.Text;
 import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.drawable.ColorType;
 import brachy.modularui.drawable.GuiTextures;
@@ -33,15 +32,11 @@ import com.yiran.minecraft.gtmqol.GTMQoL;
 import java.util.Locale;
 import java.util.function.BiConsumer;
 
-import static com.gregtechceu.gtceu.api.recipe.gui.RecipeUIModifier.textLine;
-
 /**
  * The windows and recipe viewer pages of the bee machines, arranged after Productive Bees' own screens: every slot
  * shows what goes into it, and each machine has its own progress bar. One {@link Arrangement} per machine makes both
  * the window and the page. Slot numbers are the order the machine's logic puts things into its recipes.
  */
-// Untested: windows and recipe viewer pages of the five PB machines: slots in place, icons, tooltips on empty slots,
-// progress bars filling, shift-click
 final class BeeMachineUI {
 
     static final String BEEHIVE_INFO = "gtmqol.recipe.pb_beehive.info";
@@ -122,7 +117,7 @@ final class BeeMachineUI {
             }
             inputs.child(inputRow.child(bee));
             outputs.child(grid(slots, 0, 3, 2, (Icon[]) null));
-        }).addRecipeUIModifier(textLine(Text.lang(BEEHIVE_INFO)));
+        });
     }
 
     /** The bee over the cage it leaves behind, and a slot for each gene. */

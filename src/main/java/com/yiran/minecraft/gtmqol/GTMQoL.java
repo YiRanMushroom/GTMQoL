@@ -41,6 +41,7 @@ import com.yiran.minecraft.gtmqol.common.steam.AdvancedSteamMachines;
 import com.yiran.minecraft.gtmqol.common.steam.SteamTweaks;
 import com.yiran.minecraft.gtmqol.common.test.IntegrationTests;
 import com.yiran.minecraft.gtmqol.common.test.MixinTargetCheck;
+import com.yiran.minecraft.gtmqol.common.ui.PopupWidgets;
 import com.yiran.minecraft.gtmqol.common.ui.RecipeTypeLayouts;
 import com.yiran.minecraft.gtmqol.common.voidminer.VoidMiner;
 import com.yiran.minecraft.gtmqol.common.wireless.WirelessCovers;
@@ -144,6 +145,7 @@ public final class GTMQoL {
         if (config.wireless.steam) WirelessCovers.initSteam();
         MagicalAssembler.initMachines();
         GTMQoLMultiblocks.init();
+        PopupWidgets.addLang();
         if (config.voidMiner()) VoidMiner.init();
         if (config.machines.industrialFishingPond) IndustrialFishingPond.init();
         if (config.machines.electricImplosionCompressor) ElectricImplosion.init(modBus);
