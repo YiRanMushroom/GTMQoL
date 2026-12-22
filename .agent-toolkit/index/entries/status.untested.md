@@ -502,7 +502,7 @@ snippet = "// Untested: with recipes.keepVanillaRecipes on"
 
 [[items]]
 name = "total-runs-overflow"
-value = "Batch mode on a multiblock with a huge parallel hatch and subtick parallels (above 2.1 billion crafts before): chanced outputs come out, total runs positive (at most 2,000,000,000)"
+value = "Batch mode on a multiblock with a huge parallel hatch and subtick parallels (above 2.1 billion crafts before): chanced outputs come out, total runs positive (at most 2,000,000,000); the numbers were checked on 20,000 recipes 2026-12-22, no machine ran"
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/GTRecipeMixin.java"
 snippet = "// Untested: a batch-mode multiblock with a huge parallel hatch"
 
@@ -532,21 +532,9 @@ snippet = "// No @OnlyIn:"
 
 [[items]]
 name = "item-grid-window"
-value = "Assembling Matrix patterns window and ME Data Center storage window: search, put in, take out, locked slots."
+value = "Matrix and data center windows: Shift-click takes to the inventory, nothing moves while a data center job runs (search, put in and take out checked 2026-12-22)."
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/ui/ItemGridWindow.java"
-snippet = "// Untested: the matrix and data center windows"
-
-[[items]]
-name = "wireless-machine-interface"
-value = "Energy hatches and accessors get the default amperage when placed (binding and data sticks checked 2026-12-21)."
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/IWirelessMachine.java"
-snippet = "// Untested: energy hatches and accessors get"
-
-[[items]]
-name = "cable-cover-tick"
-value = "ME Cable Cover still connects when placed and after a world reload."
-path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/cablecover/MECableCover.java"
-snippet = "// Untested: still connects after a reload"
+snippet = "// Untested: Shift-click takes an item"
 
 [[items]]
 name = "voidminer-fishingpond-move"

@@ -34,6 +34,8 @@ public class ItemGridWidget extends Widget<ItemGridWidget> implements Interactab
 
     public static final int COLUMNS = 9;
     public static final int CELL = 18;
+    /** Always this many rows high, so an item in hand can be put in anywhere in the window. */
+    public static final int VISIBLE_ROWS = 8;
 
     private record Shown(ItemGridEntry entry, ItemStack icon, String name) {}
 
@@ -68,7 +70,7 @@ public class ItemGridWidget extends Widget<ItemGridWidget> implements Interactab
         this.onPut = onPut;
         this.emptyKey = emptyKey;
         this.takeKey = takeKey;
-        size(COLUMNS * CELL, CELL);
+        size(COLUMNS * CELL, VISIBLE_ROWS * CELL);
     }
 
     @Override
@@ -96,7 +98,7 @@ public class ItemGridWidget extends Widget<ItemGridWidget> implements Interactab
             if (entry.name.contains(text)) matching.add(entry);
         }
         shown = matching;
-        int newRows = Math.max(1, (shown.size() + COLUMNS - 1) / COLUMNS);
+        int newRows = Math.max(VISIBLE_ROWS, (shown.size() + COLUMNS - 1) / COLUMNS);
         if (newRows == rows) return;
         rows = newRows;
         size(COLUMNS * CELL, rows * CELL);

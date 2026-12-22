@@ -30,10 +30,9 @@ import static com.yiran.minecraft.gtmqol.common.ui.PopupWidgets.popup;
  * take items out, and put them in through one slot. Its lang keys are {@code <key>.search}, {@code .put}, {@code .take}
  * and {@code .empty}.
  */
-// Untested: the matrix and data center windows search, take in and give out
+// Untested: Shift-click takes an item to the inventory; nothing goes in or out while a data center job runs
 public final class ItemGridWindow {
 
-    private static final int VISIBLE_ROWS = 8;
     /** Half a machine panel and a gap: the window stays clear of the player's inventory. */
     private static final int OFFSET = 92;
 
@@ -103,7 +102,7 @@ public final class ItemGridWindow {
                 }),
                 () -> main.callSyncedAction("put", buf -> {}), key + ".empty", key + ".take");
         // not deleteCachedPanel: MUI refuses that with an item slot in the panel
-        return popup(id, gridWidth + 24, VISIBLE_ROWS * ItemGridWidget.CELL + 52)
+        return popup(id, gridWidth + 24, ItemGridWidget.VISIBLE_ROWS * ItemGridWidget.CELL + 52)
                 // beside the machine panel and open while the inventory is in use, items come from there
                 .closeOnOutOfBoundsClick(false)
                 .leftRel(0.5f, OFFSET, 0f)
@@ -130,7 +129,7 @@ public final class ItemGridWindow {
                                         .backgroundOverlay(slotOverlay)
                                         .tooltipBuilder(tooltip -> tooltip.addLine(Text.lang(key + ".put")))))
                         .child(new ListWidget<>()
-                                .size(gridWidth + 8, VISIBLE_ROWS * ItemGridWidget.CELL)
+                                .size(gridWidth + 8, ItemGridWidget.VISIBLE_ROWS * ItemGridWidget.CELL)
                                 .child(grid)));
     }
 }
