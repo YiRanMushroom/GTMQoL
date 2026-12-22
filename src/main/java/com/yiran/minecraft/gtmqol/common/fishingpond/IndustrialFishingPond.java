@@ -97,8 +97,7 @@ public final class IndustrialFishingPond {
         lang.addRawLang(key + "config", "Settings");
         lang.addRawLang(key + "treasure.on", "Treasure mode: on. Treasure loot at 4× EU");
         lang.addRawLang(key + "treasure.off", "Treasure mode: off");
-        lang.addRawLang(key + "config.title", "Settings (Shift: ±8, Ctrl: ×2 / ÷2)");
-        lang.addRawLang(key + "config.rolls", "Rolls per cycle: %s");
+        lang.addRawLang(key + "config.rolls", "Rolls per cycle");
     }
 
     public static void addRecipes(Consumer<FinishedRecipe> provider) {

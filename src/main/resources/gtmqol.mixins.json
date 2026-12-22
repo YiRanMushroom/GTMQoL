@@ -36,7 +36,9 @@
     "gtceufix.EnergyContainerListMixin",
     "gtceufix.FluidRecipeCapabilityMixin",
     "gtceufix.GTRecipeMixin",
+    "gtceufix.MetaMachineMixin",
     "gtceufix.ParallelLogicMixin",
+    "gtceufix.RecipeCapabilityMixin",
     "gtceufix.RecipeLogicMixin",
     "gtceufix.RecipeRunnerMixin",
     "mekanism.TaggedChemicalStackIngredientAccessor"

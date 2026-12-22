@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.Mixin;
  * <p>
  * Unlike 1.21.1's, the 1.20.1 ModularUI (builds 23 to 25) has no {@code clear()}, so only {@code getChunk} is locked
  * here (a wrapper for the missing method fails to apply and stops the game at startup).
- * Untested: the client starts without a mixin error for DummyChunkSourceMixin, and opening a multiblock preview
- * (terminal or EMI multiblock page) still renders.
  */
 @Mixin(DummyChunkSource.class)
 public class DummyChunkSourceMixin {

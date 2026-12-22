@@ -77,12 +77,6 @@ path = "gradle.properties"
 snippet = "# Untested: build 25 (only FluidSlotSyncHandler changed"
 
 [[items]]
-name = "dummy-chunk-clear"
-value = "DummyChunkSourceMixin without the clear() wrapper (1.20.1 MUI has none): client starts without its mixin error, multiblock preview renders"
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/DummyChunkSourceMixin.java"
-snippet = " * Untested: the client starts without a mixin error for DummyChunkSourceMixin"
-
-[[items]]
 name = "research-oc"
 value = "Research OC (oc.research): a research station one tier above the recipe shows (EMI) and takes half the total CWU at 4x EU/t."
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/ResearchOverclockMixin.java"
@@ -135,12 +129,6 @@ name = "partial-push"
 value = "AE2's CPU pushes part of a batch: a chain's next step starts as the step before delivers; a batch needing more power than the network stores goes in parts; the rest shows in the CPU list and survives a restart"
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/ae2/CraftingCpuLogicBatchMixin.java"
 snippet = "// Untested: a chain's next step starts with part of a batch as the step before delivers"
-
-[[items]]
-name = "matrix-controller-broken"
-value = "Break the Assembling Matrix controller mid-job: undone crafts' inputs and finished items go to the network, what it can't take is gone"
-path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/AssemblingMatrixWork.java"
-snippet = "// Untested: breaking the controller mid-job sends undone crafts' inputs and finished items to the network"
 
 [[items]]
 name = "machine-features"
@@ -543,12 +531,6 @@ path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/Assembli
 snippet = "// No @OnlyIn:"
 
 [[items]]
-name = "config-labels"
-value = "Config screen: options show readable names (AE2, ME, FE spelled right)."
-path = "src/main/java/com/yiran/minecraft/gtmqol/data/lang/ConfigurationLang.java"
-snippet = "// Untested: the config screen shows"
-
-[[items]]
 name = "item-grid-window"
 value = "Assembling Matrix patterns window and ME Data Center storage window: search, put in, take out, locked slots."
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/ui/ItemGridWindow.java"
@@ -556,9 +538,9 @@ snippet = "// Untested: the matrix and data center windows"
 
 [[items]]
 name = "wireless-machine-interface"
-value = "Every wireless machine binds to the placer, energy hatches and accessors get the default amperage, a data stick copies and pastes the binding."
+value = "Energy hatches and accessors get the default amperage when placed (binding and data sticks checked 2026-12-21)."
 path = "src/main/java/com/yiran/minecraft/gtmqol/common/wireless/IWirelessMachine.java"
-snippet = "// Untested: every wireless machine binds"
+snippet = "// Untested: energy hatches and accessors get"
 
 [[items]]
 name = "cable-cover-tick"
@@ -568,15 +550,9 @@ snippet = "// Untested: still connects after a reload"
 
 [[items]]
 name = "voidminer-fishingpond-move"
-value = "Void Miner and Industrial Fishing Pond: form, run, open their popups; a pond with an energy hatch in an unloaded chunk stops drawing from it."
-path = "src/main/java/com/yiran/minecraft/gtmqol/common/voidminer/VoidMiner.java"
-snippet = "// Untested: miner and fishing pond"
-
-[[items]]
-name = "matrix-break-order"
-value = "Assembling Matrix with queued work: break a casing, then the controller; items still go to the network."
-path = "src/main/java/com/yiran/minecraft/gtmqol/integration/ae2/matrix/AssemblingMatrixMachine.java"
-snippet = "// Untested: breaking a casing first"
+value = "A fishing pond with an energy hatch in an unloaded chunk stops drawing from it (the rest checked 2026-12-21)."
+path = "src/main/java/com/yiran/minecraft/gtmqol/common/fishingpond/IndustrialFishingPondMachine.java"
+snippet = "// Untested: a hatch in an unloaded chunk"
 
 [[items]]
 name = "split-batches"
@@ -584,16 +560,5 @@ value = "A big job on AE2's own CPU cut into equal batches finishes with the rig
 path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/ae2/CraftingCpuLogicBatchMixin.java"
 snippet = "// Untested: a job cut into several equal batches"
 
-[[items]]
-name = "pb-machine-ui"
-value = "Windows and recipe viewer pages of the five PB machines: slots in place, icons, tooltips on empty slots, progress bars filling, shift-click"
-path = "src/main/java/com/yiran/minecraft/gtmqol/gregification/productivebees/BeeMachineUI.java"
-snippet = "// Untested: windows and recipe viewer pages of the five PB machines"
-
-[[items]]
-name = "preview-menu-crash"
-value = "Multiblock preview: click a block with several candidates twice, open its menu, click elsewhere: no crash"
-path = "src/main/java/com/yiran/minecraft/gtmqol/core/mixins/gtceufix/AbstractMenuButtonMixin.java"
-snippet = "// Untested: in the multiblock preview, click a block with several candidates twice"
 +++
 Remind the user of these at the start of a session. Once one is checked: delete its Untested: comment; the item goes stale, then remove it (index_update remove_items).

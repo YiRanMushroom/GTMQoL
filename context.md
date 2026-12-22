@@ -20,6 +20,13 @@ computers, so paths differ (`C:\Users\yiran.wang\IdeaProjects\` or `E:\code\Mine
   were run; nothing was clicked in game (`status.untested` gtceu-374-*, server-upload-toast). Details: 1.21's
   context.md and `skill.gtceu-upgrade`.
 
+## In progress
+
+- 3.11.1 (released 2026-12-22; bugs found by running 3.11.0 in game): with Mekanism installed no world could load (its chemical
+  ingredient is an interface, `GenericStackLikeRecipeCapability.Serializer.contentClass`); multiblocks in unloaded
+  chunks kept the server busy (`MetaMachineMixin`); GT recipes missing in EMI (`RecipeCapabilityMixin`), see
+  `gtceufix.overview`. Checked in game after the fixes. What else was checked: 1.21's `context.md`.
+
 ## To do
 
 - Untested changes to remind the user of (first client run, in-game checks): `status.untested`, each item linked to

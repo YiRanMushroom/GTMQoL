@@ -322,8 +322,6 @@ public class AssemblingMatrixMachine extends CasingFrameBoxMachine implements It
         markAsChanged();
     }
 
-    // Untested: breaking a casing first and the controller after it still sends the queued inputs and finished products
-    // to the ME network
     @Override
     public void onMachineDestroyed() {
         if (!isRemote()) work.giveBackAll(this);

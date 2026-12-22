@@ -15,9 +15,8 @@ import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.content.IContentSerializer;
 import com.gregtechceu.gtceu.api.recipe.lookup.ingredient.AbstractMapIngredient;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
-import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTMath;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -25,6 +24,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
 import com.mojang.serialization.Codec;
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.jetbrains.annotations.Unmodifiable;
 
@@ -107,12 +107,15 @@ public class GenericStackLikeRecipeCapability<S, I> extends RecipeCapability<I> 
             if (ingClass.isInstance(o)) {
                 if (ingClass.isInstance(existing) && existing.equals(o)) return true;
                 if (stackClass.isInstance(existing) &&
-                        type.test(ingClass.cast(o), stackClass.cast(existing))) return true;
+                        type.test(ingClass.cast(o), stackClass.cast(existing)))
+                    return true;
             } else if (stackClass.isInstance(o)) {
                 if (ingClass.isInstance(existing) &&
-                        type.test(ingClass.cast(existing), stackClass.cast(o))) return true;
+                        type.test(ingClass.cast(existing), stackClass.cast(o)))
+                    return true;
                 if (stackClass.isInstance(existing) &&
-                        type.isSameType(stackClass.cast(existing), stackClass.cast(o))) return true;
+                        type.isSameType(stackClass.cast(existing), stackClass.cast(o)))
+                    return true;
             }
         }
         return false;
@@ -352,9 +355,15 @@ public class GenericStackLikeRecipeCapability<S, I> extends RecipeCapability<I> 
             throw new UnsupportedOperationException("No default " + type.id() + " ingredient");
         }
 
+        /**
+         * Only {@code MapIngredientTypeManager.getFrom} asks, which walks up the superclasses to this class: it never
+         * gets to an interface (Mekanism's ingredients are one) and throws, and no world loads.
+         */
         @Override
+        @SuppressWarnings("unchecked")
         public Class<I> contentClass() {
-            return type.ingredientClass();
+            Class<I> ingredient = type.ingredientClass();
+            return ingredient.isInterface() ? (Class<I>) (Class<?>) Object.class : ingredient;
         }
 
         @Override
