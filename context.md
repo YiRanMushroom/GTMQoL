@@ -30,6 +30,7 @@ Two long-lived branches, kept in sync with cherry-picks. Features go on both unl
   (only the filled rows took it). Checked in game 2026-12-22 too: those windows, ME Cable Cover after a chunk reload,
   cake pattern giving 15 buckets for 5 crafts, default amperage, steam accessor toggle. JEI on 1.20: see its
   `context.md` (crashed on start, worked around there).
+- In-game tests (2026-12-22, after 3.11.2): `src/gametest`, both branches, 8 tests pass; see `build.game-tests`.
 - The Assembling Matrix can't form at auto-build's default size: 3x3x3 has one inner block and it needs two cores.
   One block larger works. Not changed.
 - Second improvement pass (2026-12-21), in 3.11.0 (released 2026-12-21): see `plan.improvement-2026-11`,

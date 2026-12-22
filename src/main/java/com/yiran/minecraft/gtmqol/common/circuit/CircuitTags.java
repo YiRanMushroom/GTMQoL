@@ -1,8 +1,6 @@
 package com.yiran.minecraft.gtmqol.common.circuit;
 
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
-import com.yiran.minecraft.gtmqol.GTMQoL;
-import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagEntry;
@@ -10,6 +8,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.tags.TagLoader;
 import net.minecraft.world.item.Item;
 import net.neoforged.fml.ModList;
+
+import com.yiran.minecraft.gtmqol.GTMQoL;
+import com.yiran.minecraft.gtmqol.config.GTMQoLConfig;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,8 +28,7 @@ import java.util.Map;
  * Added while tags load ({@code DynamicTagHandlerMixin}), only with Mekanism installed and the option on: what concerns
  * another mod than GTCEu or AE2 is never generated into the jar.
  */
-// Untested: with Mekanism, GT recipes take Mekanism's control circuits of the tier and Mekanism recipes take GT
-// circuits, as before; with circuits.mekanismCircuitTags off they no longer do after /reload
+// Untested: with circuits.mekanismCircuitTags off, GT and Mekanism circuits no longer replace each other after /reload
 public final class CircuitTags {
 
     private record Pair(TagKey<Item> gt, String commonTag, String mekanismItem) {}

@@ -9,10 +9,10 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.machine.steam.SimpleSteamMachine;
-import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
 import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
@@ -20,9 +20,6 @@ import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
-import com.yiran.minecraft.gtmqol.GTMQoL;
-import com.yiran.minecraft.gtmqol.GTMQoLAddon;
-import com.yiran.minecraft.gtmqol.common.assembler.MagicalAssembler;
 
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.network.chat.Component;
@@ -34,6 +31,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import com.yiran.minecraft.gtmqol.GTMQoL;
+import com.yiran.minecraft.gtmqol.GTMQoLAddon;
+import com.yiran.minecraft.gtmqol.common.assembler.MagicalAssembler;
 import it.unimi.dsi.fastutil.Pair;
 
 import java.util.ArrayList;
@@ -180,7 +180,9 @@ public final class AdvancedSteamMachines {
      * materials and tag prefixes are registered after mods are constructed).
      */
     private static Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> steamMachine(
-            String name, DeferredHolder<RecipeType<?>, GTRecipeType> recipeType, Supplier<?> key) {
+                                                                                                       String name,
+                                                                                                       DeferredHolder<RecipeType<?>, GTRecipeType> recipeType,
+                                                                                                       Supplier<?> key) {
         var machine = GTMachineUtils.registerSimpleSteamMachines(GTMQoLAddon.registrate(), name, recipeType);
         STEAM_MACHINES.add(new SteamMachine(machine, key));
         return machine;
@@ -260,7 +262,6 @@ public final class AdvancedSteamMachines {
             VanillaRecipeHelper.addShapedRecipe(provider, true, GTMQoL.id(lp.getId().getPath()),
                     lp.asStack(), "PCP", "XMX", "PXP",
                     'M', BRONZE_HULL.asStack(),
-                    // Untested: keys are suppliers now; LP/HP steam wiremill, lathe, mixer recipes should still exist
                     'C', steam.key().get(),
                     'P', new MaterialEntry(plate, Bronze),
                     'X', new MaterialEntry(pipeSmallFluid, Bronze));

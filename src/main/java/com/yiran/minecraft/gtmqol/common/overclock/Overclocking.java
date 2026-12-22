@@ -2,8 +2,8 @@ package com.yiran.minecraft.gtmqol.common.overclock;
 
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
-import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.recipe.ingredient.IRangedIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderIngredient;
@@ -32,7 +32,6 @@ public final class Overclocking {
      * starts from that and takes it for "no input capability" ("machine has no capabilities: import") when every input
      * allows that many, as a fluid input above 2.1G mB does at a high enough voltage.
      */
-    // Untested: the gregified rotary condensentrator at UHV max amperage with over 2.1G mB of input fluid runs
     public static final int MAX_PARALLELS = 2_000_000_000;
 
     private Overclocking() {}
